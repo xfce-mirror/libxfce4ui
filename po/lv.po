@@ -263,17 +263,17 @@ msgstr "Vairs man _nejautāt"
 #: libxfce4ui/xfce-gdk-pixbuf-extensions.c:786
 #, c-format
 msgid "Failed to open file \"%s\": %s"
-msgstr "Neizdevās atvērt failu „%s”: %s"
+msgstr "Neizdevās atvērt datni „%s”: %s"
 
 #: libxfce4ui/xfce-gdk-pixbuf-extensions.c:859
 #, c-format
 msgid "Failed to read file \"%s\": %s"
-msgstr "Neizdevās nolasīt failu „%s”: %s"
+msgstr "Neizdevās nolasīt datni „%s”: %s"
 
 #: libxfce4ui/xfce-gdk-pixbuf-extensions.c:906
 #, c-format
 msgid "Failed to load image \"%s\": Unknown reason, probably a corrupt image file"
-msgstr "Neizdevās ielādēt attēlu „%s”: nezināms iemesls, iespējams, attēla fails ir bojāts"
+msgstr "Neizdevās ielādēt attēlu „%s”: nezināms iemesls, iespējams, attēla datne ir bojāta"
 
 #: libxfce4ui/xfce-gtk-extensions.c:1321
 #, c-format
@@ -318,7 +318,7 @@ msgstr "Emocijzīmes"
 #. XFCE_ICON_CHOOSER_CONTEXT_MIME_TYPES
 #: libxfce4ui/xfce-icon-chooser-dialog.c:133
 msgid "File Type Icons"
-msgstr "Failu tipu ikonas"
+msgstr "Datņu tipu ikonas"
 
 #. XFCE_ICON_CHOOSER_CONTEXT_PLACES
 #: libxfce4ui/xfce-icon-chooser-dialog.c:135
@@ -349,7 +349,7 @@ msgstr "Visas ikonas"
 #: libxfce4ui/xfce-icon-chooser-dialog.c:149
 #: libxfce4ui/xfce-icon-chooser-dialog.c:296
 msgid "Image Files"
-msgstr "Attēlu faili"
+msgstr "Attēlu datnes"
 
 #. XFCE_ICON_CHOOSER_CONTEXT_NO_ICON
 #: libxfce4ui/xfce-icon-chooser-dialog.c:153
@@ -405,20 +405,20 @@ msgstr "Sesiju pārvaldnieks neatgrieza derīgu klienta ID"
 msgid ""
 "Working directory \"%s\" does not exist. It won't be used when spawning "
 "\"%s\"."
-msgstr "Darba direktorija „%s” neeksistē. Palaižot „%s”, tā netiks izmantota."
+msgstr "Darba mape „%s” neeksistē. Palaižot „%s”, tā netiks izmantota."
 
 #. retrieve the error and warning messages
 #: libxfce4ui/xfce-filename-input.c:228
 msgid "Filename is too long"
-msgstr "Faila nosaukums ir pārāk garš"
+msgstr "Datnes nosaukums ir pārāk garš"
 
 #: libxfce4ui/xfce-filename-input.c:229
 msgid "Directory separator illegal in filename"
-msgstr "Direktoriju atdalītājs faila nosaukumā nav atļauts"
+msgstr "Mapju atdalītājs datnes nosaukumā nav atļauts"
 
 #: libxfce4ui/xfce-filename-input.c:230
 msgid "Filenames should not start or end with a space"
-msgstr "Faila nosaukums nedrīkst sākties vai beigties ar atstarpi"
+msgstr "Datnes nosaukums nedrīkst sākties vai beigties ar atstarpi"
 
 #: libxfce4ui/xfce-item-list-view.c:337
 msgid "Active"
@@ -481,7 +481,7 @@ msgstr "Atiestatīt visus vienumus uz noklusējuma iestatījumiem"
 msgid ""
 "This shortcut is already being used for the action '%s'. Which action do you"
 " want to use?"
-msgstr "Šis īsinājumtaustiņš jau tiek izmantots darbībai „%s”. Kuru darbību vēlaties izmantot?"
+msgstr "Šī saīsne jau tiek izmantota darbībai „%s”. Kuru darbību vēlaties izmantot?"
 
 #: libxfce4kbd-private/xfce-shortcuts.c:45
 #: libxfce4kbd-private/xfce-shortcuts.c:48
@@ -505,14 +505,14 @@ msgstr "Paturēt „%s”"
 msgid ""
 "This shortcut is already being used for the command '%s'. Which action do "
 "you want to use?"
-msgstr "Šis īsinājumtaustiņš jau tiek izmantots komandai „%s”. Kuru darbību vēlaties izmantot?"
+msgstr "Šī saīsne jau tiek izmantota komandai „%s”. Kuru darbību vēlaties izmantot?"
 
 #: libxfce4kbd-private/xfce-shortcuts.c:53
 #, c-format
 msgid ""
 "This shortcut is already being used by the action '%s'. Which action do you "
 "want to use?"
-msgstr "Šo īsinājumtaustiņu jau izmanto darbība „%s”. Kuru darbību vēlaties izmantot?"
+msgstr "Šo saīsni jau izmanto darbība „%s”. Kuru darbību vēlaties izmantot?"
 
 #: libxfce4kbd-private/xfce-shortcuts.c:105
 msgid "Please use another key combination."
@@ -530,40 +530,40 @@ msgstr "Konfliktējošas darbības taustiņiem %s"
 
 #: libxfce4kbd-private/xfce-shortcuts.c:170
 msgid "This shortcut is already being used for something else."
-msgstr "Šis īsinājumtaustiņš jau tiek izmantots kaut kam citam."
+msgstr "Šī saīsne jau tiek izmantota kaut kam citam."
 
 #: libxfce4kbd-private/xfce-shortcuts-editor-dialog.c:81
 #: libxfce4kbd-private/xfce-shortcuts-editor-dialog.c:118
 msgid "Shortcuts Editor"
-msgstr "Īsinājumtaustiņu redaktors"
+msgstr "Saīsņu redaktors"
 
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:485
 msgid "The current shortcut. Click to edit..."
-msgstr "Pašreizējais īsinājumtaustiņš. Noklikšķiniet, lai rediģētu…"
+msgstr "Pašreizējā saīsne. Noklikšķiniet, lai rediģētu…"
 
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:497
 msgid "Clear the shortcut"
-msgstr "Notīrīt īsinājumtaustiņu"
+msgstr "Notīrīt saīsni"
 
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:509
 msgid "Restore the default shortcut"
-msgstr "Atjaunot noklusējuma īsinājumtaustiņu"
+msgstr "Atjaunot noklusējuma saīsni"
 
 #. skip leading slash
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:663
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:753
 #, c-format
 msgid "This keyboard shortcut is currently used by: '%s'"
-msgstr "Šo īsinājumtaustiņu pašlaik izmanto: „%s”"
+msgstr "Šo saīsni pašlaik izmanto: „%s”"
 
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:666
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:756
 msgid "Keyboard shortcut already in use"
-msgstr "Īsinājumtaustiņš jau tiek izmantots"
+msgstr "Saīsne jau tiek izmantota"
 
 #: libxfce4kbd-private/xfce-shortcut-dialog.c:225
 msgid "Window Manager Action Shortcut"
-msgstr "Logu pārvaldnieka darbības īsinājumtaustiņš"
+msgstr "Logu pārvaldnieka darbības saīsne"
 
 #. TRANSLATORS: this string will be used to create an explanation for
 #. * the user in a following string
@@ -574,7 +574,7 @@ msgstr "darbība"
 
 #: libxfce4kbd-private/xfce-shortcut-dialog.c:233
 msgid "Command Shortcut"
-msgstr "Komandas īsinājumtaustiņš"
+msgstr "Komandas saīsne"
 
 #. TRANSLATORS: this string will be used to create an explanation for
 #. * the user in a following string
@@ -584,7 +584,7 @@ msgstr "komanda"
 
 #: libxfce4kbd-private/xfce-shortcut-dialog.c:241
 msgid "Shortcut"
-msgstr "Īsinājumtaustiņš"
+msgstr "Saīsne"
 
 #: libxfce4kbd-private/xfce-shortcut-dialog.c:256
 msgid "Clear"
@@ -953,11 +953,11 @@ msgstr "Iestata darbvirsmas fonus, pārvalda ikonas u. c."
 
 #: xfce4-about/main.c:202
 msgid "File Manager"
-msgstr "Failu pārvaldnieks"
+msgstr "Datņu pārvaldnieks"
 
 #: xfce4-about/main.c:203
 msgid "Manages your files in a modern, easy-to-use and fast way."
-msgstr "Pārvalda jūsu failus moderni, ērti un ātri."
+msgstr "Pārvalda jūsu datnes moderni, ērti un ātri."
 
 #: xfce4-about/main.c:206
 msgid "Volume Manager"
@@ -1149,7 +1149,7 @@ msgstr "%s; būvējuma ID: %s"
 msgid ""
 "A file named \"%s\" already exists in this directory, the file hasn't been "
 "added."
-msgstr "Šajā direktorijā jau ir fails ar nosaukumu „%s”, fails netika pievienots."
+msgstr "Šajā mapē jau ir datne ar nosaukumu „%s”, datne netika pievienota."
 
 #: tests/test-ui.c:117
 msgid "Failed to migrate the old panel configuration"
@@ -1186,19 +1186,19 @@ msgstr "Rediģēt mapi"
 
 #: xfce-desktop-item-edit/main.c:84
 msgid "Create a new desktop file in the given directory"
-msgstr "Izveidot jaunu .desktop failu norādītajā direktorijā"
+msgstr "Izveidot jaunu .desktop datņu norādītajā mapē"
 
 #: xfce-desktop-item-edit/main.c:85
 msgid "Type of desktop file to create (Application or Link)"
-msgstr "Veidojamā .desktop faila tips (Application vai Link)"
+msgstr "Veidojamā .desktop datnes tips (Application vai Link)"
 
 #: xfce-desktop-item-edit/main.c:86
 msgid "Preset name when creating a desktop file"
-msgstr "Sākotnējais nosaukums, veidojot .desktop failu"
+msgstr "Sākotnējais nosaukums, veidojot .desktop datni"
 
 #: xfce-desktop-item-edit/main.c:87
 msgid "Preset comment when creating a desktop file"
-msgstr "Sākotnējais komentārs, veidojot .desktop failu"
+msgstr "Sākotnējais komentārs, veidojot .desktop datni"
 
 #: xfce-desktop-item-edit/main.c:88
 msgid "Preset command when creating a launcher"
@@ -1210,11 +1210,11 @@ msgstr "Sākotnējais URL, veidojot saiti"
 
 #: xfce-desktop-item-edit/main.c:90
 msgid "Preset icon when creating a desktop file"
-msgstr "Sākotnējā ikona, veidojot .desktop failu"
+msgstr "Sākotnējā ikona, veidojot .desktop datni"
 
 #: xfce-desktop-item-edit/main.c:91
 msgid "Print the final saved URI after creating or editing the file"
-msgstr "Pēc faila izveides vai rediģēšanas izdrukāt galīgo saglabāto URI"
+msgstr "Pēc datnes izveides vai rediģēšanas izdrukāt galīgo saglabāto URI"
 
 #: xfce-desktop-item-edit/main.c:92
 msgid "Print version information and exit"
@@ -1223,7 +1223,7 @@ msgstr "Izdrukāt versijas informāciju un iziet"
 #. initialize Gtk+
 #: xfce-desktop-item-edit/main.c:174
 msgid "[FILE|FOLDER]"
-msgstr "[FAILS|MAPE]"
+msgstr "[DATNE|MAPE]"
 
 #: xfce-desktop-item-edit/main.c:200 xfce-open/main.c:751
 msgid "os-cillation e.K. All rights reserved."
@@ -1255,7 +1255,7 @@ msgstr "_Saglabāt"
 #. create failed, ask the user to specify a file name
 #: xfce-desktop-item-edit/main.c:543
 msgid "Choose filename"
-msgstr "Izvēlieties faila nosaukumu"
+msgstr "Izvēlieties datnes nosaukumu"
 
 #: xfce-desktop-item-edit/main.c:669
 #, c-format
@@ -1278,11 +1278,11 @@ msgstr "_Atvērt"
 
 #: xfce-desktop-item-edit/xfce-die-command-entry.c:269
 msgid "All Files"
-msgstr "Visi faili"
+msgstr "Visas datnes"
 
 #: xfce-desktop-item-edit/xfce-die-command-entry.c:274
 msgid "Executable Files"
-msgstr "Izpildāmie faili"
+msgstr "Izpildāmās datnes"
 
 #: xfce-desktop-item-edit/xfce-die-command-entry.c:289
 msgid "Perl Scripts"
@@ -1360,7 +1360,7 @@ msgid ""
 "Select this option to enable startup notification when the command is run "
 "from the file manager or the menu. Not every application supports startup "
 "notification."
-msgstr "Atzīmējiet šo opciju, lai iespējotu startēšanas paziņojumu, kad komanda tiek palaista no failu pārvaldnieka vai izvēlnes. Ne visas lietotnes atbalsta startēšanas paziņojumu."
+msgstr "Atzīmējiet šo opciju, lai iespējotu startēšanas paziņojumu, kad komanda tiek palaista no datņu pārvaldnieka vai izvēlnes. Ne visas lietotnes atbalsta startēšanas paziņojumu."
 
 #. TRANSLATORS: Check button label in "Create Launcher" dialog, make sure to
 #. avoid mnemonic conflicts
@@ -1395,7 +1395,7 @@ msgstr "Ikona nav atrasta"
 
 #: xfce-desktop-item-edit/xfce-die-utils.c:209
 msgid "File location is not a regular file or directory"
-msgstr "Faila atrašanās vieta nav parasts fails vai direktorija"
+msgstr "Datnes atrašanās vieta nav parasta datne vai mape"
 
 #: xfce-open/main.c:216
 msgid "Usage: xfce-open [URLs...]"
@@ -1425,7 +1425,7 @@ msgstr "  --launch TIPS [PARAMETRI...]        Palaist vēlamo TIPA lietotni ar\n
 msgid ""
 "  --working-directory DIRECTORY       Default working directory for applications\n"
 "                                      when using the --launch option."
-msgstr "  --working-directory DIREKTORIJA     Lietotņu noklusējuma darba direktorija,\n                                      lietojot opciju --launch."
+msgstr "  --working-directory MAPE     Lietotņu noklusējuma darba mape,\n                                      lietojot opciju --launch."
 
 #: xfce-open/main.c:229
 msgid "The following TYPEs are supported for the --launch command:"
@@ -1444,7 +1444,7 @@ msgid ""
 "  ImageViewer      - The preferred Image Viewer.\n"
 "  AudioPlayer      - The preferred Audio Player.\n"
 "  VideoPlayer      - The preferred Video Player."
-msgstr "  WebBrowser       — vēlamais tīmekļa pārlūks.\n  MailReader       — vēlamais e-pasta lasītājs.\n  FileManager      — vēlamais failu pārvaldnieks.\n  TerminalEmulator — vēlamais termināļa emulators.\n  TextEditor       — vēlamais teksta redaktors.\n  ImageViewer      — vēlamais attēlu skatītājs.\n  AudioPlayer      — vēlamais audio atskaņotājs.\n  VideoPlayer      — vēlamais video atskaņotājs."
+msgstr "  WebBrowser       — vēlamais tīmekļa pārlūks.\n  MailReader       — vēlamais e-pasta lasītājs.\n  FileManager      — vēlamais datņu pārvaldnieks.\n  TerminalEmulator — vēlamais termināļa emulators.\n  TextEditor       — vēlamais teksta redaktors.\n  ImageViewer      — vēlamais attēlu skatītājs.\n  AudioPlayer      — vēlamais audio atskaņotājs.\n  VideoPlayer      — vēlamais video atskaņotājs."
 
 #: xfce-open/main.c:245
 msgid ""
