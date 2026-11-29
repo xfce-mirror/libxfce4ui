@@ -150,20 +150,20 @@ msgstr "Sesiju pārvaldnieks neatgrieza derīgu klienta ID"
 msgid ""
 "Working directory \"%s\" does not exist. It won't be used when spawning "
 "\"%s\"."
-msgstr "Darba direktorija „%s” neeksistē. Palaižot „%s”, tā netiks izmantota."
+msgstr "Darba mape „%s” neeksistē. Palaižot „%s”, tā netiks izmantota."
 
 #. retrieve the error and warning messages
 #: libxfce4ui/xfce-filename-input.c:238
 msgid "Filename is too long"
-msgstr "Faila nosaukums ir pārāk garš"
+msgstr "Datnes nosaukums ir pārāk garš"
 
 #: libxfce4ui/xfce-filename-input.c:239
 msgid "Directory separator illegal in file name"
-msgstr "Faila nosaukumā nav atļauts mapju atdalītājs"
+msgstr "Datnes nosaukumā nav atļauts mapju atdalītājs"
 
 #: libxfce4ui/xfce-filename-input.c:240
 msgid "Filenames should not start or end with a space"
-msgstr "Faila nosaukums nedrīkst sākties vai beigties ar atstarpi"
+msgstr "Datnes nosaukums nedrīkst sākties vai beigties ar atstarpi"
 
 #: libxfce4kbd-private/xfce-shortcuts.c:47
 #, c-format
@@ -171,8 +171,7 @@ msgid ""
 "This shortcut is already being used for the action '%s'. Which action do you"
 " want to use?"
 msgstr ""
-"Šis īsinājumtaustiņš jau tiek izmantots darbībai „%s”. Kuru darbību vēlaties"
-" izmantot?"
+"Šī saīsne jau tiek izmantota darbībai „%s”. Kuru darbību vēlaties izmantot?"
 
 #: libxfce4kbd-private/xfce-shortcuts.c:48
 #: libxfce4kbd-private/xfce-shortcuts.c:51
@@ -197,17 +196,14 @@ msgid ""
 "This shortcut is already being used for the command '%s'. Which action do "
 "you want to use?"
 msgstr ""
-"Šis īsinājumtaustiņš jau tiek izmantots komandai „%s”. Kuru darbību vēlaties"
-" izmantot?"
+"Šī saīsne jau tiek izmantota komandai „%s”. Kuru darbību vēlaties izmantot?"
 
 #: libxfce4kbd-private/xfce-shortcuts.c:56
 #, c-format
 msgid ""
 "This shortcut is already being used by the action '%s'. Which action do you "
 "want to use?"
-msgstr ""
-"Šo īsinājumtaustiņu jau izmanto darbība „%s”. Kuru darbību vēlaties "
-"izmantot?"
+msgstr "Šo saīsni jau izmanto darbība „%s”. Kuru darbību vēlaties izmantot?"
 
 #: libxfce4kbd-private/xfce-shortcuts.c:108
 msgid "Please use another key combination."
@@ -225,40 +221,40 @@ msgstr "Konfliktējošas darbības taustiņiem %s"
 
 #: libxfce4kbd-private/xfce-shortcuts.c:173
 msgid "This shortcut is already being used for something else."
-msgstr "Šis īsinājumtaustiņš jau tiek izmantots kaut kam citam."
+msgstr "Šī saīsne jau tiek izmantota kaut kam citam."
 
 #: libxfce4kbd-private/xfce-shortcuts-editor-dialog.c:91
 #: libxfce4kbd-private/xfce-shortcuts-editor-dialog.c:128
 msgid "Shortcuts Editor"
-msgstr "Īsinājumtaustiņu redaktors"
+msgstr "Saīsņu redaktors"
 
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:493
 msgid "The current shortcut. Click to edit..."
-msgstr "Pašreizējais īsinājumtaustiņš. Noklikšķiniet, lai rediģētu…"
+msgstr "Pašreizējā saīsne. Noklikšķiniet, lai rediģētu…"
 
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:505
 msgid "Clear the shortcut"
-msgstr "Notīrīt īsinājumtaustiņu"
+msgstr "Notīrīt saīsni"
 
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:517
 msgid "Restore the default shortcut"
-msgstr "Atjaunot noklusējuma īsinājumtaustiņu"
+msgstr "Atjaunot noklusējuma saīsni"
 
 #. skip leading slash
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:671
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:761
 #, c-format
 msgid "This keyboard shortcut is currently used by: '%s'"
-msgstr "Šo īsinājumtaustiņu pašlaik izmanto: „%s”"
+msgstr "Šo saīsni pašlaik izmanto: „%s”"
 
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:674
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:764
 msgid "Keyboard shortcut already in use"
-msgstr "Īsinājumtaustiņš jau tiek izmantots"
+msgstr "Saīsne jau tiek izmantota"
 
 #: libxfce4kbd-private/xfce-shortcut-dialog.c:218
 msgid "Window Manager Action Shortcut"
-msgstr "Logu pārvaldnieka darbības īsinājumtaustiņš"
+msgstr "Logu pārvaldnieka darbības saīsne"
 
 #. TRANSLATORS: this string will be used to create an explanation for
 #. * the user in a following string
@@ -269,7 +265,7 @@ msgstr "darbība"
 
 #: libxfce4kbd-private/xfce-shortcut-dialog.c:226
 msgid "Command Shortcut"
-msgstr "Komandas īsinājumtaustiņš"
+msgstr "Komandas saīsne"
 
 #. TRANSLATORS: this string will be used to create an explanation for
 #. * the user in a following string
@@ -279,7 +275,7 @@ msgstr "komanda"
 
 #: libxfce4kbd-private/xfce-shortcut-dialog.c:234
 msgid "Shortcut"
-msgstr "Īsinājumtaustiņš"
+msgstr "Saīsne"
 
 #: libxfce4kbd-private/xfce-shortcut-dialog.c:249
 msgid "Clear"
@@ -648,11 +644,11 @@ msgstr "Iestata darbvirsmas fonus, pārvalda ikonas u. c."
 
 #: xfce4-about/main.c:203
 msgid "File Manager"
-msgstr "Failu pārvaldnieks"
+msgstr "Datņu pārvaldnieks"
 
 #: xfce4-about/main.c:204
 msgid "Manages your files in a modern, easy-to-use and fast way."
-msgstr "Pārvalda jūsu failus moderni, ērti un ātri."
+msgstr "Pārvalda jūsu datnes moderni, ērti un ātri."
 
 #: xfce4-about/main.c:207
 msgid "Volume Manager"
@@ -985,8 +981,7 @@ msgstr "%s; būvējuma ID: %s"
 msgid ""
 "A file named \"%s\" already exists in this directory, the file hasn't been "
 "added."
-msgstr ""
-"Šajā direktorijā jau ir fails ar nosaukumu „%s”, fails netika pievienots."
+msgstr "Šajā mapē jau ir datne ar nosaukumu „%s”, datne netika pievienota."
 
 #: tests/test-ui.c:121
 msgid "Failed to migrate the old panel configuration"
