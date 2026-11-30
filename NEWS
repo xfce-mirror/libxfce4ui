@@ -1,3 +1,49 @@
+4.21.10 (2026-11-30)
+=======
+- wayland: clear previous active offer when becoming selection owner
+- clipboard-manager: Automatically own org.xfce.ClipboardManager
+- build: Skip xfce_clipboard_manager_new in vala binding
+- Improve error handling/reporting for persisting clipboard state
+- Make XfceClipboardManagerClass private
+- clipboard-manager: Wayland support for org.xfce.ClipboardManager
+- clipboard-manager: Introduce DBus interface org.xfce.ClipboardManager
+- clipboard-manager: Introduce abstract class
+- item-list-view: Use shorter button label
+- clipboard-manager: Remove code relying on GtkClipboard
+- build: Simplify libintl management
+- gobject-linter: Fix use_g_source_once
+- gobject-linter: Fix use_explicit_default_flags
+- gobject-linter: Fix strcmp_explicit_comparison
+- gobject-linter: Fix use_clear_functions
+- gobject-linter: Fix use_g_string_free_and_steal
+- gobject-linter: Fix use_g_set_str
+- build: Bump requirements for Xfce 4.22
+- Drop libstartup-notification dep and use GdkAppLaunchContext
+- Remove unused pattern from .gcc-analyzer-false-positives
+- xfce_spawn: use GStrvBuilder rather than manually building
+- Use GdkAppLaunchContext on Wayland to get startup ID when spawning
+- Set WAYLAND_DISPLAY when spawning as appropriate
+- Mark XfceSMClient as deprecated
+- Fix shortcuts dialog grab & keyboard shortcuts inhibit on Wayland
+- Rework use-header fix for Wayland
+- Make use-header work properly for XfceTitledDialog on Wayland
+- build: Add missing libintl dependency
+- Add missing call to bindtextdomain
+- item-view-cleanup-handlers: Disconnecting signal handlers in 
+finalize()
+- Translation Updates:
+  Albanian, Arabic, Armenian (Armenia), Asturian, Azerbaijani, Basque,
+  Belarusian, Bulgarian, Catalan, Chinese (China), Chinese (Hong Kong),
+  Chinese (Taiwan), Croatian, Czech, Danish, Dutch, Eastern Armenian,
+  English (Australia), English (United Kingdom), Esperanto, Estonian,
+  Finnish, French, Galician, Georgian, German, Greek, Hebrew,
+  Hungarian, Icelandic, Indonesian, Interlingue, Italian, Japanese,
+  Kazakh, Korean, Lao, Latvian, Lithuanian, Malay, Norwegian Bokmål,
+  Norwegian Nynorsk, Occitan (post 1500), Persian (Iran), Polish,
+  Portuguese, Portuguese (Brazil), Romanian, Russian, Serbian, Slovak,
+  Slovenian, Spanish, Swedish, Thai, Turkish, Ukrainian, Urdu
+  (Pakistan), Uyghur, Venetian, Vietnamese
+
 4.21.9 (2026-07-11)
 ======
 - xfce-open: Quote all arguments passed to --launch
