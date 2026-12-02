@@ -3,17 +3,24 @@
 # This file is distributed under the same license as the libxfce4ui.master package.
 # 
 # Translators:
+# 11fae04751cc88bf0b4daf15dbd7e33d_68cdff3, 2023
+# Aleksandr P, 2010,2015
 # Aleksandr P, 2015
 # Aleksandr P, 2010
+# AlexanderFilev, 2020-2021
 # Andrei Stepanov, 2022-2023,2025-2026
 # Artem Zolochevskiy <artem.zolochevskiy@gmail.com>, 2011
 # AlexanderFilev, 2021
 # Denis Koryavov <dkoryavov@yandex.ru>, 2010
 # Igor <f2404@yandex.ru>, 2016-2017,2019-2020
 # Igor Vornovskii, 2022
+# Igor Vornovskii, 2022
+# ivmazurenko <ivmazurenko@yandex.ru>, 2021
 # ivmazurenko <ivmazurenko@yandex.ru>, 2021
 # ndvio, 2022
+# ndvio, 2022
 # Sergey Alyoshin <alyoshin.s@gmail.com>, 2014-2015,2021
+# Simple88, 2016
 # Simple88, 2016
 # AlexanderFilev, 2020
 # 11fae04751cc88bf0b4daf15dbd7e33d_68cdff3, 2023
@@ -21,9 +28,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Libxfce4ui\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-11-13 00:46+0100\n"
+"POT-Creation-Date: 2026-11-25 00:46+0100\n"
 "PO-Revision-Date: 2013-07-02 20:33+0000\n"
-"Last-Translator: Andrei Stepanov, 2022-2023,2025-2026\n"
+"Last-Translator: 11fae04751cc88bf0b4daf15dbd7e33d_68cdff3, 2023\n"
 "Language-Team: Russian (http://app.transifex.com/xfce/libxfce4ui/language/ru/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -151,6 +158,34 @@ msgstr "BSD"
 #: libxfce4ui/resources/xfce4-about-dialog.glade:1003
 msgid "Copyright"
 msgstr "Авторские права"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:249
+#, c-format
+msgid "Clipboard read timed out after %d ms"
+msgstr "Время ожидания чтения из буфера обмена истекло — прошло %d мс"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:260
+#, c-format
+msgid "Clipboard poll failed: %s"
+msgstr "Не удалось выполнить опрос буфера обмена: %s"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:282
+#, c-format
+msgid "Clipboard read failed: %s"
+msgstr "Не удалось выполнить чтение из буфера обмена: %s"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:398
+msgid "There is no selection to persist"
+msgstr "Нет выделения для сохранения"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:461
+#, c-format
+msgid "Clipboard read for type %s returned no data"
+msgstr "При чтении данных типа %s из буфера обмена не получено никаких данных"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:479
+msgid "The selection was empty"
+msgstr "Выделение было пустым"
 
 #: libxfce4ui/xfce-dialogs.c:104
 msgid "Failed to open web browser for online documentation"
@@ -1026,7 +1061,7 @@ msgid ""
 "the GNU Library General Public License as published by the Free Software "
 "Foundation; either version 2 of the License, or (at your option) any later "
 "version."
-msgstr "Пакеты libxfce4ui и libxfce4util распространяются в соответствии с условиями общественной лицензии GNU Library General Public License, опубликованной Free Software Foundation; либо версии 2 лицензии, либо (по вашему выбору) любой более поздней версии."
+msgstr "Пакеты libxfce4ui и libxfce4util распространяются в соответствии с условиями Основной общественной лицензии для библиотек (Library General Public License) GNU, опубликованной Фондом свободного программного обеспечения (Free Software Foundation); либо версии 2 лицензии, либо (по вашему выбору) любой более поздней версии."
 
 #: xfce4-about/main.c:374
 msgid ""
@@ -1035,7 +1070,7 @@ msgid ""
 "of the GNU General Public License as published by the Free Software "
 "Foundation; either version 2 of the License, or (at your option) any later "
 "version."
-msgstr "Программное обеспечение thunar, xfce4-appfinder, xfce4-panel, xfce4-session, xfce4-settings, xfconf, xfdesktop и xfwm4 распространяется под условиями Основной общественной лицензии GNU 2-ой версии или более поздней."
+msgstr "Пакеты thunar, xfce4-appfinder, xfce4-panel, xfce4-session, xfce4-settings, xfconf, xfdesktop и xfwm4 распространяются в соответствии с условиями Основной общественной лицензии (General Public License) GNU, опубликованной Фондом свободного программного обеспечения (Free Software Foundation); либо версии 2 лицензии, либо (по вашему выбору) любой более поздней версии."
 
 #: xfce4-about/main.c:521
 #, c-format
@@ -1225,7 +1260,7 @@ msgid ""
 "the GNU Lesser General Public License which can be found in the\n"
 "%s source package.\n"
 "\n"
-msgstr "%s распространяется БЕЗ КАКОЙ-ЛИБО ГАРАНТИИ,\nразрешено распространение копий %s на условиях\nGNU Lesser General Public License, полный текст лицензии\nнаходится в пакете исходных кодов %s.\n\n"
+msgstr "%s распространяется БЕЗ КАКОЙ-ЛИБО ГАРАНТИИ,\nразрешено распространение копий %s на условиях\nОсновной общественной лицензии ограниченного\nприменения (Lesser General Public License) GNU, полный\nтекст лицензии находится в пакете исходных кодов %s.\n\n"
 
 #. add the "Create"/"Save" button (as default)
 #: xfce-desktop-item-edit/main.c:355
