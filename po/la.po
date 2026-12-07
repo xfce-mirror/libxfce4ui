@@ -669,7 +669,7 @@ msgstr "Adminīstrātor volūminum"
 
 #: ../xfce4-about/main.c:167
 msgid "Manages removable drives and media for Thunar."
-msgstr ""
+msgstr "Volūmina et media mōbilia prō Thunar adminīstrat."
 
 #: ../xfce4-about/main.c:171
 msgid "Session Manager"
@@ -679,6 +679,8 @@ msgstr "Adminīstrātor sessiōnis"
 msgid ""
 "Saves and restores your session, handles startup, autostart and shutdown."
 msgstr ""
+"Servat et restituit sessiōnem tuam. Adminīstrat initium et clausūram "
+"systematis atque applicātiōnēs sponte incipit."
 
 #: ../xfce4-about/main.c:176
 msgid "Settings Manager"
@@ -686,7 +688,7 @@ msgstr "Administrātor Optiōnum"
 
 #: ../xfce4-about/main.c:177
 msgid "Configures appearance, display, keyboard and mouse settings."
-msgstr ""
+msgstr "Constituit optiōnēs aspectūs, scrīniī, clāviatūrae et mūris."
 
 #: ../xfce4-about/main.c:181
 msgid "Application Finder"
@@ -694,51 +696,57 @@ msgstr "Quaesītor applicātiōnum"
 
 #: ../xfce4-about/main.c:182
 msgid "Quickly finds and launches applications installed on your system."
-msgstr ""
+msgstr "Applicātiōnēs celeriter invenit et incipit."
 
 #: ../xfce4-about/main.c:186
 msgid "Settings Daemon"
-msgstr ""
+msgstr "Daemōn optiōnum"
 
 #: ../xfce4-about/main.c:187
 msgid "Stores your settings in a D-Bus-based configuration system."
-msgstr ""
+msgstr "Servat optiōnēs in systemate quod D-Bus adhibet."
 
 #: ../xfce4-about/main.c:191
 msgid "A Menu Library"
-msgstr ""
+msgstr "Bibliothēca indicum"
 
 #: ../xfce4-about/main.c:192
 msgid "Implements a freedesktop.org compliant menu based on GLib and GIO."
 msgstr ""
+"Indicem dat quī normās freedesktop.org sequitur et GLib et GIO adhibet."
 
 #: ../xfce4-about/main.c:196
 msgid "Thumbnails Service"
-msgstr ""
+msgstr "Ministerium imāginum parvārum"
 
 #: ../xfce4-about/main.c:197
 msgid "Implements the thumbnail management D-Bus specification."
-msgstr ""
+msgstr "Normās D-Bus prō adminīstrātiōne imāginum parvārum sequitur."
 
 #: ../xfce4-about/main.c:251
 msgid "Please see <https://www.xfce.org/about/credits>"
-msgstr ""
+msgstr "Quaesō, spectā <https://www.xfce.org/about/credits>"
 
 #: ../xfce4-about/main.c:312
 msgid ""
 "If you know of anyone missing from this list; don't hesitate and file a bug "
 "on <https://gitlab.xfce.org/xfce/libxfce4ui/-/issues> ."
 msgstr ""
+"Sī aliquem nōstī quī ab hōc indice abest, scrībe nūntium dē vitiō in "
+"<https://gitlab.xfce.org/xfce/libxfce4ui/-/issues>."
 
 #: ../xfce4-about/main.c:316
 msgid "Thanks to all who helped making this software available!"
 msgstr ""
+"Grātiās agimus omnibus quī adiūvērunt ut hoc programma omnibus adesset!"
 
 #: ../xfce4-about/main.c:333
 msgid ""
 "Xfce 4 is copyright Olivier Fourdan (fourdan@xfce.org). The different "
 "components are copyrighted by their respective authors."
 msgstr ""
+"Iūs auctōrum Xfce 4 ad Olivier Fourdan (fourdan@xfce.org) pertinet. Iūs "
+"auctōrum prō singulīs partibus ad auctōrēs eārum pertinet."
 
 #: ../xfce4-about/main.c:338
 msgid ""
@@ -760,11 +768,11 @@ msgstr ""
 #: ../xfce4-about/main.c:491
 #, c-format
 msgid "Type '%s --help' for usage information."
-msgstr ""
+msgstr "Scrībe '%s --help' prō informātiōne dē ūsū."
 
 #: ../xfce4-about/main.c:497
 msgid "Unable to initialize GTK+."
-msgstr ""
+msgstr "GTK+ initāre nōn potuit."
 
 #: ../xfce4-about/main.c:506
 msgid "The Xfce development team. All rights reserved."
@@ -777,38 +785,38 @@ msgstr "Quaesō, vitia ad <%s> nūntiā."
 
 #: ../xfce4-about/main.c:517
 msgid "Failed to load interface"
-msgstr ""
+msgstr "Interfaciem legere nōn potuit"
 
 #. { N_("Project Lead"),
 #. xfce_contributors_lead
 #. },
 #: ../xfce4-about/contributors.h:144
 msgid "Core developers"
-msgstr ""
+msgstr "Programmatōrēs prīncipālēs"
 
 #: ../xfce4-about/contributors.h:147
 msgid "Active contributors"
-msgstr ""
+msgstr "Contribūtōrēs āctīvī"
 
 #: ../xfce4-about/contributors.h:150
 msgid "Servers maintained by"
-msgstr ""
+msgstr "Moderātra cūrāta ā"
 
 #: ../xfce4-about/contributors.h:153
 msgid "Translations supervision"
-msgstr ""
+msgstr "Cūra trāductiōnum"
 
 #: ../xfce4-about/contributors.h:156
 msgid "Documentation supervision"
-msgstr ""
+msgstr "Cūra documentōrum"
 
 #: ../xfce4-about/contributors.h:159
 msgid "Translators"
-msgstr ""
+msgstr "Interpretēs"
 
 #: ../xfce4-about/contributors.h:162
 msgid "Previous contributors"
-msgstr ""
+msgstr "Priōrēs contribūtōrēs"
 
 #: ../xfce4-about/xfce4-about.desktop.in.h:1
 msgid "About Xfce"
@@ -816,7 +824,7 @@ msgstr "Dē Xfce"
 
 #: ../xfce4-about/xfce4-about.desktop.in.h:2
 msgid "Information about the Xfce Desktop Environment"
-msgstr ""
+msgstr "Informātiō dē mēnsā Xfce"
 
 #: ../xfce4-about/xfce4-about-dialog.glade.h:1
 msgid "License"
@@ -949,7 +957,7 @@ msgstr "Ignōtus"
 #. translators: This is the type of architecture for the OS
 #: ../xfce4-about/system-info.c:658
 msgid "64-bit (32-bit userspace)"
-msgstr ""
+msgstr "LXIV-bit (Spatium ūsōris XXXII bit)"
 
 #. translators: This is the type of architecture for the OS
 #: ../xfce4-about/system-info.c:661
@@ -967,19 +975,19 @@ msgstr "XXXII-bit"
 #: ../xfce4-about/system-info.c:729
 #, c-format
 msgid "%s; Build ID: %s"
-msgstr ""
+msgstr "%s; ID compilātiōnis: %s"
 
 #: ../tests/test-ui.c:111
 #, c-format
 msgid ""
 "A file named \"%s\" already exists in this directory, the file hasn't been "
 "added."
-msgstr ""
+msgstr "Plica nōmināta \"%s\" iam est in hōc directōriō. Nōn addita est."
 
 #: ../tests/test-ui.c:122
 msgid "Failed to migrate the old panel configuration"
-msgstr ""
+msgstr "Veterēs optiōnēs tabulae trānsferre nōn potuit"
 
 #: ../tests/test-ui.c:172 ../tests/test-ui.c:197
 msgid "Customize settings stored by Xfconf"
-msgstr ""
+msgstr "Mūtā optiōnēs quās Xfconf servat"
