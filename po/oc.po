@@ -149,25 +149,25 @@ msgstr "La lectura del quichapapièrs a expirat aprèp %d ms"
 #: libxfce4ui/xfce-clipboard-manager-wayland.c:260
 #, c-format
 msgid "Clipboard poll failed: %s"
-msgstr ""
+msgstr "Fracàs de la consulta del quichapapièrs : %s"
 
 #: libxfce4ui/xfce-clipboard-manager-wayland.c:282
 #, c-format
 msgid "Clipboard read failed: %s"
-msgstr ""
+msgstr "Fracàs de la lectura del quichapapièrs : %s"
 
 #: libxfce4ui/xfce-clipboard-manager-wayland.c:398
 msgid "There is no selection to persist"
-msgstr ""
+msgstr "Cap de seleccion a servar"
 
 #: libxfce4ui/xfce-clipboard-manager-wayland.c:461
 #, c-format
 msgid "Clipboard read for type %s returned no data"
-msgstr ""
+msgstr "La lectura del quichapapièrs pel tipe %s a pas tornat cap de donada"
 
 #: libxfce4ui/xfce-clipboard-manager-wayland.c:479
 msgid "The selection was empty"
-msgstr ""
+msgstr "La seleccion èra voida"
 
 #: libxfce4ui/xfce-dialogs.c:104
 msgid "Failed to open web browser for online documentation"
