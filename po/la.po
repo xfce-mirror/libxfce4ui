@@ -67,15 +67,15 @@ msgstr "Distribūtor"
 
 #: libxfce4ui/resources/xfce4-about-dialog.glade:538
 msgid "Xfce Version"
-msgstr "Xfce versiō"
+msgstr "Versiō Xfce"
 
 #: libxfce4ui/resources/xfce4-about-dialog.glade:564
 msgid "GTK Version"
-msgstr "GTK versiō"
+msgstr "Versiō GTK"
 
 #: libxfce4ui/resources/xfce4-about-dialog.glade:589
 msgid "Kernel Version"
-msgstr "Versiō Nucleī"
+msgstr "Versiō Nūcleī"
 
 #: libxfce4ui/resources/xfce4-about-dialog.glade:614
 msgid "Windowing System"
@@ -151,7 +151,7 @@ msgstr "Latibulum interrogārī nōn potuit: %s"
 #: libxfce4ui/xfce-clipboard-manager-wayland.c:282
 #, c-format
 msgid "Clipboard read failed: %s"
-msgstr "Latibulum legeī nōn potuit: %s"
+msgstr "Latibulum legī nōn potuit: %s"
 
 #: libxfce4ui/xfce-clipboard-manager-wayland.c:398
 msgid "There is no selection to persist"
@@ -256,7 +256,7 @@ msgstr "Claude _Fenestram"
 
 #: libxfce4ui/xfce-dialogs.c:533
 msgid "Do _not ask me again"
-msgstr "Nōlī rogāre mē iterum"
+msgstr "Nōlī _rogāre mē iterum"
 
 #: libxfce4ui/xfce-gdk-pixbuf-extensions.c:786
 #, c-format
@@ -266,7 +266,7 @@ msgstr "Plica \"%s\" aperīrī nōn potuit: %s"
 #: libxfce4ui/xfce-gdk-pixbuf-extensions.c:859
 #, c-format
 msgid "Failed to read file \"%s\": %s"
-msgstr "Plica \"%s\" legere nōn potuit: %s"
+msgstr "Plicam \"%s\" legere nōn potuit: %s"
 
 #: libxfce4ui/xfce-gdk-pixbuf-extensions.c:906
 #, c-format
@@ -291,17 +291,17 @@ msgstr "Animātiōnēs"
 #. XFCE_ICON_CHOOSER_CONTEXT_APPLICATIONS
 #: libxfce4ui/xfce-icon-chooser-dialog.c:123
 msgid "Application Icons"
-msgstr "Īconēs Applicatiōnum"
+msgstr "Īconēs Applicātiōnum"
 
 #. XFCE_ICON_CHOOSER_CONTEXT_CATEGORIES
 #: libxfce4ui/xfce-icon-chooser-dialog.c:125
 msgid "Menu Icons"
-msgstr "Īconēs Indicōrum"
+msgstr "Īconēs Indicum"
 
 #. XFCE_ICON_CHOOSER_CONTEXT_DEVICES
 #: libxfce4ui/xfce-icon-chooser-dialog.c:127
 msgid "Device Icons"
-msgstr "Īconēs Appārtuum"
+msgstr "Īconēs apparātuum"
 
 #. XFCE_ICON_CHOOSER_CONTEXT_EMBLEMS
 #: libxfce4ui/xfce-icon-chooser-dialog.c:129
@@ -321,12 +321,12 @@ msgstr "Īconēs Generum Plicārum"
 #. XFCE_ICON_CHOOSER_CONTEXT_PLACES
 #: libxfce4ui/xfce-icon-chooser-dialog.c:135
 msgid "Location Icons"
-msgstr "Īconēs Locatiōnum"
+msgstr "Īconēs locōrum"
 
 #. XFCE_ICON_CHOOSER_CONTEXT_STATUS
 #: libxfce4ui/xfce-icon-chooser-dialog.c:137
 msgid "Status Icons"
-msgstr "Īconēs Statōrum"
+msgstr "Īconēs Statuum"
 
 #. XFCE_ICON_CHOOSER_CONTEXT_STOCK
 #: libxfce4ui/xfce-icon-chooser-dialog.c:139
@@ -362,7 +362,7 @@ msgstr "Sēlige ī_conem ex:"
 #. search filter
 #: libxfce4ui/xfce-icon-chooser-dialog.c:237
 msgid "_Search icon:"
-msgstr "Quaere īconem:"
+msgstr "_Quaere īconem:"
 
 #: libxfce4ui/xfce-icon-chooser-dialog.c:249
 msgid "Clear search field"
@@ -420,7 +420,7 @@ msgstr "Nōmina plicārum cum spatiō incipere aut fīnīre nōn dēbent"
 
 #: libxfce4ui/xfce-item-list-view.c:337
 msgid "Active"
-msgstr "Āctivā"
+msgstr "Āctīva"
 
 #: libxfce4ui/xfce-item-list-view.c:354
 msgid "Name"
@@ -428,11 +428,11 @@ msgstr "Nōmen"
 
 #: libxfce4ui/xfce-item-list-view.c:669
 msgid "Move _up"
-msgstr "Movē _sursum"
+msgstr "Movē _sūrsum"
 
 #: libxfce4ui/xfce-item-list-view.c:669
 msgid "Move currently selected item up by one row"
-msgstr "Movē rem sēlēctam ūnā līneā suprā"
+msgstr "Movē rem sēlēctam ūnā līneā sūrsum"
 
 #: libxfce4ui/xfce-item-list-view.c:673
 msgid "Move _down"
@@ -440,7 +440,7 @@ msgstr "Movē _deorsum"
 
 #: libxfce4ui/xfce-item-list-view.c:673
 msgid "Move currently selected item down by one row"
-msgstr "Movē rem sēlēctam ūnā līneā infrā"
+msgstr "Movē rem sēlēctam ūnā līneā deorsum"
 
 #: libxfce4ui/xfce-item-list-view.c:684
 msgid "_Add"
@@ -456,7 +456,7 @@ msgstr "_Removē"
 
 #: libxfce4ui/xfce-item-list-view.c:690
 msgid "Remove currently selected items"
-msgstr "Removē selectās rēs"
+msgstr "Removē sēlēctās rēs"
 
 #: libxfce4ui/xfce-item-list-view.c:696
 msgid "_Edit"
@@ -468,11 +468,11 @@ msgstr "Mūtā sēlēctam rem"
 
 #: libxfce4ui/xfce-item-list-view.c:702
 msgid "Reset to de_faults"
-msgstr "Restitue ad _praedēsignātam"
+msgstr "Restitue ad optiōnēs _praedēsignātās"
 
 #: libxfce4ui/xfce-item-list-view.c:702
 msgid "Reset all items to default settings"
-msgstr "Restitue omnēs rēs ad praedēsignātam"
+msgstr "Restitue omnēs rēs ad optiōnēs praedēsignātās"
 
 #: libxfce4kbd-private/xfce-shortcuts.c:44
 #, c-format
@@ -495,7 +495,7 @@ msgstr "Adhibē '%s'"
 #: libxfce4kbd-private/xfce-shortcuts.c:54
 #, c-format
 msgid "Keep '%s'"
-msgstr "_Retinē '%s'"
+msgstr "Retinē '%s'"
 
 #: libxfce4kbd-private/xfce-shortcuts.c:47
 #: libxfce4kbd-private/xfce-shortcuts.c:50
@@ -514,7 +514,7 @@ msgstr "Hoc compendium iam adhibētur prō actiōne '%s'. Quam actiōnem vīs ad
 
 #: libxfce4kbd-private/xfce-shortcuts.c:105
 msgid "Please use another key combination."
-msgstr "Quaeso, adhibē aliam signam."
+msgstr "Quaesō, adhibē aliam coniūnctiōnem clāvium."
 
 #: libxfce4kbd-private/xfce-shortcuts.c:105
 #, c-format
@@ -541,7 +541,7 @@ msgstr "Compendium praesēns. Preme ut mūtēs..."
 
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:497
 msgid "Clear the shortcut"
-msgstr "Rescinde compendium"
+msgstr "Removē compendium"
 
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:509
 msgid "Restore the default shortcut"
@@ -582,7 +582,7 @@ msgstr "mandātum"
 
 #: libxfce4kbd-private/xfce-shortcut-dialog.c:241
 msgid "Shortcut"
-msgstr "Compendium clāviātūrae"
+msgstr "Compendium clāviatūrae"
 
 #: libxfce4kbd-private/xfce-shortcut-dialog.c:256
 msgid "Clear"
@@ -591,7 +591,7 @@ msgstr "Purgā"
 #: libxfce4kbd-private/xfce-shortcut-dialog.c:279
 #, c-format
 msgid "Press keyboard keys to trigger the %s '%s'."
-msgstr "Preme clāvēs ut %s '%s' incipiās."
+msgstr "Preme clāvēs ut hoc incipiās: %s '%s'."
 
 #: libxfce4kbd-private/xfce-shortcut-dialog.c:301
 msgid "Please press a key"
@@ -599,11 +599,11 @@ msgstr "Quaesō, preme clāvem"
 
 #: libxfce4kbd-private/xfce-shortcut-dialog.c:379
 msgid "Could not grab the keyboard."
-msgstr "Clavituriam capere nōn potuit."
+msgstr "Clāviatūram capere nōn potuit."
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:34
 msgid "Window operations menu"
-msgstr "Index āctiōnum fenestrae"
+msgstr "Index actiōnum fenestrae"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:35
 msgid "Up"
@@ -663,7 +663,7 @@ msgstr "Movē fenestram"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:50
 msgid "Resize window"
-msgstr "Mū_tā magnitūdinem fenestrae"
+msgstr "Mūtā magnitūdinem fenestrae"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:51
 msgid "Shade window"
@@ -723,19 +723,19 @@ msgstr "Movē fenestram ad superius mōnitōrium"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:65
 msgid "Move window to upper workspace"
-msgstr "Movē fenestram ad superius āream labōris"
+msgstr "Movē fenestram ad superiōrem āream labōris"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:66
 msgid "Move window to bottom workspace"
-msgstr "Movē fenestram ad īnferius āream labōris"
+msgstr "Movē fenestram ad īnferiōrem āream labōris"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:67
 msgid "Move window to left workspace"
-msgstr "Movē fenestram ad sinistrum āream labōris"
+msgstr "Movē fenestram ad sinistram āream labōris"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:68
 msgid "Move window to right workspace"
-msgstr "Movē fenestram ad dextrum āream labōris"
+msgstr "Movē fenestram ad dextram āream labōris"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:69
 msgid "Move window to previous workspace"
@@ -751,7 +751,7 @@ msgstr "Movē fenestram ad āream labōris I"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:72
 msgid "Move window to workspace 2"
-msgstr "Movē fenestram ad āream labōris ||"
+msgstr "Movē fenestram ad āream labōris II"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:73
 msgid "Move window to workspace 3"
@@ -799,7 +799,7 @@ msgstr "Aptā fenestram ad partem superiōrem"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:84
 msgid "Tile window to the bottom"
-msgstr "Aptā fenestram ad partem inferiōrem"
+msgstr "Aptā fenestram ad partem īnferiōrem"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:85
 msgid "Tile window to the left"
@@ -819,11 +819,11 @@ msgstr "Aptā fenestram ad partem superiōrem dextram"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:89
 msgid "Tile window to the bottom-left"
-msgstr "Aptā fenestram ad partem inferiōrem sinistram"
+msgstr "Aptā fenestram ad partem īnferiōrem sinistram"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:90
 msgid "Tile window to the bottom-right"
-msgstr "Aptā fenestram ad partem dextram"
+msgstr "Aptā fenestram ad partem īnferiōrem dextram"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:91
 msgid "Show desktop"
@@ -859,15 +859,15 @@ msgstr "Ārea labōris I"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:99
 msgid "Workspace 2"
-msgstr "Ārea labōris ||"
+msgstr "Ārea labōris II"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:100
 msgid "Workspace 3"
-msgstr "Ārea labōris |||"
+msgstr "Ārea labōris III"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:101
 msgid "Workspace 4"
-msgstr "Ārea labōris |V"
+msgstr "Ārea labōris IV"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:102
 msgid "Workspace 5"
@@ -915,7 +915,7 @@ msgstr "Dēlē ultimam āream labōris"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:113
 msgid "Delete active workspace"
-msgstr "Dēlē activām āream labōris"
+msgstr "Dēlē āctīvam āream labōris"
 
 #: xfce4-about/main.c:63
 msgid "Version information"
@@ -927,11 +927,11 @@ msgstr "GPU"
 
 #: xfce4-about/main.c:190
 msgid "Window Manager"
-msgstr "Administrātor fenestārum"
+msgstr "Adminīstrātor fenestrārum"
 
 #: xfce4-about/main.c:191
 msgid "Handles the placement of windows on the screen."
-msgstr "Loca fenestrārum in scrīniō administrat."
+msgstr "Loca fenestrārum in scrīniō adminīstrat."
 
 #: xfce4-about/main.c:194
 msgid "Panel"
@@ -939,7 +939,7 @@ msgstr "Tabula"
 
 #: xfce4-about/main.c:195
 msgid "Provides a home for window buttons, launchers, app menu and more."
-msgstr "Domum dat prō bullīs fenestrae, iactione, indice applicatiōnum et plīs."
+msgstr "Praebet bullās fenestrārum, iaculātōrēs, indicem applicātiōnum et plūra."
 
 #: xfce4-about/main.c:198
 msgid "Desktop Manager"
@@ -947,11 +947,11 @@ msgstr "Adminīstrātor Mēnsae"
 
 #: xfce4-about/main.c:199
 msgid "Sets desktop backgrounds, handles icons and more."
-msgstr "Constituit fundōs mēnsae, administrat īconēs et plūra facit."
+msgstr "Constituit fundōs mēnsae, adminīstrat īconēs et plūra facit."
 
 #: xfce4-about/main.c:202
 msgid "File Manager"
-msgstr "Administrator Plicārum"
+msgstr "Adminīstrātor Plicārum"
 
 #: xfce4-about/main.c:203
 msgid "Manages your files in a modern, easy-to-use and fast way."
@@ -976,7 +976,7 @@ msgstr "Servat et restituit sessiōnem tuam. Adminīstrat initium et clausūram 
 
 #: xfce4-about/main.c:214
 msgid "Settings Manager"
-msgstr "Administrātor Optiōnum"
+msgstr "Adminīstrātor Optiōnum"
 
 #: xfce4-about/main.c:215
 msgid "Configures appearance, display, keyboard and mouse settings."
@@ -1058,12 +1058,12 @@ msgstr "Scrībe '%s --help' prō informātiōne dē ūsū."
 
 #: xfce4-about/main.c:527
 msgid "Unable to initialize GTK+."
-msgstr "GTK+ initāre nōn potuit."
+msgstr "GTK+ initiāre nōn potuit."
 
 #: xfce4-about/main.c:536 xfce-desktop-item-edit/main.c:202
 #: xfce-open/main.c:753
 msgid "The Xfce development team. All rights reserved."
-msgstr "Grex prōgrammātōrum Xfce. Omnia iūra reservāta sunt."
+msgstr "Grex programmatōrum Xfce. Omnia iūra reservāta sunt."
 
 #: xfce4-about/main.c:537 xfce-desktop-item-edit/main.c:210
 #: xfce-open/main.c:762
@@ -1104,7 +1104,7 @@ msgstr "Interpretēs"
 
 #: xfce4-about/contributors.h:154
 msgid "Previous contributors"
-msgstr "Priōrēs contribūtōrēs"
+msgstr "Contribūtōrēs Priōrēs"
 
 #: xfce4-about/xfce4-about.desktop.in:11
 msgid "About Xfce"
@@ -1200,11 +1200,11 @@ msgstr "Commentum praedēsignātum cum plica mēnsae creātur"
 
 #: xfce-desktop-item-edit/main.c:88
 msgid "Preset command when creating a launcher"
-msgstr "Mandātum praedēsignātum cum Iaculātōrem creātur"
+msgstr "Mandātum praedēsignātum cum iaculātor creātur"
 
 #: xfce-desktop-item-edit/main.c:89
 msgid "Preset URL when creating a link"
-msgstr "URL praedēsignātum cum vinculum creātur"
+msgstr "URL praedēsignāta cum vinculum creātur"
 
 #: xfce-desktop-item-edit/main.c:90
 msgid "Preset icon when creating a desktop file"
@@ -1216,7 +1216,7 @@ msgstr "Ostende URI servātam postquam plica creāta aut mūtāta est"
 
 #: xfce-desktop-item-edit/main.c:92
 msgid "Print version information and exit"
-msgstr "Ostende informātiōnem dē versiōne et exī"
+msgstr "Ostende versiōnem et exī"
 
 #. initialize Gtk+
 #: xfce-desktop-item-edit/main.c:174
@@ -1253,17 +1253,17 @@ msgstr "_Servā"
 #. create failed, ask the user to specify a file name
 #: xfce-desktop-item-edit/main.c:543
 msgid "Choose filename"
-msgstr ""
+msgstr "Sēlige nōmen plicae"
 
 #: xfce-desktop-item-edit/main.c:669
 #, c-format
 msgid "Failed to create \"%s\"."
-msgstr ""
+msgstr "\"%s\" creāre nōn potuit."
 
 #: xfce-desktop-item-edit/main.c:669
 #, c-format
 msgid "Failed to save \"%s\"."
-msgstr ""
+msgstr "\"%s\" servāre nōn potuit."
 
 #. allocate the file chooser
 #: xfce-desktop-item-edit/xfce-die-command-entry.c:260
@@ -1308,13 +1308,13 @@ msgstr "_Nōmen:"
 #. avoid mnemonic conflicts
 #: xfce-desktop-item-edit/xfce-die-editor.c:323
 msgid "C_omment:"
-msgstr ""
+msgstr "C_ommentum:"
 
 #. TRANSLATORS: Label in "Create Launcher" dialog, make sure to avoid mnemonic
 #. conflicts
 #: xfce-desktop-item-edit/xfce-die-editor.c:343
 msgid "Comm_and:"
-msgstr "Mand_atum:"
+msgstr "Mand_ātum:"
 
 #. TRANSLATORS: Label in "Create Link" dialog, make sure to avoid mnemonic
 #. conflicts
@@ -1326,7 +1326,7 @@ msgstr "_URL:"
 #. conflicts
 #: xfce-desktop-item-edit/xfce-die-editor.c:394
 msgid "Working _Directory:"
-msgstr ""
+msgstr "_Directōrium labōris:"
 
 #. TRANSLATORS: Label in "Create Launcher"/"Create Link" dialog, make sure to
 #. avoid mnemonic conflicts
@@ -1339,11 +1339,11 @@ msgstr "_Īcon:"
 #: xfce-desktop-item-edit/xfce-die-editor.c:447
 #: xfce-desktop-item-edit/xfce-die-editor.c:1300
 msgid "No icon"
-msgstr ""
+msgstr "Nūlla Īcon"
 
 #: xfce-desktop-item-edit/xfce-die-editor.c:453
 msgid "Options:"
-msgstr "Optionēs:"
+msgstr "Optiōnēs:"
 
 #. TRANSLATORS: Check button label in "Create Launcher" dialog, make sure to
 #. avoid mnemonic conflicts
@@ -1351,14 +1351,14 @@ msgstr "Optionēs:"
 #. and xfce4-panel.
 #: xfce-desktop-item-edit/xfce-die-editor.c:465
 msgid "Use _startup notification"
-msgstr "Adhibe nūntium _initiī"
+msgstr "Adhibē nūntium _initiī"
 
 #: xfce-desktop-item-edit/xfce-die-editor.c:466
 msgid ""
 "Select this option to enable startup notification when the command is run "
 "from the file manager or the menu. Not every application supports startup "
 "notification."
-msgstr ""
+msgstr "Nūntium initiī āctīvat cum mandātum ex adminīstrātōre plicārum aut indice exsequeris. Nōn omnēs applicātiōnēs hoc sustinent."
 
 #. TRANSLATORS: Check button label in "Create Launcher" dialog, make sure to
 #. avoid mnemonic conflicts
@@ -1366,16 +1366,16 @@ msgstr ""
 #. and xfce4-panel.
 #: xfce-desktop-item-edit/xfce-die-editor.c:484
 msgid "Run in _terminal"
-msgstr ""
+msgstr "Exsequere in _terminālī"
 
 #: xfce-desktop-item-edit/xfce-die-editor.c:485
 msgid "Select this option to run the command in a terminal window."
-msgstr ""
+msgstr "Sēlige hanc optiōnem ut mandātum in fenestrā terminālis exsequāris."
 
 #. allocate the icon chooser dialog
 #: xfce-desktop-item-edit/xfce-die-editor.c:647
 msgid "Select an icon"
-msgstr ""
+msgstr "Sēlige īconem"
 
 #: xfce-desktop-item-edit/xfce-die-editor.c:649
 #: xfce-desktop-item-edit/xfce-die-editor.c:693
@@ -1385,49 +1385,49 @@ msgstr "_Satis"
 #. allocate the file chooser dialog
 #: xfce-desktop-item-edit/xfce-die-editor.c:690
 msgid "Select a working directory"
-msgstr ""
+msgstr "Sēlige directōrium labōris"
 
 #: xfce-desktop-item-edit/xfce-die-editor.c:1302
 msgid "Icon not found"
-msgstr ""
+msgstr "Īcon nōn inventa est."
 
 #: xfce-desktop-item-edit/xfce-die-utils.c:209
 msgid "File location is not a regular file or directory"
-msgstr ""
+msgstr "Locus plicae neque plica normālis neque directōrium est"
 
 #: xfce-open/main.c:216
 msgid "Usage: xfce-open [URLs...]"
-msgstr ""
+msgstr "Ūsus: xfce-open [URL...]"
 
 #: xfce-open/main.c:217
 msgid "       xfce-open --launch TYPE [PARAMETERs...]"
-msgstr ""
+msgstr "       xfce-open --launch GENUS [PARAMETRA...]"
 
 #: xfce-open/main.c:219
 msgid "  -?, --help                          Print this help message and exit"
-msgstr ""
+msgstr "  -?, --help                          Ostende auxilium et exī"
 
 #: xfce-open/main.c:220
 msgid ""
 "  -V, --version                       Print version information and exit"
-msgstr ""
+msgstr "  -V, --version                       Ostende versiōnem et exī"
 
 #: xfce-open/main.c:222
 msgid ""
 "  --launch TYPE [PARAMETERs...]       Launch the preferred application of\n"
 "                                      TYPE with the optional PARAMETERs, where\n"
 "                                      TYPE is one of the following values."
-msgstr ""
+msgstr "  --launch GENUS [PARAMETRA...]       Incipe applicātiōnem praelātam generis GENUS.\n                                   Sī vīs, adde PARAMETRA.\n                                   Prō GENUS adhibē ūnum ex hīs valōribus."
 
 #: xfce-open/main.c:226
 msgid ""
 "  --working-directory DIRECTORY       Default working directory for applications\n"
 "                                      when using the --launch option."
-msgstr ""
+msgstr "  --working-directory DIRECTŌRIUM    Directōrium labōris praedēsignātum prō\n                                   applicātiōnibus cum optiōnem --launch adhibēs."
 
 #: xfce-open/main.c:229
 msgid "The following TYPEs are supported for the --launch command:"
-msgstr ""
+msgstr "Haec genera prō mandātō --launch adhibērī possunt:"
 
 #. Note to Translators: Do not translate the TYPEs (WebBrowser, MailReader,
 #. TerminalEmulator),
@@ -1442,7 +1442,7 @@ msgid ""
 "  ImageViewer      - The preferred Image Viewer.\n"
 "  AudioPlayer      - The preferred Audio Player.\n"
 "  VideoPlayer      - The preferred Video Player."
-msgstr ""
+msgstr "  WebBrowser       - Nāvigātrum praelātum.\n  MailReader       - Lēctor epistulārum praelātus.\n  FileManager      - Adminīstrātor plicārum praelātus.\n  TerminalEmulator - Termināle praelātum.\n  TextEditor       - Ēditōrium textūs praelātum.\n  ImageViewer      - Spectātor imāginum praelātus.\n  AudioPlayer      - Lūsor sonōrum praelātus.\n  VideoPlayer      - Lūsor vīdeōrum praelātus."
 
 #: xfce-open/main.c:245
 msgid ""
@@ -1451,18 +1451,18 @@ msgid ""
 "option, you can select which preferred application you want to run, and\n"
 "pass additional parameters to the application (i.e. for TerminalEmulator\n"
 "you can pass the command line that should be run in the terminal)."
-msgstr ""
+msgstr "Sī optiōnem --launch nōn indicās, xfce-open omnēs URL\nindicātās per applicātiōnēs praelātās aperiet.\nSī autem optiōnem --launch indicās, sēligere potes\napplicātiōnem praelātam quam incipere vīs.\nEī quoque plūra parametra trādere potes.\nExemplī grātiā, prō TerminalEmulator mandātum quod\nin terminālī exsequī vīs trādere potes."
 
 #: xfce-open/main.c:420
 #, c-format
 msgid "Failed to launch preferred application for category \"%s\"."
-msgstr ""
+msgstr "Applicātiōnem praelātam prō genere \"%s\" incipere nōn potuit."
 
 #: xfce-open/main.c:704
 #, c-format
 msgid "Unable to detect the URI-scheme of \"%s\"."
-msgstr ""
+msgstr "Schema URI \"%s\" invenīre nōn potuit."
 
 #: xfce-open/main.c:718
 msgid "Failed to open URI."
-msgstr ""
+msgstr "URI aperīre nōn potuit."
