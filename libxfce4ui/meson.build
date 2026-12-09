@@ -25,6 +25,7 @@ libxfce4ui_headers = libxfce4ui_enum_headers + [
   'xfce-item-list-view.h',
   'xfce-notebook.h',
   'xfce-screensaver.h',
+  'xfce-shortcuts-portal.h',
   'xfce-spawn.h',
   'xfce-titled-dialog.h',
   'xfce-tree-view.h',
@@ -68,6 +69,7 @@ libxfce4ui_sources_gir = [
   'xfce-item-list-view.c',
   'xfce-notebook.c',
   'xfce-screensaver.c',
+  'xfce-shortcuts-portal.c',
   'xfce-spawn.c',
   'xfce-titled-dialog.c',
   'xfce-tree-view.c',
@@ -108,6 +110,14 @@ libxfce4ui_sources += gnome.gdbus_codegen(
   'xfce-clipboard-manager-dbus',
   sources: 'xfce-clipboard-manager-dbus.xml',
   interface_prefix: 'org.xfce.',
+  namespace: 'XfceDBus',
+  install_header: false,
+)
+
+libxfce4ui_sources += gnome.gdbus_codegen(
+  'xfce-shortcuts-portal-dbus',
+  sources: 'xfce-shortcuts-portal-dbus.xml',
+  interface_prefix: 'org.freedesktop.',
   namespace: 'XfceDBus',
   install_header: false,
 )
