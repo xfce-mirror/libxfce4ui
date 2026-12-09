@@ -29,6 +29,7 @@ See [NEWS](https://gitlab.xfce.org/xfce/libxfce4ui/-/blob/master/NEWS) for detai
 
 From source: 
 
+    % git clone --recursive https://gitlab.xfce.org/xfce/libxfce4ui.git 
     % cd libxfce4ui
     % meson setup build
     % meson compile -C build
