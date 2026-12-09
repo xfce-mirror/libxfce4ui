@@ -611,6 +611,21 @@ typedef struct _XfceIconViewPrivate
 
   XfceIconViewItem *last_single_clicked;
 
+  /* The item hit by the most recent left button press, and that press's time
+   * and root (screen) coordinates.  The press may scroll the item fully into
+   * view, moving it out from under the unmoved pointer; GDK then compares the
+   * two presses of a double-click in window coordinates and no longer reports
+   * GDK_2BUTTON_PRESS.  These are used to pair the presses in screen
+   * coordinates, which scrolling does not change, and to activate the item
+   * the gesture started on.  A row reference keeps tracking the item when
+   * rows are inserted, removed or reordered between the two clicks. */
+  GtkTreeRowReference *double_click_row;
+  guint32 double_click_press_time;
+  gdouble double_click_press_x;
+  gdouble double_click_press_y;
+  guint double_click_activated : 1;
+  guint double_click_row_lost : 1;
+
   GList *cell_list;
   gint n_cells;
 
@@ -2467,6 +2482,111 @@ xfce_icon_view_stop_editing (XfceIconView *icon_view,
 
 
 
+static void
+xfce_icon_view_clear_double_click_row (XfceIconView *icon_view)
+{
+  XfceIconViewPrivate *priv = get_instance_private (icon_view);
+
+  if (priv->double_click_row != NULL)
+    {
+      gtk_tree_row_reference_free (priv->double_click_row);
+      priv->double_click_row = NULL;
+    }
+
+  priv->double_click_row_lost = FALSE;
+}
+
+
+
+/* Remember the item of the most recent left button press, together with the
+ * press's time and root coordinates, so that a second press can be paired
+ * with it even if the press scrolled the item out from under the pointer.
+ */
+static void
+xfce_icon_view_remember_double_click_item (XfceIconView *icon_view,
+                                           XfceIconViewItem *item,
+                                           GdkEventButton *event)
+{
+  XfceIconViewPrivate *priv = get_instance_private (icon_view);
+  GtkTreePath *path;
+
+  xfce_icon_view_clear_double_click_row (icon_view);
+
+  if (item == NULL || priv->model == NULL)
+    return;
+
+  path = gtk_tree_path_new_from_indices (g_sequence_iter_get_position (item->item_iter), -1);
+  priv->double_click_row = gtk_tree_row_reference_new (priv->model, path);
+  gtk_tree_path_free (path);
+
+  if (G_LIKELY (event != NULL))
+    {
+      priv->double_click_press_time = event->time;
+      priv->double_click_press_x = event->x_root;
+      priv->double_click_press_y = event->y_root;
+    }
+}
+
+
+
+/* Whether @event is the second press of a double click whose first press is
+ * remembered.  GDK compares the two presses in window coordinates, which a
+ * scroll of the view between the presses invalidates, so the comparison is
+ * repeated here in root (screen) coordinates, with the same configured
+ * double-click time and distance GDK would use.
+ */
+static gboolean
+xfce_icon_view_press_matches_double_click (XfceIconView *icon_view,
+                                           GdkEventButton *event)
+{
+  XfceIconViewPrivate *priv = get_instance_private (icon_view);
+  GtkSettings *settings;
+  gint double_click_time;
+  gint double_click_distance;
+
+  if ((priv->double_click_row == NULL && !priv->double_click_row_lost)
+      || event == NULL || event->time == 0)
+    return FALSE;
+
+  settings = gtk_widget_get_settings (GTK_WIDGET (icon_view));
+  g_object_get (settings,
+                "gtk-double-click-time", &double_click_time,
+                "gtk-double-click-distance", &double_click_distance,
+                NULL);
+
+  if (event->time < priv->double_click_press_time
+      || event->time - priv->double_click_press_time >= (guint32) double_click_time)
+    return FALSE;
+
+  return ABS (event->x_root - priv->double_click_press_x) <= double_click_distance
+         && ABS (event->y_root - priv->double_click_press_y) <= double_click_distance;
+}
+
+
+
+/* Activate the item remembered for the current double click.  A row
+ * reference resolves to NULL when its row has been removed from the model,
+ * in which case nothing is activated (never a row that moved into its place).
+ */
+static void
+xfce_icon_view_activate_double_click_row (XfceIconView *icon_view)
+{
+  XfceIconViewPrivate *priv = get_instance_private (icon_view);
+  GtkTreePath *path;
+
+  if (priv->double_click_row == NULL)
+    return;
+
+  path = gtk_tree_row_reference_get_path (priv->double_click_row);
+  if (path != NULL)
+    {
+      xfce_icon_view_item_activated (icon_view, path);
+      gtk_tree_path_free (path);
+    }
+}
+
+
+
 static gboolean
 xfce_icon_view_button_press_event (GtkWidget *widget,
                                    GdkEventButton *event)
@@ -2494,6 +2614,24 @@ xfce_icon_view_button_press_event (GtkWidget *widget,
 
   if (event->button == 1 && event->type == GDK_BUTTON_PRESS)
     {
+      /* The second press of a double-click can arrive as a plain
+       * GDK_BUTTON_PRESS: GDK compares the press positions in window
+       * coordinates, and the first press scrolls the clicked item into view,
+       * which moves the view's contents under the unmoved pointer.  Pair the
+       * presses ourselves, in root coordinates, which scrolling does not
+       * change, and activate the remembered item right away.
+       */
+      if (G_LIKELY (!priv->single_click)
+          && xfce_icon_view_press_matches_double_click (icon_view, event))
+        {
+          xfce_icon_view_activate_double_click_row (icon_view);
+          priv->double_click_activated = TRUE;
+        }
+      else
+        {
+          priv->double_click_activated = FALSE;
+        }
+
       item = xfce_icon_view_get_item_at_coords (icon_view,
                                                 event->x, event->y,
                                                 TRUE,
@@ -2506,6 +2644,15 @@ xfce_icon_view_button_press_event (GtkWidget *widget,
             cursor_cell = g_list_index (priv->cell_list, info);
           else
             cursor_cell = -1;
+
+          /* Remember the clicked item before scrolling it (fully) into view:
+           * that scroll may move the item out from under a pointer that does
+           * not move, and the second click is reported at the unchanged
+           * pointer position.  The press that completes a double click must
+           * not replace the item the gesture started on.
+           */
+          if (!priv->single_click && !priv->double_click_activated)
+            xfce_icon_view_remember_double_click_item (icon_view, item, event);
 
           xfce_icon_view_scroll_to_item (icon_view, item);
 
@@ -2578,6 +2725,12 @@ xfce_icon_view_button_press_event (GtkWidget *widget,
           /* cancel the current editing, if it exists */
           xfce_icon_view_stop_editing (icon_view, TRUE);
 
+          /* The press did not hit an item.  If it also does not continue the
+           * remembered double click, forget that item, so a much later press
+           * cannot activate it. */
+          if (!priv->double_click_activated)
+            xfce_icon_view_clear_double_click_row (icon_view);
+
           if (priv->selection_mode != GTK_SELECTION_BROWSE
               && !(event->state & (GDK_CONTROL_MASK | GDK_SHIFT_MASK)))
             {
@@ -2593,18 +2746,45 @@ xfce_icon_view_button_press_event (GtkWidget *widget,
       /* ignore double-click events in single-click mode */
       if (G_LIKELY (!priv->single_click))
         {
-          item = xfce_icon_view_get_item_at_coords (icon_view,
-                                                    event->x, event->y,
-                                                    TRUE,
-                                                    NULL);
-          if (G_LIKELY (item != NULL))
+          if (priv->double_click_activated)
             {
-              path = gtk_tree_path_new_from_indices (g_sequence_iter_get_position (item->item_iter), -1);
-              xfce_icon_view_item_activated (icon_view, path);
-              gtk_tree_path_free (path);
+              /* the second press was already paired with the first one and
+               * activated the remembered item (see the GDK_BUTTON_PRESS
+               * branch above); do not activate it a second time */
+            }
+          else if (priv->double_click_row != NULL)
+            {
+              /* The press that started this double-click hit an item; activate
+               * exactly that item.  The press may have scrolled it out from
+               * under the pointer, and the pointer may be over a different item
+               * now, which must never be activated instead. */
+              xfce_icon_view_activate_double_click_row (icon_view);
+            }
+          else if (priv->double_click_row_lost)
+            {
+              /* the item the double-click started on is gone (its row was
+               * removed or the model was replaced); activate nothing */
+            }
+          else
+            {
+              /* no item was remembered (GDK reported a double-click without a
+               * preceding press that hit one); keep the previous behaviour of
+               * activating the item under the pointer */
+              item = xfce_icon_view_get_item_at_coords (icon_view,
+                                                        event->x, event->y,
+                                                        TRUE,
+                                                        NULL);
+              if (G_LIKELY (item != NULL))
+                {
+                  path = gtk_tree_path_new_from_indices (g_sequence_iter_get_position (item->item_iter), -1);
+                  xfce_icon_view_item_activated (icon_view, path);
+                  gtk_tree_path_free (path);
+                }
             }
         }
 
+      xfce_icon_view_clear_double_click_row (icon_view);
+      priv->double_click_activated = FALSE;
       priv->last_single_clicked = NULL;
       priv->pressed_button = -1;
     }
@@ -2659,6 +2839,14 @@ xfce_icon_view_button_release_event (GtkWidget *widget,
 
           /* reset the last single clicked item */
           priv->last_single_clicked = NULL;
+        }
+
+      /* a double click that was paired on the second press rather than on a
+       * GDK_2BUTTON_PRESS is consumed now that the button is released */
+      if (event->button == 1 && priv->double_click_activated)
+        {
+          xfce_icon_view_clear_double_click_row (icon_view);
+          priv->double_click_activated = FALSE;
         }
 
       /* reset the pressed_button state */
@@ -5909,6 +6097,16 @@ xfce_icon_view_set_model (XfceIconView *icon_view,
   /* disconnect from the previous model */
   if (G_LIKELY (priv->model != NULL))
     {
+      /* a double-click press remembered from the previous model cannot be
+       * continued in the new one: forget its row, but keep the gesture
+       * pending, so the second click does not activate an unrelated row */
+      if (priv->double_click_row != NULL)
+        {
+          gtk_tree_row_reference_free (priv->double_click_row);
+          priv->double_click_row = NULL;
+          priv->double_click_row_lost = TRUE;
+        }
+
       /* disconnect signals handlers from the previous model */
       g_signal_handlers_disconnect_by_func (G_OBJECT (priv->model), xfce_icon_view_row_changed, icon_view);
       g_signal_handlers_disconnect_by_func (G_OBJECT (priv->model), xfce_icon_view_row_inserted, icon_view);
@@ -5932,6 +6130,7 @@ xfce_icon_view_set_model (XfceIconView *icon_view,
       priv->cursor_item = NULL;
       priv->prelit_item = NULL;
       priv->last_single_clicked = NULL;
+      priv->double_click_activated = FALSE;
       priv->width = 0;
       priv->height = 0;
 

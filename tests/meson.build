@@ -11,6 +11,7 @@ test_bins = [
 ]
 test_gui_bins = [
   'test-ui',
+  'test-icon-view-double-click',
 ]
 
 foreach bin : test_bins + test_gui_bins
