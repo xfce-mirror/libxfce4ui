@@ -235,6 +235,20 @@ xfce_gtk_url_about_dialog_hook (GtkAboutDialog *about_dialog,
 void
 xfce_gtk_file_chooser_add_thumbnail_preview (GtkFileChooser *chooser);
 
+void
+xfce_gtk_save_dropped_image_async (GFile *source,
+                                   GBytes *fallback,
+                                   GFile *dest,
+                                   GFile *fallback_dest,
+                                   gint io_priority,
+                                   GCancellable *cancellable,
+                                   GAsyncReadyCallback callback,
+                                   gpointer user_data);
+
+GFile *
+xfce_gtk_save_dropped_image_finish (GAsyncResult *result,
+                                    GError **error);
+
 G_END_DECLS
 
 #endif /* !__XFCE_GTK_EXTENSIONS_H__ */
