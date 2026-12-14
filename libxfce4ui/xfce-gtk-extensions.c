@@ -1462,5 +1462,252 @@ xfce_gtk_position_search_box (GtkWidget *view,
   gtk_window_move (GTK_WINDOW (search_dialog), x, y);
 }
 
+
+
+typedef struct
+{
+  GBytes *fallback;
+  GFile *dest;
+  GFile *fallback_dest;
+  GBytes *bytes;
+  GFile *saved;
+  GCancellable *load_cancellable;
+  gulong cancelled_id;
+  guint timeout_id;
+} XfceDroppedImage;
+
+
+
+static void
+xfce_dropped_image_free (XfceDroppedImage *image)
+{
+  if (image->timeout_id != 0)
+    g_source_remove (image->timeout_id);
+  if (image->fallback != NULL)
+    g_bytes_unref (image->fallback);
+  g_object_unref (image->dest);
+  g_clear_object (&image->fallback_dest);
+  if (image->bytes != NULL)
+    g_bytes_unref (image->bytes);
+  g_clear_object (&image->saved);
+  g_object_unref (image->load_cancellable);
+  g_free (image);
+}
+
+
+
+static void
+xfce_dropped_image_timeout (gpointer data)
+{
+  XfceDroppedImage *image = data;
+
+  image->timeout_id = 0;
+  g_cancellable_cancel (image->load_cancellable);
+}
+
+
+
+static void
+xfce_dropped_image_cancelled (GCancellable *cancellable,
+                              GCancellable *load_cancellable)
+{
+  g_cancellable_cancel (load_cancellable);
+}
+
+
+
+static gboolean
+xfce_dropped_image_progress (const gchar *contents,
+                             goffset size,
+                             gpointer data)
+{
+  XfceDroppedImage *image = g_task_get_task_data (data);
+
+  if (image->timeout_id != 0)
+    {
+      g_source_remove (image->timeout_id);
+      image->timeout_id = g_timeout_add_seconds_once (15, xfce_dropped_image_timeout, image);
+    }
+  return TRUE;
+}
+
+
+
+static void
+xfce_dropped_image_written (GObject *source,
+                            GAsyncResult *result,
+                            gpointer data)
+{
+  GTask *task = data;
+  XfceDroppedImage *image = g_task_get_task_data (task);
+  GError *error = NULL;
+
+  if (g_output_stream_splice_finish (G_OUTPUT_STREAM (source), result, &error) < 0)
+    g_task_return_error (task, error);
+  else
+    g_task_return_pointer (task, g_object_ref (image->saved), g_object_unref);
+  g_object_unref (task);
+}
+
+
+
+static void
+xfce_dropped_image_created (GObject *source,
+                            GAsyncResult *result,
+                            gpointer data)
+{
+  GTask *task = data;
+  XfceDroppedImage *image = g_task_get_task_data (task);
+  GError *error = NULL;
+  GFileOutputStream *stream = g_file_create_finish (G_FILE (source), result, &error);
+  GInputStream *input;
+
+  if (stream == NULL)
+    {
+      g_task_return_error (task, error);
+      g_object_unref (task);
+      return;
+    }
+
+  image->saved = g_object_ref (G_FILE (source));
+  input = g_memory_input_stream_new_from_bytes (image->bytes);
+  g_output_stream_splice_async (G_OUTPUT_STREAM (stream), input,
+                                G_OUTPUT_STREAM_SPLICE_CLOSE_SOURCE | G_OUTPUT_STREAM_SPLICE_CLOSE_TARGET,
+                                g_task_get_priority (task), g_task_get_cancellable (task),
+                                xfce_dropped_image_written, task);
+  g_object_unref (input);
+  g_object_unref (stream);
+}
+
+
+
+static void
+xfce_dropped_image_loaded (GObject *source,
+                           GAsyncResult *result,
+                           gpointer data)
+{
+  GTask *task = data;
+  XfceDroppedImage *image = g_task_get_task_data (task);
+  GError *error = NULL;
+  gchar *contents;
+  gsize length;
+  GFile *dest = image->dest;
+
+  g_cancellable_disconnect (g_task_get_cancellable (task), image->cancelled_id);
+  if (g_file_load_partial_contents_finish (G_FILE (source), result, &contents, &length, NULL, &error))
+    image->bytes = g_bytes_new_take (contents, length);
+  else if (image->fallback == NULL || g_task_return_error_if_cancelled (task))
+    {
+      if (image->timeout_id == 0 && g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+        {
+          g_error_free (error);
+          error = g_error_new_literal (G_IO_ERROR, G_IO_ERROR_TIMED_OUT, _("The server stopped sending data"));
+        }
+      if (!g_task_had_error (task))
+        g_task_return_error (task, error);
+      else
+        g_error_free (error);
+      g_object_unref (task);
+      return;
+    }
+  else
+    {
+      g_error_free (error);
+      image->bytes = g_bytes_ref (image->fallback);
+      dest = image->fallback_dest;
+    }
+
+  g_file_create_async (dest, G_FILE_CREATE_NONE, g_task_get_priority (task),
+                       g_task_get_cancellable (task), xfce_dropped_image_created, task);
+}
+
+
+
+/**
+ * xfce_gtk_save_dropped_image_async:
+ * @source: the address of the dropped image, usually http(s)
+ * @fallback: (nullable): the image data the drag source sent, e.g.
+ *            its image/png target, or %NULL
+ * @dest: where to save the image downloaded from @source
+ * @fallback_dest: (nullable): where to save @fallback, or %NULL if
+ *                 @fallback is %NULL
+ * @io_priority: the I/O priority of the request
+ * @cancellable: (nullable): optional #GCancellable object, %NULL to ignore
+ * @callback: (scope async): a #GAsyncReadyCallback to call when the
+ *            request is done
+ * @user_data: the data to pass to @callback
+ *
+ * Saves an image dropped from a web browser. Browsers such as Firefox
+ * give the address of the image and the decoded image as PNG. Saving
+ * the address keeps the original format, quality and animation, but
+ * some servers refuse requests that don't come from the browser. In
+ * that case, or if the server stops sending data for 15 seconds,
+ * @fallback is saved to @fallback_dest instead.
+ *
+ * Neither @dest nor @fallback_dest is overwritten if it already exists.
+ *
+ * Since: 4.21.10
+ **/
+void
+xfce_gtk_save_dropped_image_async (GFile *source,
+                                   GBytes *fallback,
+                                   GFile *dest,
+                                   GFile *fallback_dest,
+                                   gint io_priority,
+                                   GCancellable *cancellable,
+                                   GAsyncReadyCallback callback,
+                                   gpointer user_data)
+{
+  XfceDroppedImage *image;
+  GTask *task;
+
+  g_return_if_fail (G_IS_FILE (source));
+  g_return_if_fail (G_IS_FILE (dest));
+  g_return_if_fail (fallback == NULL || G_IS_FILE (fallback_dest));
+  g_return_if_fail (cancellable == NULL || G_IS_CANCELLABLE (cancellable));
+
+  image = g_new0 (XfceDroppedImage, 1);
+  image->fallback = fallback != NULL ? g_bytes_ref (fallback) : NULL;
+  image->dest = g_object_ref (dest);
+  image->fallback_dest = fallback_dest != NULL ? g_object_ref (fallback_dest) : NULL;
+  image->load_cancellable = g_cancellable_new ();
+  if (cancellable != NULL)
+    image->cancelled_id = g_cancellable_connect (cancellable, G_CALLBACK (xfce_dropped_image_cancelled),
+                                                 g_object_ref (image->load_cancellable), g_object_unref);
+  image->timeout_id = g_timeout_add_seconds_once (15, xfce_dropped_image_timeout, image);
+
+  task = g_task_new (NULL, cancellable, callback, user_data);
+  g_task_set_source_tag (task, xfce_gtk_save_dropped_image_async);
+  g_task_set_priority (task, io_priority);
+  g_task_set_task_data (task, image, (GDestroyNotify) xfce_dropped_image_free);
+
+  g_file_load_partial_contents_async (source, image->load_cancellable, xfce_dropped_image_progress,
+                                      xfce_dropped_image_loaded, task);
+}
+
+
+
+/**
+ * xfce_gtk_save_dropped_image_finish:
+ * @result: a #GAsyncResult
+ * @error: return location for a #GError, or %NULL
+ *
+ * Finishes an operation started with xfce_gtk_save_dropped_image_async().
+ *
+ * Returns: (transfer full): the file that was saved, i.e. @dest or
+ *          @fallback_dest, or %NULL on error.
+ *
+ * Since: 4.21.10
+ **/
+GFile *
+xfce_gtk_save_dropped_image_finish (GAsyncResult *result,
+                                    GError **error)
+{
+  g_return_val_if_fail (g_task_is_valid (result, NULL), NULL);
+  g_return_val_if_fail (g_async_result_is_tagged (result, xfce_gtk_save_dropped_image_async), NULL);
+
+  return g_task_propagate_pointer (G_TASK (result), error);
+}
+
 #define __XFCE_GTK_EXTENSIONS_C__
 #include "libxfce4ui-visibility.c"
