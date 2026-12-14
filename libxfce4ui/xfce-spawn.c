@@ -229,21 +229,6 @@ xfce_spawn_process (GdkScreen *screen,
   g_return_val_if_fail ((flags & G_SPAWN_DO_NOT_REAP_CHILD) == 0, FALSE);
   g_return_val_if_fail (error == NULL || *error == NULL, FALSE);
 
-  if (!WINDOWING_IS_X11 ())
-    {
-      if (startup_notify)
-        {
-          /* 'sn_display_new' crashes when used via wayland, so no startup notification support here */
-          static gsize once = 0;
-          if (g_once_init_enter (&once))
-            {
-              g_message ("startup notification not supported for wayland sessions");
-              g_once_init_leave (&once, 1);
-            }
-          startup_notify = FALSE;
-        }
-    }
-
   /* lookup the screen with the pointer */
   if (screen == NULL)
     screen = xfce_gdk_screen_get_active (NULL);
