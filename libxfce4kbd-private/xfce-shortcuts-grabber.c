@@ -20,6 +20,7 @@
 
 #include <X11/XKBlib.h>
 #include <X11/Xlib.h>
+#include <X11/extensions/XInput2.h>
 #include <gdk/gdk.h>
 #include <gdk/gdkkeysyms.h>
 #include <gdk/gdkx.h>
@@ -81,6 +82,10 @@ struct _XfceShortcutsGrabberPrivate
   /* Set of reference counted XfceXGrab.
    * The reference count tracks the number of shortcuts that grab the XfceXGrab. */
   GHashTable *grabbed_keycodes;
+
+  gint xi_opcode;
+  gchar *tapped_shortcut;
+  gint tapped_keycode;
 
 #if TRACK_LAYOUT_CHANGE
   gint xkbEventType, xkbStateGroup;
@@ -176,6 +181,7 @@ xfce_shortcuts_grabber_init (XfceShortcutsGrabber *grabber)
 {
   Display *xdisplay = gdk_x11_get_default_xdisplay ();
   GdkKeymap *keymap = gdk_keymap_get_for_display (gdk_display_get_default ());
+  gint xi_event, xi_error;
 
   grabber->priv = xfce_shortcuts_grabber_get_instance_private (grabber);
   grabber->priv->keys = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, free_key);
@@ -190,6 +196,9 @@ xfce_shortcuts_grabber_init (XfceShortcutsGrabber *grabber)
 
   g_signal_connect (keymap, "keys-changed", G_CALLBACK (xfce_shortcuts_grabber_keys_changed),
                     grabber);
+
+  if (!XQueryExtension (xdisplay, "XInputExtension", &grabber->priv->xi_opcode, &xi_event, &xi_error))
+    grabber->priv->xi_opcode = -1;
 
 #if TRACK_LAYOUT_CHANGE
   if (G_UNLIKELY (!XkbQueryExtension (xdisplay, 0, &grabber->priv->xkbEventType, 0, 0, 0)))
@@ -214,6 +223,7 @@ xfce_shortcuts_grabber_finalize (GObject *object)
   xfce_shortcuts_grabber_ungrab_all (grabber);
   g_hash_table_unref (grabber->priv->keys);
   g_hash_table_unref (grabber->priv->grabbed_keycodes);
+  g_free (grabber->priv->tapped_shortcut);
 
   (*G_OBJECT_CLASS (xfce_shortcuts_grabber_parent_class)->finalize) (object);
 }
@@ -686,6 +696,72 @@ is_modifier_key (struct EventKeyFindContext context)
 
 
 
+static void
+xfce_shortcuts_grabber_select_raw_events (gboolean select)
+{
+  unsigned char bits[XIMaskLen (XI_LASTEVENT)] = { 0 };
+  XIEventMask mask = { XIAllMasterDevices, sizeof (bits), bits };
+
+  if (select)
+    {
+      XISetMask (bits, XI_RawKeyPress);
+      XISetMask (bits, XI_RawKeyRelease);
+      XISetMask (bits, XI_RawButtonPress);
+    }
+  XISelectEvents (gdk_x11_get_default_xdisplay (), gdk_x11_get_default_root_xwindow (), &mask, 1);
+}
+
+
+
+static void
+xfce_shortcuts_grabber_start_tap (XfceShortcutsGrabber *grabber,
+                                  const gchar *shortcut,
+                                  const XKeyEvent *xkey)
+{
+  /* A single modifier shortcut (e.g. Super) runs on release, and only if no
+   * other key or button was pressed meanwhile. Release the keyboard right
+   * away so combinations grabbed by other clients (e.g. Super+Tab in xfwm4)
+   * still work, and follow the keys through raw events instead. */
+  xfce_shortcuts_grabber_select_raw_events (TRUE);
+  XUngrabKeyboard (xkey->display, xkey->time);
+
+  g_free (grabber->priv->tapped_shortcut);
+  grabber->priv->tapped_shortcut = g_strdup (shortcut);
+  grabber->priv->tapped_keycode = xkey->keycode;
+}
+
+
+
+static void
+xfce_shortcuts_grabber_end_tap (XfceShortcutsGrabber *grabber)
+{
+  g_clear_pointer (&grabber->priv->tapped_shortcut, g_free);
+  xfce_shortcuts_grabber_select_raw_events (FALSE);
+}
+
+
+
+static void
+xfce_shortcuts_grabber_tap_event (XfceShortcutsGrabber *grabber,
+                                  gint evtype,
+                                  gint keycode,
+                                  Time time)
+{
+  if (grabber->priv->tapped_shortcut == NULL)
+    return;
+
+  if (evtype == XI_RawKeyRelease && keycode == grabber->priv->tapped_keycode)
+    {
+      g_signal_emit_by_name (grabber, "shortcut-activated", grabber->priv->tapped_shortcut, (gint) time);
+      xfce_shortcuts_grabber_end_tap (grabber);
+    }
+  else if (evtype == XI_RawButtonPress
+           || (evtype == XI_RawKeyPress && keycode != grabber->priv->tapped_keycode))
+    xfce_shortcuts_grabber_end_tap (grabber);
+}
+
+
+
 static GdkFilterReturn
 xfce_shortcuts_grabber_event_filter (GdkXEvent *gdk_xevent,
                                      GdkEvent *event,
@@ -700,11 +776,6 @@ xfce_shortcuts_grabber_event_filter (GdkXEvent *gdk_xevent,
   gchar *raw_shortcut_name;
   gint timestamp;
   gint group = 0;
-
-  /* We only activate single modifier keys on release event to allow combinations
-   * such as Super to open a menu and Super+T to open a terminal: see
-   * https://gitlab.xfce.org/xfce/libxfce4ui/-/issues/1 */
-  static gboolean single_modifier_down = FALSE;
 
   g_return_val_if_fail (XFCE_IS_SHORTCUTS_GRABBER (grabber), GDK_FILTER_CONTINUE);
 
@@ -725,7 +796,20 @@ xfce_shortcuts_grabber_event_filter (GdkXEvent *gdk_xevent,
   group = grabber->priv->xkbStateGroup;
 #endif
 
-  if (xevent->type != KeyPress && !(xevent->type == KeyRelease && single_modifier_down))
+  if (xevent->type == GenericEvent && xevent->xcookie.extension == grabber->priv->xi_opcode && xevent->xcookie.data != NULL)
+    {
+      const XIRawEvent *raw = xevent->xcookie.data;
+      xfce_shortcuts_grabber_tap_event (grabber, xevent->xcookie.evtype, raw->detail, raw->time);
+      return GDK_FILTER_CONTINUE;
+    }
+
+  if (xevent->type == KeyRelease)
+    {
+      xfce_shortcuts_grabber_tap_event (grabber, XI_RawKeyRelease, xevent->xkey.keycode, xevent->xkey.time);
+      return GDK_FILTER_CONTINUE;
+    }
+
+  if (xevent->type != KeyPress)
     return GDK_FILTER_CONTINUE;
 
   context.result = NULL;
@@ -736,10 +820,6 @@ xfce_shortcuts_grabber_event_filter (GdkXEvent *gdk_xevent,
   gdk_x11_display_error_trap_push (display);
   mod_mask = gtk_accelerator_get_default_mod_mask ();
   modifiers = xevent->xkey.state;
-
-  /* Remove modifier added to single modifier key on release event */
-  if (xevent->type == KeyRelease && single_modifier_down)
-    modifiers = 0;
 
   gdk_keymap_translate_keyboard_state (gdk_keymap_get_for_display (display),
                                        xevent->xkey.keycode, modifiers, group,
@@ -790,15 +870,11 @@ xfce_shortcuts_grabber_event_filter (GdkXEvent *gdk_xevent,
 
   g_hash_table_find (grabber->priv->keys, (GHRFunc) find_event_key, &context);
 
-  single_modifier_down = FALSE;
   if (G_LIKELY (context.result != NULL))
     {
       /* We had a positive match */
-      if (xevent->type == KeyPress && is_modifier_key (context))
-        {
-          /* Will be activated on release event */
-          single_modifier_down = TRUE;
-        }
+      if (is_modifier_key (context))
+        xfce_shortcuts_grabber_start_tap (grabber, context.result, &xevent->xkey);
       else
         {
           g_signal_emit_by_name (grabber, "shortcut-activated",

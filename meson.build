@@ -52,6 +52,7 @@ sed = find_program('sed', required: true)
 x11_deps = []
 x11_deps += dependency('gdk-x11-3.0', version: dependency_versions['gtk'], required: get_option('x11'))
 x11_deps += dependency('x11', version: dependency_versions['libx11'], required: get_option('x11'))
+x11_deps += dependency('xi', required: get_option('x11'))
 
 # Feature: 'wayland'
 wayland_deps = []
