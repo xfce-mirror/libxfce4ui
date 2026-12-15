@@ -27,6 +27,7 @@ dependency_versions = {
   'libx11': '>= 1.8.7',
   'libice': '>= 1.0.10',
   'libsm': '>= 1.2.3',
+  'libxi': '>= 1.8.1',
 
   'libgtop': '>= 2.41.3',
   'epoxy': '>= 1.5.10',
@@ -52,6 +53,7 @@ sed = find_program('sed', required: true)
 x11_deps = []
 x11_deps += dependency('gdk-x11-3.0', version: dependency_versions['gtk'], required: get_option('x11'))
 x11_deps += dependency('x11', version: dependency_versions['libx11'], required: get_option('x11'))
+x11_deps += dependency('xi', version: dependency_versions['libxi'], required: get_option('x11'))
 
 # Feature: 'wayland'
 wayland_deps = []

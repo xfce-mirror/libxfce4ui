@@ -20,11 +20,13 @@
 
 #include <X11/XKBlib.h>
 #include <X11/Xlib.h>
+#include <X11/extensions/XInput2.h>
 #include <gdk/gdk.h>
 #include <gdk/gdkkeysyms.h>
 #include <gdk/gdkx.h>
 #include <gtk/gtk.h>
 #include <libxfce4util/libxfce4util.h>
+#include <string.h>
 
 #include "xfce-shortcuts-grabber.h"
 #include "xfce-shortcuts-marshal.h"
@@ -82,6 +84,9 @@ struct _XfceShortcutsGrabberPrivate
    * The reference count tracks the number of shortcuts that grab the XfceXGrab. */
   GHashTable *grabbed_keycodes;
 
+  gchar *tapped_shortcut;
+  gint tapped_keycode;
+
 #if TRACK_LAYOUT_CHANGE
   gint xkbEventType, xkbStateGroup;
 #endif
@@ -110,6 +115,69 @@ typedef struct _XfceXGrab
 
 
 G_DEFINE_TYPE_WITH_PRIVATE (XfceShortcutsGrabber, xfce_shortcuts_grabber, G_TYPE_OBJECT)
+
+
+
+/* raw events are selected on the root window once per process, as long as
+ * at least one grabber exists; -1 if XInput2 or raw events are unavailable */
+static gint xi_opcode = -1;
+static guint raw_events_users = 0;
+
+
+
+static gboolean
+xfce_shortcuts_grabber_has_raw_events (void)
+{
+  GdkDisplay *display = gdk_display_get_default ();
+  gint major = 2, minor = 1;
+
+  /* since XInput 2.1, raw events are delivered even while another client
+   * grabs the keyboard */
+  gdk_x11_display_error_trap_push (display);
+  Status status = XIQueryVersion (gdk_x11_display_get_xdisplay (display), &major, &minor);
+  return gdk_x11_display_error_trap_pop (display) == 0 && status == Success && (major > 2 || minor >= 1);
+}
+
+
+
+static gboolean
+xfce_shortcuts_grabber_select_raw_events (gboolean select)
+{
+  GdkDisplay *display = gdk_display_get_default ();
+  Display *xdisplay = gdk_x11_display_get_xdisplay (display);
+  Window root = gdk_x11_get_default_root_xwindow ();
+  unsigned char bits[XIMaskLen (XI_LASTEVENT)] = { 0 };
+  XIEventMask mask = { XIAllMasterDevices, sizeof (bits), bits };
+
+  gdk_x11_display_error_trap_push (display);
+
+  /* keep the events GDK selected on the root window for the same devices */
+  gint n_masks = 0;
+  XIEventMask *current = XIGetSelectedEvents (xdisplay, root, &n_masks);
+  if (current != NULL)
+    {
+      for (gint i = 0; i < n_masks; i++)
+        if (current[i].deviceid == XIAllMasterDevices)
+          memcpy (bits, current[i].mask, MIN (current[i].mask_len, (gint) sizeof (bits)));
+      XFree (current);
+    }
+
+  if (select)
+    {
+      XISetMask (bits, XI_RawKeyPress);
+      XISetMask (bits, XI_RawKeyRelease);
+      XISetMask (bits, XI_RawButtonPress);
+    }
+  else
+    {
+      XIClearMask (bits, XI_RawKeyPress);
+      XIClearMask (bits, XI_RawKeyRelease);
+      XIClearMask (bits, XI_RawButtonPress);
+    }
+
+  XISelectEvents (xdisplay, root, &mask, 1);
+  return gdk_x11_display_error_trap_pop (display) == 0;
+}
 
 
 
@@ -191,6 +259,18 @@ xfce_shortcuts_grabber_init (XfceShortcutsGrabber *grabber)
   g_signal_connect (keymap, "keys-changed", G_CALLBACK (xfce_shortcuts_grabber_keys_changed),
                     grabber);
 
+  /* Single modifier shortcuts (e.g. Super) are followed through XInput2 raw
+   * events when possible, see xfce_shortcuts_grabber_start_tap() */
+  if (raw_events_users == 0)
+    {
+      gint xi_event, xi_error;
+      if (!XQueryExtension (xdisplay, "XInputExtension", &xi_opcode, &xi_event, &xi_error)
+          || !xfce_shortcuts_grabber_has_raw_events ()
+          || !xfce_shortcuts_grabber_select_raw_events (TRUE))
+        xi_opcode = -1;
+    }
+  raw_events_users++;
+
 #if TRACK_LAYOUT_CHANGE
   if (G_UNLIKELY (!XkbQueryExtension (xdisplay, 0, &grabber->priv->xkbEventType, 0, 0, 0)))
     grabber->priv->xkbEventType = -1;
@@ -214,6 +294,13 @@ xfce_shortcuts_grabber_finalize (GObject *object)
   xfce_shortcuts_grabber_ungrab_all (grabber);
   g_hash_table_unref (grabber->priv->keys);
   g_hash_table_unref (grabber->priv->grabbed_keycodes);
+
+  raw_events_users--;
+  if (raw_events_users == 0 && xi_opcode != -1)
+    {
+      xfce_shortcuts_grabber_select_raw_events (FALSE);
+      xi_opcode = -1;
+    }
 
   (*G_OBJECT_CLASS (xfce_shortcuts_grabber_parent_class)->finalize) (object);
 }
@@ -308,6 +395,7 @@ ungrab_key (gpointer shortcut,
 static void
 xfce_shortcuts_grabber_ungrab_all (XfceShortcutsGrabber *grabber)
 {
+  g_clear_pointer (&grabber->priv->tapped_shortcut, g_free);
   g_hash_table_foreach (grabber->priv->keys, ungrab_key, grabber);
 }
 
@@ -686,6 +774,47 @@ is_modifier_key (struct EventKeyFindContext context)
 
 
 
+static gboolean
+xfce_shortcuts_grabber_start_tap (XfceShortcutsGrabber *grabber,
+                                  const gchar *shortcut,
+                                  const XKeyEvent *xkey)
+{
+  /* The shortcut runs on release, and only if no other key or button was
+   * pressed meanwhile. Release the keyboard right away so combinations
+   * grabbed by other clients (e.g. Super+Tab in xfwm4) still work. Raw events
+   * are selected again in case the root window selection was changed since. */
+  gboolean started = xfce_shortcuts_grabber_select_raw_events (TRUE);
+
+  if (started)
+    {
+      XUngrabKeyboard (xkey->display, xkey->time);
+      g_free (grabber->priv->tapped_shortcut);
+      grabber->priv->tapped_shortcut = g_strdup (shortcut);
+      grabber->priv->tapped_keycode = xkey->keycode;
+    }
+
+  return started;
+}
+
+
+
+static void
+xfce_shortcuts_grabber_tap_event (XfceShortcutsGrabber *grabber,
+                                  const XIRawEvent *raw)
+{
+  if (raw->evtype == XI_RawKeyRelease && raw->detail == grabber->priv->tapped_keycode)
+    {
+      gchar *shortcut = g_steal_pointer (&grabber->priv->tapped_shortcut);
+      g_signal_emit_by_name (grabber, "shortcut-activated", shortcut, (gint) raw->time);
+      g_free (shortcut);
+    }
+  else if (raw->evtype == XI_RawButtonPress
+           || (raw->evtype == XI_RawKeyPress && raw->detail != grabber->priv->tapped_keycode))
+    g_clear_pointer (&grabber->priv->tapped_shortcut, g_free);
+}
+
+
+
 static GdkFilterReturn
 xfce_shortcuts_grabber_event_filter (GdkXEvent *gdk_xevent,
                                      GdkEvent *event,
@@ -724,6 +853,12 @@ xfce_shortcuts_grabber_event_filter (GdkXEvent *gdk_xevent,
     }
   group = grabber->priv->xkbStateGroup;
 #endif
+
+  if (grabber->priv->tapped_shortcut != NULL
+      && xevent->type == GenericEvent
+      && xevent->xcookie.extension == xi_opcode
+      && xevent->xcookie.data != NULL)
+    xfce_shortcuts_grabber_tap_event (grabber, xevent->xcookie.data);
 
   if (xevent->type != KeyPress && !(xevent->type == KeyRelease && single_modifier_down))
     return GDK_FILTER_CONTINUE;
@@ -796,8 +931,11 @@ xfce_shortcuts_grabber_event_filter (GdkXEvent *gdk_xevent,
       /* We had a positive match */
       if (xevent->type == KeyPress && is_modifier_key (context))
         {
-          /* Will be activated on release event */
-          single_modifier_down = TRUE;
+          if (xi_opcode == -1 || !xfce_shortcuts_grabber_start_tap (grabber, context.result, &xevent->xkey))
+            {
+              /* Will be activated on release event */
+              single_modifier_down = TRUE;
+            }
         }
       else
         {
@@ -862,6 +1000,8 @@ xfce_shortcuts_grabber_remove (XfceShortcutsGrabber *grabber,
 
   if (G_LIKELY (key != NULL))
     {
+      if (g_strcmp0 (grabber->priv->tapped_shortcut, shortcut) == 0)
+        g_clear_pointer (&grabber->priv->tapped_shortcut, g_free);
       xfce_shortcuts_grabber_ungrab (grabber, key);
       g_hash_table_remove (grabber->priv->keys, shortcut);
     }
