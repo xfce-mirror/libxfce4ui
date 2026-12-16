@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Libxfce4ui\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-11-25 00:46+0100\n"
+"POT-Creation-Date: 2026-12-16 12:46+0100\n"
 "PO-Revision-Date: 2013-07-02 20:33+0000\n"
 "Last-Translator: Hugo Carvalho <hugokarvalho@hotmail.com>, 2019-2026\n"
 "Language-Team: Portuguese (http://app.transifex.com/xfce/libxfce4ui/language/pt/)\n"
@@ -280,6 +280,14 @@ msgstr "Falha ao carregar a imagem \"%s\": Motivo desconhecido, provavelmente um
 msgid "Failed to open \"%s\"."
 msgstr "Falha ao abrir \"%s\"."
 
+#: libxfce4ui/xfce-gtk-extensions.c:1660
+msgid "The server stopped sending data"
+msgstr "O servidor deixou de enviar dados"
+
+#: libxfce4ui/xfce-gtk-extensions.c:1691
+msgid "Failed to get directory of destination file"
+msgstr "Falha ao obter o diretório do ficheiro de destino"
+
 #. XFCE_ICON_CHOOSER_CONTEXT_ACTIONS
 #: libxfce4ui/xfce-icon-chooser-dialog.c:119
 msgid "Action Icons"
@@ -370,6 +378,15 @@ msgstr "Ícone de pe_squisa:"
 msgid "Clear search field"
 msgstr "Limpar campo de pesquisa"
 
+#: libxfce4ui/xfce-shortcuts-portal.c:343
+#, c-format
+msgid "The portal refused the request (response %u)"
+msgstr "O portal recusou o pedido (resposta %u)"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:452
+msgid "The desktop portal is not running"
+msgstr "O portal não está a funcionar"
+
 #: libxfce4ui/xfce-sm-client.c:1513
 msgid "Session management client ID"
 msgstr "ID do gestor de sessões"
@@ -400,7 +417,7 @@ msgid "Session manager did not return a valid client id"
 msgstr "O gestor de sessão não devolveu uma identificação válida"
 
 #. print warning for user
-#: libxfce4ui/xfce-spawn.c:350
+#: libxfce4ui/xfce-spawn.c:335
 #, c-format
 msgid ""
 "Working directory \"%s\" does not exist. It won't be used when spawning "
