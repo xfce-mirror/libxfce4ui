@@ -1469,8 +1469,9 @@ typedef struct
   GBytes *fallback;
   GFile *dest;
   GFile *fallback_dest;
+  GFile *final_dest;
+  GFile *final_dest_temp;
   GBytes *bytes;
-  GFile *saved;
   GCancellable *load_cancellable;
   gulong cancelled_id;
   guint timeout_id;
@@ -1487,9 +1488,9 @@ xfce_dropped_image_free (XfceDroppedImage *image)
     g_bytes_unref (image->fallback);
   g_object_unref (image->dest);
   g_clear_object (&image->fallback_dest);
+  g_clear_object (&image->final_dest_temp);
   if (image->bytes != NULL)
     g_bytes_unref (image->bytes);
-  g_clear_object (&image->saved);
   g_object_unref (image->load_cancellable);
   g_free (image);
 }
@@ -1534,6 +1535,27 @@ xfce_dropped_image_progress (const gchar *contents,
 
 
 static void
+xfce_dropped_image_renamed (GObject *source,
+                            GAsyncResult *result,
+                            gpointer data)
+{
+  GTask *task = data;
+  XfceDroppedImage *image = g_task_get_task_data (task);
+  GError *error = NULL;
+
+  if (!g_file_move_finish (G_FILE (source), result, &error))
+    {
+      g_file_delete_async (image->final_dest_temp, G_PRIORITY_LOW, NULL, NULL, NULL);
+      g_task_return_error (task, error);
+    }
+  else
+    g_task_return_pointer (task, g_object_ref (image->final_dest), g_object_unref);
+  g_object_unref (task);
+}
+
+
+
+static void
 xfce_dropped_image_written (GObject *source,
                             GAsyncResult *result,
                             gpointer data)
@@ -1543,10 +1565,14 @@ xfce_dropped_image_written (GObject *source,
   GError *error = NULL;
 
   if (g_output_stream_splice_finish (G_OUTPUT_STREAM (source), result, &error) < 0)
-    g_task_return_error (task, error);
+    {
+      g_file_delete_async (image->final_dest_temp, G_PRIORITY_LOW, NULL, NULL, NULL);
+      g_task_return_error (task, error);
+      g_object_unref (task);
+    }
   else
-    g_task_return_pointer (task, g_object_ref (image->saved), g_object_unref);
-  g_object_unref (task);
+    g_file_move_async (image->final_dest_temp, image->final_dest, G_FILE_COPY_NONE, g_task_get_priority (task),
+                       g_task_get_cancellable (task), NULL, NULL, xfce_dropped_image_renamed, task);
 }
 
 
@@ -1565,7 +1591,6 @@ xfce_dropped_image_created (GObject *source,
     {
       GInputStream *input = g_memory_input_stream_new_from_bytes (image->bytes);
 
-      image->saved = g_object_ref (G_FILE (source));
       g_output_stream_splice_async (G_OUTPUT_STREAM (stream), input,
                                     G_OUTPUT_STREAM_SPLICE_CLOSE_SOURCE | G_OUTPUT_STREAM_SPLICE_CLOSE_TARGET,
                                     g_task_get_priority (task), g_task_get_cancellable (task),
@@ -1592,19 +1617,18 @@ xfce_dropped_image_loaded (GObject *source,
   GError *error = NULL;
   gchar *contents;
   gsize length;
-  GFile *dest = NULL;
 
   g_cancellable_disconnect (g_task_get_cancellable (task), image->cancelled_id);
   if (g_file_load_partial_contents_finish (G_FILE (source), result, &contents, &length, NULL, &error))
     {
       image->bytes = g_bytes_new_take (contents, length);
-      dest = image->dest;
+      image->final_dest = image->dest;
     }
   else if (image->fallback != NULL && !g_task_return_error_if_cancelled (task))
     {
       g_error_free (error);
       image->bytes = g_bytes_ref (image->fallback);
-      dest = image->fallback_dest;
+      image->final_dest = image->fallback_dest;
     }
   else
     {
@@ -1619,9 +1643,28 @@ xfce_dropped_image_loaded (GObject *source,
         g_error_free (error);
     }
 
-  if (dest != NULL)
-    g_file_create_async (dest, G_FILE_CREATE_NONE, g_task_get_priority (task),
-                         g_task_get_cancellable (task), xfce_dropped_image_created, task);
+  if (image->final_dest != NULL)
+    {
+      GFile *dest_dir = g_file_get_parent (image->final_dest);
+      if (dest_dir != NULL)
+        {
+          gchar *dest_filename = g_file_get_basename (image->final_dest);
+          gchar *dest_tempfilename = g_strdup_printf (".%s.tmp.%d", dest_filename, g_random_int ());
+          image->final_dest_temp = g_file_get_child (dest_dir, dest_tempfilename);
+          g_file_create_async (image->final_dest_temp, G_FILE_CREATE_NONE, g_task_get_priority (task),
+                               g_task_get_cancellable (task), xfce_dropped_image_created, task);
+
+          g_free (dest_filename);
+          g_free (dest_tempfilename);
+          g_object_unref (dest_dir);
+        }
+      else
+        {
+          error = g_error_new_literal (G_IO_ERROR, G_IO_ERROR_UNKNOWN, _("Failed to get directory of destination file"));
+          g_task_return_error (task, error);
+          g_object_unref (task);
+        }
+    }
   else
     g_object_unref (task);
 }
