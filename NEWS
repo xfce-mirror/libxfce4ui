@@ -1,3 +1,26 @@
+4.21.11 (2026-12-16)
+=======
+- dropped image: put load timeout on the same context as the task
+- dropped image: don't call g_cancellable_disconnect() on NULL
+- dropped image: only store fallback_dest if fallback is not NULL
+- dropped image: cancel load timeout once load complete
+- dropped image: write to temporary file first, then rename
+- gtk-extensions: Add a helper to save images dropped from browsers
+- shortcuts-grabber: move static flag to per-instance struct
+- shortcuts-grabber: disconnect keys-changed and event filter in 
+finalize
+- shortcuts-grabber: request xinput 2.4
+- shortcuts-grabber: Don't block other shortcuts with a single modifier
+- docs: Fix index and property warnings
+- docs: Add the 4.21.11 API index
+- shortcuts-portal: Fix Since tags
+- ci: Add scan-build false positives for the shortcuts portal
+- Add a helper for global keyboard shortcuts on Wayland
+- Delete leftover code related to libstartup-notification
+- I18n: Update po/LINGUAS list
+- Translation Updates:
+  Georgian, Hungarian, Latin, Latvian, Occitan (post 1500), Russian
+
 4.21.10 (2026-11-30)
 =======
 - wayland: clear previous active offer when becoming selection owner
