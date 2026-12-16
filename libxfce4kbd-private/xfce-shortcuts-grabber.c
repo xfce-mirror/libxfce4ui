@@ -129,7 +129,10 @@ static gboolean
 xfce_shortcuts_grabber_has_raw_events (void)
 {
   GdkDisplay *display = gdk_display_get_default ();
-  gint major = 2, minor = 1;
+  /* GDK will have already called XIQueryVersion() requesting version 2.4. The
+   * docs say that if you request anything lower than 2.2 after already
+   * requesting something >= 2.2, then you get an error. */
+  gint major = 2, minor = 4;
 
   /* since XInput 2.1, raw events are delivered even while another client
    * grabs the keyboard */
