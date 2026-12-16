@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Libxfce4ui\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-11-25 00:46+0100\n"
+"POT-Creation-Date: 2026-12-16 12:46+0100\n"
 "PO-Revision-Date: 2013-07-02 20:33+0000\n"
 "Last-Translator: Emanuele Petriglia <inbox@emanuelepetriglia.com>, 2025-2026\n"
 "Language-Team: Italian (http://app.transifex.com/xfce/libxfce4ui/language/it/)\n"
@@ -284,6 +284,14 @@ msgstr "Impossibile caricare l'immagine \"%s\": ragione sconosciuta, probabilmen
 msgid "Failed to open \"%s\"."
 msgstr "Impossibile aprire \"%s\"."
 
+#: libxfce4ui/xfce-gtk-extensions.c:1660
+msgid "The server stopped sending data"
+msgstr "Il server ha smesso di inviare dati"
+
+#: libxfce4ui/xfce-gtk-extensions.c:1691
+msgid "Failed to get directory of destination file"
+msgstr "Impossibile ottenere la cartella del file di destinazione"
+
 #. XFCE_ICON_CHOOSER_CONTEXT_ACTIONS
 #: libxfce4ui/xfce-icon-chooser-dialog.c:119
 msgid "Action Icons"
@@ -374,6 +382,15 @@ msgstr "C_erca icona:"
 msgid "Clear search field"
 msgstr "Pulisci il campo di ricerca"
 
+#: libxfce4ui/xfce-shortcuts-portal.c:343
+#, c-format
+msgid "The portal refused the request (response %u)"
+msgstr "Il portale ha rifiutato la richiesta (risposta %u)"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:452
+msgid "The desktop portal is not running"
+msgstr "Il portale desktop non è in esecuzione"
+
 #: libxfce4ui/xfce-sm-client.c:1513
 msgid "Session management client ID"
 msgstr "Client ID del gestore di sessione"
@@ -404,7 +421,7 @@ msgid "Session manager did not return a valid client id"
 msgstr "Il gestore della sessione non ha restituito un client ID valido"
 
 #. print warning for user
-#: libxfce4ui/xfce-spawn.c:350
+#: libxfce4ui/xfce-spawn.c:335
 #, c-format
 msgid ""
 "Working directory \"%s\" does not exist. It won't be used when spawning "
