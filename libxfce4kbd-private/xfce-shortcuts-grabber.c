@@ -294,6 +294,11 @@ xfce_shortcuts_grabber_finalize (GObject *object)
 {
   XfceShortcutsGrabber *grabber = XFCE_SHORTCUTS_GRABBER (object);
 
+  GdkKeymap *keymap = gdk_keymap_get_for_display (gdk_display_get_default ());
+  g_signal_handlers_disconnect_by_data (keymap, grabber);
+
+  gdk_window_remove_filter (NULL, xfce_shortcuts_grabber_event_filter, grabber);
+
   xfce_shortcuts_grabber_ungrab_all (grabber);
   g_hash_table_unref (grabber->priv->keys);
   g_hash_table_unref (grabber->priv->grabbed_keycodes);
