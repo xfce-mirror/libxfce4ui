@@ -32,7 +32,7 @@
  * instances in the same process, e.g. panel plugins, can register with
  * different application IDs.
  *
- * Since: 4.21.10
+ * Since: 4.21.11
  **/
 
 #include <libxfce4util/libxfce4util.h>
@@ -127,7 +127,7 @@ xfce_shortcuts_portal_class_init (XfceShortcutsPortalClass *klass)
    * the name of an installed desktop file, without the ".desktop"
    * suffix.
    *
-   * Since: 4.21.10
+   * Since: 4.21.11
    **/
   g_object_class_install_property (object_class, PROP_APP_ID,
                                    g_param_spec_string ("app-id", NULL, NULL, NULL,
@@ -143,7 +143,7 @@ xfce_shortcuts_portal_class_init (XfceShortcutsPortalClass *klass)
    *
    * Emitted when one of the registered shortcuts is pressed.
    *
-   * Since: 4.21.10
+   * Since: 4.21.11
    **/
   portal_signals[ACTIVATED] = g_signal_new ("activated",
                                             G_TYPE_FROM_CLASS (klass),
@@ -159,7 +159,7 @@ xfce_shortcuts_portal_class_init (XfceShortcutsPortalClass *klass)
    * Emitted when the shortcuts could not be registered, for example because
    * the portal is not running or refused the session.
    *
-   * Since: 4.21.10
+   * Since: 4.21.11
    **/
   portal_signals[ERROR] = g_signal_new ("error",
                                         G_TYPE_FROM_CLASS (klass),
@@ -555,7 +555,7 @@ xfce_shortcuts_portal_finalize (GObject *object)
  *
  * Return value: (transfer full): a new #XfceShortcutsPortal.
  *
- * Since: 4.21.10
+ * Since: 4.21.11
  **/
 XfceShortcutsPortal *
 xfce_shortcuts_portal_new (const gchar *app_id)
@@ -576,7 +576,7 @@ xfce_shortcuts_portal_new (const gchar *app_id)
  * Replaces the registered shortcuts. @ids and @triggers must have the
  * same length.
  *
- * Since: 4.21.10
+ * Since: 4.21.11
  **/
 void
 xfce_shortcuts_portal_set_shortcuts (XfceShortcutsPortal *portal,
