@@ -1474,7 +1474,7 @@ typedef struct
   GBytes *bytes;
   GCancellable *load_cancellable;
   gulong cancelled_id;
-  guint timeout_id;
+  GSource *timeout;
 } XfceDroppedImage;
 
 
@@ -1482,8 +1482,11 @@ typedef struct
 static void
 xfce_dropped_image_free (XfceDroppedImage *image)
 {
-  if (image->timeout_id != 0)
-    g_source_remove (image->timeout_id);
+  if (image->timeout != NULL)
+    {
+      g_source_destroy (image->timeout);
+      g_source_unref (image->timeout);
+    }
   if (image->fallback != NULL)
     g_bytes_unref (image->fallback);
   g_object_unref (image->dest);
@@ -1497,13 +1500,15 @@ xfce_dropped_image_free (XfceDroppedImage *image)
 
 
 
-static void
+static gboolean
 xfce_dropped_image_timeout (gpointer data)
 {
   XfceDroppedImage *image = data;
 
-  image->timeout_id = 0;
+  g_clear_pointer (&image->timeout, g_source_unref);
   g_cancellable_cancel (image->load_cancellable);
+
+  return G_SOURCE_REMOVE;
 }
 
 
@@ -1517,6 +1522,23 @@ xfce_dropped_image_cancelled (GCancellable *cancellable,
 
 
 
+static void
+xfce_dropped_image_reset_load_timeout (XfceDroppedImage *image)
+{
+  if (image->timeout != NULL)
+    {
+      g_source_destroy (image->timeout);
+      g_clear_pointer (&image->timeout, g_source_unref);
+    }
+
+  GMainContext *context = g_main_context_get_thread_default ();
+  image->timeout = g_timeout_source_new_seconds (15);
+  g_source_set_callback (image->timeout, xfce_dropped_image_timeout, image, NULL);
+  g_source_attach (image->timeout, context);
+}
+
+
+
 static gboolean
 xfce_dropped_image_progress (const gchar *contents,
                              goffset size,
@@ -1524,11 +1546,8 @@ xfce_dropped_image_progress (const gchar *contents,
 {
   XfceDroppedImage *image = g_task_get_task_data (data);
 
-  if (image->timeout_id != 0)
-    {
-      g_source_remove (image->timeout_id);
-      image->timeout_id = g_timeout_add_seconds_once (15, xfce_dropped_image_timeout, image);
-    }
+  if (image->timeout != NULL)
+    xfce_dropped_image_reset_load_timeout (image);
   return TRUE;
 }
 
@@ -1635,7 +1654,7 @@ xfce_dropped_image_loaded (GObject *source,
     }
   else
     {
-      if (image->timeout_id == 0 && g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+      if (image->timeout == NULL && g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
         {
           g_error_free (error);
           error = g_error_new_literal (G_IO_ERROR, G_IO_ERROR_TIMED_OUT, _("The server stopped sending data"));
@@ -1646,7 +1665,11 @@ xfce_dropped_image_loaded (GObject *source,
         g_error_free (error);
     }
 
-  g_clear_handle_id (&image->timeout_id, g_source_remove);
+  if (image->timeout != NULL)
+    {
+      g_source_destroy (image->timeout);
+      g_clear_pointer (&image->timeout, g_source_unref);
+    }
 
   if (image->final_dest != NULL)
     {
@@ -1727,7 +1750,7 @@ xfce_gtk_save_dropped_image_async (GFile *source,
   if (cancellable != NULL)
     image->cancelled_id = g_cancellable_connect (cancellable, G_CALLBACK (xfce_dropped_image_cancelled),
                                                  g_object_ref (image->load_cancellable), g_object_unref);
-  image->timeout_id = g_timeout_add_seconds_once (15, xfce_dropped_image_timeout, image);
+  xfce_dropped_image_reset_load_timeout (image);
 
   task = g_task_new (NULL, cancellable, callback, user_data);
   g_task_set_source_tag (task, xfce_gtk_save_dropped_image_async);
