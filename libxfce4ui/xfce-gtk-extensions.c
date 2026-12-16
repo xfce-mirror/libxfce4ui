@@ -1618,7 +1618,10 @@ xfce_dropped_image_loaded (GObject *source,
   gchar *contents;
   gsize length;
 
-  g_cancellable_disconnect (g_task_get_cancellable (task), image->cancelled_id);
+  GCancellable *cancellable = g_task_get_cancellable (task);
+  if (cancellable != NULL)
+    g_cancellable_disconnect (cancellable, image->cancelled_id);
+
   if (g_file_load_partial_contents_finish (G_FILE (source), result, &contents, &length, NULL, &error))
     {
       image->bytes = g_bytes_new_take (contents, length);
