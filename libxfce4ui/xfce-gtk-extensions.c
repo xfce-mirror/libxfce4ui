@@ -1643,6 +1643,8 @@ xfce_dropped_image_loaded (GObject *source,
         g_error_free (error);
     }
 
+  g_clear_handle_id (&image->timeout_id, g_source_remove);
+
   if (image->final_dest != NULL)
     {
       GFile *dest_dir = g_file_get_parent (image->final_dest);
