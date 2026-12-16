@@ -87,6 +87,11 @@ struct _XfceShortcutsGrabberPrivate
   gchar *tapped_shortcut;
   gint tapped_keycode;
 
+  /* We only activate single modifier keys on release event to allow combinations
+   * such as Super to open a menu and Super+T to open a terminal: see
+   * https://gitlab.xfce.org/xfce/libxfce4ui/-/issues/1 */
+  gboolean single_modifier_down;
+
 #if TRACK_LAYOUT_CHANGE
   gint xkbEventType, xkbStateGroup;
 #endif
@@ -838,11 +843,6 @@ xfce_shortcuts_grabber_event_filter (GdkXEvent *gdk_xevent,
   gint timestamp;
   gint group = 0;
 
-  /* We only activate single modifier keys on release event to allow combinations
-   * such as Super to open a menu and Super+T to open a terminal: see
-   * https://gitlab.xfce.org/xfce/libxfce4ui/-/issues/1 */
-  static gboolean single_modifier_down = FALSE;
-
   g_return_val_if_fail (XFCE_IS_SHORTCUTS_GRABBER (grabber), GDK_FILTER_CONTINUE);
 
 #if TRACK_LAYOUT_CHANGE
@@ -868,7 +868,7 @@ xfce_shortcuts_grabber_event_filter (GdkXEvent *gdk_xevent,
       && xevent->xcookie.data != NULL)
     xfce_shortcuts_grabber_tap_event (grabber, xevent->xcookie.data);
 
-  if (xevent->type != KeyPress && !(xevent->type == KeyRelease && single_modifier_down))
+  if (xevent->type != KeyPress && !(xevent->type == KeyRelease && grabber->priv->single_modifier_down))
     return GDK_FILTER_CONTINUE;
 
   context.result = NULL;
@@ -881,7 +881,7 @@ xfce_shortcuts_grabber_event_filter (GdkXEvent *gdk_xevent,
   modifiers = xevent->xkey.state;
 
   /* Remove modifier added to single modifier key on release event */
-  if (xevent->type == KeyRelease && single_modifier_down)
+  if (xevent->type == KeyRelease && grabber->priv->single_modifier_down)
     modifiers = 0;
 
   gdk_keymap_translate_keyboard_state (gdk_keymap_get_for_display (display),
@@ -933,7 +933,7 @@ xfce_shortcuts_grabber_event_filter (GdkXEvent *gdk_xevent,
 
   g_hash_table_find (grabber->priv->keys, (GHRFunc) find_event_key, &context);
 
-  single_modifier_down = FALSE;
+  grabber->priv->single_modifier_down = FALSE;
   if (G_LIKELY (context.result != NULL))
     {
       /* We had a positive match */
@@ -942,7 +942,7 @@ xfce_shortcuts_grabber_event_filter (GdkXEvent *gdk_xevent,
           if (xi_opcode == -1 || !xfce_shortcuts_grabber_start_tap (grabber, context.result, &xevent->xkey))
             {
               /* Will be activated on release event */
-              single_modifier_down = TRUE;
+              grabber->priv->single_modifier_down = TRUE;
             }
         }
       else
