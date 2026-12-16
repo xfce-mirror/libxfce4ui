@@ -6,7 +6,7 @@
 # Charles Monzat <c.monzat@laposte.net>, 2018
 # David D, 2023
 # jc1 <jc1.quebecos@gmail.com>, 2013
-# jc1 <jc1.quebecos@gmail.com>, 2013,2020-2022
+# jc1 <jc1.quebecos@gmail.com>, 2013,2020-2022,2026
 # Lucie <theluc7andcompagnie@gmail.com>, 2020
 # math Matmutant <matmutant@gmail.com>, 2016
 # math Matmutant <matmutant@gmail.com>, 2016
@@ -20,9 +20,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Libxfce4ui\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-11-25 00:46+0100\n"
+"POT-Creation-Date: 2026-12-16 12:46+0100\n"
 "PO-Revision-Date: 2013-07-02 20:33+0000\n"
-"Last-Translator: Wallon <wallon@ik.me>, 2026\n"
+"Last-Translator: jc1 <jc1.quebecos@gmail.com>, 2013,2020-2022,2026\n"
 "Language-Team: French (http://app.transifex.com/xfce/libxfce4ui/language/fr/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -291,6 +291,14 @@ msgstr "Impossible de charger l’image « %s » : la raison est inconnue, l�
 msgid "Failed to open \"%s\"."
 msgstr "Impossible d’ouvrir « %s »."
 
+#: libxfce4ui/xfce-gtk-extensions.c:1660
+msgid "The server stopped sending data"
+msgstr "Le serveur a cessé d’envoyer des données."
+
+#: libxfce4ui/xfce-gtk-extensions.c:1691
+msgid "Failed to get directory of destination file"
+msgstr "Impossible d'obtenir le répertoire du fichier de destination"
+
 #. XFCE_ICON_CHOOSER_CONTEXT_ACTIONS
 #: libxfce4ui/xfce-icon-chooser-dialog.c:119
 msgid "Action Icons"
@@ -381,6 +389,15 @@ msgstr "_Rechercher une icône :"
 msgid "Clear search field"
 msgstr "Effacer le champ de recherche"
 
+#: libxfce4ui/xfce-shortcuts-portal.c:343
+#, c-format
+msgid "The portal refused the request (response %u)"
+msgstr "Le portail a rejeté la demande (réponse %u)"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:452
+msgid "The desktop portal is not running"
+msgstr "Le portail de bureau n’est pas en cours d’exécution."
+
 #: libxfce4ui/xfce-sm-client.c:1513
 msgid "Session management client ID"
 msgstr "ID client du gestionnaire de session"
@@ -411,7 +428,7 @@ msgid "Session manager did not return a valid client id"
 msgstr "Le gestionnaire de session n’a pas retourné un ID client valide"
 
 #. print warning for user
-#: libxfce4ui/xfce-spawn.c:350
+#: libxfce4ui/xfce-spawn.c:335
 #, c-format
 msgid ""
 "Working directory \"%s\" does not exist. It won't be used when spawning "
