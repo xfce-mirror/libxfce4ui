@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Libxfce4ui\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-11-25 00:46+0100\n"
+"POT-Creation-Date: 2026-12-16 12:46+0100\n"
 "PO-Revision-Date: 2013-07-02 20:33+0000\n"
 "Last-Translator: Kiril Kirilov <cybercop_montana@abv.bg>, 2015-2017,2019-2026\n"
 "Language-Team: Bulgarian (http://app.transifex.com/xfce/libxfce4ui/language/bg/)\n"
@@ -283,6 +283,14 @@ msgstr "Не може да се зареди изображението „%s“
 msgid "Failed to open \"%s\"."
 msgstr "Не може да се отвори „%s“."
 
+#: libxfce4ui/xfce-gtk-extensions.c:1660
+msgid "The server stopped sending data"
+msgstr "Сървърът спря да изпраща данни"
+
+#: libxfce4ui/xfce-gtk-extensions.c:1691
+msgid "Failed to get directory of destination file"
+msgstr "Неуспешно извличане на директорията на целевия файл"
+
 #. XFCE_ICON_CHOOSER_CONTEXT_ACTIONS
 #: libxfce4ui/xfce-icon-chooser-dialog.c:119
 msgid "Action Icons"
@@ -373,6 +381,15 @@ msgstr "Търси икона:"
 msgid "Clear search field"
 msgstr "Изчисти полето за търсене"
 
+#: libxfce4ui/xfce-shortcuts-portal.c:343
+#, c-format
+msgid "The portal refused the request (response %u)"
+msgstr "Порталът отхвърли заявката (отговор %u)"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:452
+msgid "The desktop portal is not running"
+msgstr "Десктоп порталът не работи"
+
 #: libxfce4ui/xfce-sm-client.c:1513
 msgid "Session management client ID"
 msgstr "Клиентски идентификатор на управителя на сесиите"
@@ -403,7 +420,7 @@ msgid "Session manager did not return a valid client id"
 msgstr "Управителят на сесиите не е върнал правилен идентификатор на клиента"
 
 #. print warning for user
-#: libxfce4ui/xfce-spawn.c:350
+#: libxfce4ui/xfce-spawn.c:335
 #, c-format
 msgid ""
 "Working directory \"%s\" does not exist. It won't be used when spawning "
