@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Libxfce4ui\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-11-13 00:46+0100\n"
+"POT-Creation-Date: 2026-12-16 12:46+0100\n"
 "PO-Revision-Date: 2013-07-02 20:33+0000\n"
 "Last-Translator: Priit Jõerüüt <transifex@joeruut.com>, 2020-2026\n"
 "Language-Team: Estonian (http://app.transifex.com/xfce/libxfce4ui/language/et/)\n"
@@ -139,6 +139,34 @@ msgstr "BSD"
 msgid "Copyright"
 msgstr "Autoriõigused"
 
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:249
+#, c-format
+msgid "Clipboard read timed out after %d ms"
+msgstr "Lõikelaua lugemine aegus %d millisekundi möödumisel"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:260
+#, c-format
+msgid "Clipboard poll failed: %s"
+msgstr "Lõikelaua pollimine ei õnnestunud: %s"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:282
+#, c-format
+msgid "Clipboard read failed: %s"
+msgstr "Lõikelaua lugemine ei õnnestunud: %s"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:398
+msgid "There is no selection to persist"
+msgstr "Pole ühtegi valikut, mida meelde jätta"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:461
+#, c-format
+msgid "Clipboard read for type %s returned no data"
+msgstr "„%s“ tüübi lugemisel lõikelaualt selgus, et andmeid pole"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:479
+msgid "The selection was empty"
+msgstr "Antud valik on tühi"
+
 #: libxfce4ui/xfce-dialogs.c:104
 msgid "Failed to open web browser for online documentation"
 msgstr "Veebibrauseri avamine veebis asuvate juhendite lugemiseks ei õnnestunud"
@@ -251,6 +279,14 @@ msgstr "„%s“ pildi laadimine ei õnnestunud: põhjust ei tea, pildifail on t
 msgid "Failed to open \"%s\"."
 msgstr "„%s” avamine ei õnnestunud."
 
+#: libxfce4ui/xfce-gtk-extensions.c:1660
+msgid "The server stopped sending data"
+msgstr "Server lõpetas andmete edastamise"
+
+#: libxfce4ui/xfce-gtk-extensions.c:1691
+msgid "Failed to get directory of destination file"
+msgstr "Sihtfaili kausta tuvastamine ei õnnestunud"
+
 #. XFCE_ICON_CHOOSER_CONTEXT_ACTIONS
 #: libxfce4ui/xfce-icon-chooser-dialog.c:119
 msgid "Action Icons"
@@ -341,6 +377,15 @@ msgstr "Ikooni _otsing:"
 msgid "Clear search field"
 msgstr "Otsingu teksti tühjendamine"
 
+#: libxfce4ui/xfce-shortcuts-portal.c:343
+#, c-format
+msgid "The portal refused the request (response %u)"
+msgstr "Portaal keeldus päringust (vastus: %u)"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:452
+msgid "The desktop portal is not running"
+msgstr "Täälauaportaal ei tööta"
+
 #: libxfce4ui/xfce-sm-client.c:1513
 msgid "Session management client ID"
 msgstr "Klienditunnus sessioonihalduses"
@@ -371,7 +416,7 @@ msgid "Session manager did not return a valid client id"
 msgstr "Sessioonihaldur ei leidnud kehtivat klienditunnust"
 
 #. print warning for user
-#: libxfce4ui/xfce-spawn.c:350
+#: libxfce4ui/xfce-spawn.c:335
 #, c-format
 msgid ""
 "Working directory \"%s\" does not exist. It won't be used when spawning "
