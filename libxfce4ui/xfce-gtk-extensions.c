@@ -1719,7 +1719,7 @@ xfce_gtk_save_dropped_image_async (GFile *source,
   image = g_new0 (XfceDroppedImage, 1);
   image->fallback = fallback != NULL ? g_bytes_ref (fallback) : NULL;
   image->dest = g_object_ref (dest);
-  image->fallback_dest = fallback_dest != NULL ? g_object_ref (fallback_dest) : NULL;
+  image->fallback_dest = fallback != NULL && fallback_dest != NULL ? g_object_ref (fallback_dest) : NULL;
   image->load_cancellable = g_cancellable_new ();
   if (cancellable != NULL)
     image->cancelled_id = g_cancellable_connect (cancellable, G_CALLBACK (xfce_dropped_image_cancelled),
