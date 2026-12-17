@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Libxfce4ui\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-11-25 00:46+0100\n"
+"POT-Creation-Date: 2026-12-16 12:46+0100\n"
 "PO-Revision-Date: 2013-07-02 20:33+0000\n"
 "Last-Translator: Davidmp <medipas@gmail.com>, 2015,2025-2026\n"
 "Language-Team: Catalan (http://app.transifex.com/xfce/libxfce4ui/language/ca/)\n"
@@ -284,6 +284,14 @@ msgstr "Ha fallat la càrrega de la imatge «%s»: raó desconeguda; probablemen
 msgid "Failed to open \"%s\"."
 msgstr "Ha fallat l'obriment de «%s»."
 
+#: libxfce4ui/xfce-gtk-extensions.c:1660
+msgid "The server stopped sending data"
+msgstr "El servidor ha deixat d'enviar dades."
+
+#: libxfce4ui/xfce-gtk-extensions.c:1691
+msgid "Failed to get directory of destination file"
+msgstr "No s'ha pogut obtenir el directori del fitxer de destinació."
+
 #. XFCE_ICON_CHOOSER_CONTEXT_ACTIONS
 #: libxfce4ui/xfce-icon-chooser-dialog.c:119
 msgid "Action Icons"
@@ -374,6 +382,15 @@ msgstr "_Cerca una icona:"
 msgid "Clear search field"
 msgstr "Neteja el camp de cerca"
 
+#: libxfce4ui/xfce-shortcuts-portal.c:343
+#, c-format
+msgid "The portal refused the request (response %u)"
+msgstr "El portal ha rebutjat la sol·licitud (resposta %u)"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:452
+msgid "The desktop portal is not running"
+msgstr "El portal d'escriptori no s'executa."
+
 #: libxfce4ui/xfce-sm-client.c:1513
 msgid "Session management client ID"
 msgstr "ID del client de gestió de sessió"
@@ -404,7 +421,7 @@ msgid "Session manager did not return a valid client id"
 msgstr "El gestor de sessions no ha retornat un id. vàlid de client"
 
 #. print warning for user
-#: libxfce4ui/xfce-spawn.c:350
+#: libxfce4ui/xfce-spawn.c:335
 #, c-format
 msgid ""
 "Working directory \"%s\" does not exist. It won't be used when spawning "
