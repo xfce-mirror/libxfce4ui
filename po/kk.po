@@ -5,15 +5,16 @@
 # 
 # Translators:
 # Xfce Bot <transifex@xfce.org>, 2025
+# Baurzhan Muftakhidinov <baurthefirst@gmail.com>, 2026
 # 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: libxfce4ui.xfce-4-20\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2025-03-19 11:24+0100\n"
+"POT-Creation-Date: 2025-03-19 12:46+0100\n"
 "PO-Revision-Date: 2025-03-19 10:24+0000\n"
-"Last-Translator: Xfce Bot <transifex@xfce.org>, 2025\n"
+"Last-Translator: Baurzhan Muftakhidinov <baurthefirst@gmail.com>, 2026\n"
 "Language-Team: Kazakh (https://app.transifex.com/xfce/teams/16840/kk/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -23,22 +24,22 @@ msgstr ""
 
 #: libxfce4ui/xfce-dialogs.c:109
 msgid "Failed to open web browser for online documentation"
-msgstr "Желідегі онлайн құжаттамасы үшін веб браузерді ашу сәтсіз аяқталды."
+msgstr "Онлайн құжаттаманы көру үшін веб-браузерді ашу сәтсіз аяқталды"
 
 #: libxfce4ui/xfce-dialogs.c:265
 #, c-format
 msgid "Do you want to read the %s manual online?"
-msgstr "%s құжаттамасын онлайн оқуды қалайсыз ба?"
+msgstr "%s нұсқаулығын онлайн ашу керек пе?"
 
 #: libxfce4ui/xfce-dialogs.c:267
 msgid "Do you want to read the manual online?"
-msgstr "Желідегі онлайн құжаттаманы оқуды қалайсыз ба?"
+msgstr "Нұсқаулықты онлайн ашу керек пе?"
 
 #: libxfce4ui/xfce-dialogs.c:269
 msgid ""
 "You will be redirected to the documentation website where the help pages are"
 " maintained and translated."
-msgstr "Сіз құжаттама парақтары әзірленіп, аударылатын веб сайтына өтесіз."
+msgstr "Көмек беттері жаңартылып, аударылатын құжаттама веб-сайтына өтесіз."
 
 #: libxfce4ui/xfce-dialogs.c:271
 msgid "Read the manual"
@@ -52,11 +53,11 @@ msgstr "Ба_с тарту"
 
 #: libxfce4ui/xfce-dialogs.c:274
 msgid "_Read Online"
-msgstr "Же_ліден оқу"
+msgstr "_Онлайн оқу"
 
 #: libxfce4ui/xfce-dialogs.c:283
 msgid "_Always go directly to the online documentation"
-msgstr "Әрқ_ашан желідегі онлайн құжаттамаға өту"
+msgstr "Әрқ_ашан онлайн құжаттамаға тікелей өту"
 
 #: libxfce4ui/xfce-dialogs.c:332 libxfce4ui/xfce-dialogs.c:367
 #: libxfce4ui/xfce-dialogs.c:403
@@ -84,8 +85,8 @@ msgid ""
 "This window has multiple tabs open. Closing this window will also close all "
 "its tabs."
 msgstr ""
-"Бұл терезеде бірнеше ашық бет бар. Бұл бетті жабу нәтижесінде ол беттердің "
-"барлығы да жабылады."
+"Бұл терезеде бірнеше бет ашық. Терезені жапсаңыз, ондағы барлық бет те "
+"жабылады."
 
 #: libxfce4ui/xfce-dialogs.c:520
 #, c-format
@@ -93,8 +94,7 @@ msgid ""
 "This window has %d tabs open. Closing this window will also close all its "
 "tabs."
 msgstr ""
-"Бұл терезеде %d ашық бет бар. Бұл бетті жабу нәтижесінде ол беттердің "
-"барлығы да жабылады."
+"Бұл терезеде %d бет ашық. Терезені жапсаңыз, ондағы барлық бет те жабылады."
 
 #: libxfce4ui/xfce-dialogs.c:527
 msgid "Warning"
@@ -110,11 +110,11 @@ msgstr "Тере_зені жабу"
 
 #: libxfce4ui/xfce-dialogs.c:538
 msgid "Do _not ask me again"
-msgstr "М_ені қайта сұрамау"
+msgstr "Қайта сұ_рамау"
 
 #: libxfce4ui/xfce-sm-client.c:1507
 msgid "Session management client ID"
-msgstr "Сессиялар басқарушысының клиент ID-і"
+msgstr "Сеансты басқару клиентінің идентификаторы"
 
 #: libxfce4ui/xfce-sm-client.c:1507
 msgid "ID"
@@ -122,24 +122,24 @@ msgstr "ID"
 
 #: libxfce4ui/xfce-sm-client.c:1508
 msgid "Disable session management"
-msgstr "Сессияларды басқаруын сөндіру"
+msgstr "Сеансты басқаруды сөндіру"
 
 #: libxfce4ui/xfce-sm-client.c:1518
 msgid "Session management options"
-msgstr "Сессияларды басқару опциялары"
+msgstr "Сеансты басқару опциялары"
 
 #: libxfce4ui/xfce-sm-client.c:1518
 msgid "Show session management options"
-msgstr "Сессияларды басқарудың опцияларын көрсету"
+msgstr "Сеансты басқару опцияларын көрсету"
 
 #: libxfce4ui/xfce-sm-client.c:1692
 #, c-format
 msgid "Failed to connect to the session manager: %s"
-msgstr "Сессияларды басқарушыға байланысты орнату сәтсіз аяқталды: %s"
+msgstr "Сеанс басқарушысына қосылу сәтсіз аяқталды: %s"
 
 #: libxfce4ui/xfce-sm-client.c:1701
 msgid "Session manager did not return a valid client id"
-msgstr "Сессияны басқарушысы дұрыс клиент ID-ін қайтармады"
+msgstr "Сеанс басқарушысы жарамды клиент идентификаторын қайтармады"
 
 #. print warning for user
 #: libxfce4ui/xfce-spawn.c:387
@@ -147,20 +147,20 @@ msgstr "Сессияны басқарушысы дұрыс клиент ID-ін 
 msgid ""
 "Working directory \"%s\" does not exist. It won't be used when spawning "
 "\"%s\"."
-msgstr "\"%s\" жұмыс бумасы жоқ болып тұр. Ол \"%s\" жасалғанда қолданылмайды."
+msgstr "«%s» жұмыс бумасы жоқ. «%s» іске қосылғанда бұл бума қолданылмайды."
 
 #. retrieve the error and warning messages
 #: libxfce4ui/xfce-filename-input.c:238
 msgid "Filename is too long"
-msgstr "Файл аты тым ұзын"
+msgstr "Файл атауы тым ұзын"
 
 #: libxfce4ui/xfce-filename-input.c:239
 msgid "Directory separator illegal in file name"
-msgstr "Файл атында бумалар ажыратқышы жарамсыз"
+msgstr "Файл атауында бума ажыратқышын қолдануға болмайды"
 
 #: libxfce4ui/xfce-filename-input.c:240
 msgid "Filenames should not start or end with a space"
-msgstr "Файл аттару бос аралықпен басталмауы және аяқталмауы тиіс"
+msgstr "Файл атауы бос орыннан басталмауы және бос орынмен аяқталмауы керек"
 
 #: libxfce4kbd-private/xfce-shortcuts.c:47
 #, c-format
@@ -168,8 +168,8 @@ msgid ""
 "This shortcut is already being used for the action '%s'. Which action do you"
 " want to use?"
 msgstr ""
-"Жарлық қазір '%s' командасы үшін қолданылуда. Қай әрекетті қолдануды "
-"қалайсыз?"
+"Бұл пернелер тіркесімі «%s» әрекетіне тағайындалған. Қай әрекетті қолдану "
+"керек?"
 
 #: libxfce4kbd-private/xfce-shortcuts.c:48
 #: libxfce4kbd-private/xfce-shortcuts.c:51
@@ -177,7 +177,7 @@ msgstr ""
 #: libxfce4kbd-private/xfce-shortcuts.c:57
 #, c-format
 msgid "Use '%s'"
-msgstr "'%s' қолдану"
+msgstr "«%s» қолдану"
 
 #: libxfce4kbd-private/xfce-shortcuts.c:48
 #: libxfce4kbd-private/xfce-shortcuts.c:51
@@ -185,7 +185,7 @@ msgstr "'%s' қолдану"
 #: libxfce4kbd-private/xfce-shortcuts.c:57
 #, c-format
 msgid "Keep '%s'"
-msgstr "'%s' қалдыру"
+msgstr "«%s» қалдыру"
 
 #: libxfce4kbd-private/xfce-shortcuts.c:50
 #: libxfce4kbd-private/xfce-shortcuts.c:53
@@ -194,8 +194,8 @@ msgid ""
 "This shortcut is already being used for the command '%s'. Which action do "
 "you want to use?"
 msgstr ""
-"Жарлық қазір '%s' командасы үшін қолданылуда. Қай әрекетті қолдануды "
-"қалайсыз?"
+"Бұл пернелер тіркесімі «%s» командасына тағайындалған. Қай әрекетті қолдану "
+"керек?"
 
 #: libxfce4kbd-private/xfce-shortcuts.c:56
 #, c-format
@@ -203,8 +203,8 @@ msgid ""
 "This shortcut is already being used by the action '%s'. Which action do you "
 "want to use?"
 msgstr ""
-"Жарлық қазір '%s' командасы үшін қолданылуда. Қай әрекетті қолдануды "
-"қалайсыз?"
+"Бұл пернелер тіркесімі «%s» әрекетіне тағайындалған. Қай әрекетті қолдану "
+"керек?"
 
 #: libxfce4kbd-private/xfce-shortcuts.c:108
 msgid "Please use another key combination."
@@ -213,49 +213,49 @@ msgstr "Басқа пернелер комбинациясын қолданың�
 #: libxfce4kbd-private/xfce-shortcuts.c:108
 #, c-format
 msgid "%s already triggers this action."
-msgstr "Бұл әрекетті %s іске қосуға бапталған."
+msgstr "%s осы әрекетті іске қосады."
 
 #: libxfce4kbd-private/xfce-shortcuts.c:113
 #, c-format
 msgid "Conflicting actions for %s"
-msgstr "%s үшін ерегісетін әрекеттер"
+msgstr "%s үшін қайшылықты әрекеттер"
 
 #: libxfce4kbd-private/xfce-shortcuts.c:173
 msgid "This shortcut is already being used for something else."
-msgstr "Жарлық қазір басқа бір әрекет үшін орнатылып тұр."
+msgstr "Бұл пернелер тіркесімі басқа мақсатта қолданылып тұр."
 
 #: libxfce4kbd-private/xfce-shortcuts-editor-dialog.c:91
 #: libxfce4kbd-private/xfce-shortcuts-editor-dialog.c:128
 msgid "Shortcuts Editor"
-msgstr "Жарлықтар түзеткіші"
+msgstr "Пернелер тіркесімдерін өңдегіш"
 
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:493
 msgid "The current shortcut. Click to edit..."
-msgstr "Ағымдағы жарлық. Түзету үшін шертіңіз..."
+msgstr "Ағымдағы пернелер тіркесімі. Түзету үшін шертіңіз..."
 
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:505
 msgid "Clear the shortcut"
-msgstr "Жарлықты тазарту"
+msgstr "Пернелер тіркесімін тазарту"
 
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:517
 msgid "Restore the default shortcut"
-msgstr "Бастапқы жарлықты қалпына келтіру"
+msgstr "Бастапқы пернелер тіркесімін қалпына келтіру"
 
 #. skip leading slash
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:671
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:761
 #, c-format
 msgid "This keyboard shortcut is currently used by: '%s'"
-msgstr "Бұл пернетақта жарлығы келесі үшін қолданылуда: '%s'"
+msgstr "Бұл пернелер тіркесімін қазір «%s» қолданып тұр"
 
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:674
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:764
 msgid "Keyboard shortcut already in use"
-msgstr "Пернетақта қолданылуда болып тұр"
+msgstr "Пернелер тіркесімі қолданыста"
 
 #: libxfce4kbd-private/xfce-shortcut-dialog.c:218
 msgid "Window Manager Action Shortcut"
-msgstr "Терезелер басқарушысы әрекетінің жарлығы"
+msgstr "Терезелер басқарушысының әрекетіне арналған пернелер тіркесімі"
 
 #. TRANSLATORS: this string will be used to create an explanation for
 #. * the user in a following string
@@ -266,7 +266,7 @@ msgstr "әрекет"
 
 #: libxfce4kbd-private/xfce-shortcut-dialog.c:226
 msgid "Command Shortcut"
-msgstr "Команда жарлығы"
+msgstr "Командаға арналған пернелер тіркесімі"
 
 #. TRANSLATORS: this string will be used to create an explanation for
 #. * the user in a following string
@@ -276,7 +276,7 @@ msgstr "команда"
 
 #: libxfce4kbd-private/xfce-shortcut-dialog.c:234
 msgid "Shortcut"
-msgstr "Жарлық"
+msgstr "Пернелер тіркесімі"
 
 #: libxfce4kbd-private/xfce-shortcut-dialog.c:249
 msgid "Clear"
@@ -285,7 +285,7 @@ msgstr "Тазарту"
 #: libxfce4kbd-private/xfce-shortcut-dialog.c:272
 #, c-format
 msgid "Press keyboard keys to trigger the %s '%s'."
-msgstr "%s '%s' жөнелту үшін пернетақта пернелерін басыңыз."
+msgstr "Іске қосу пернелерін басыңыз (%s: «%s»)."
 
 #: libxfce4kbd-private/xfce-shortcut-dialog.c:294
 msgid "Please press a key"
@@ -293,11 +293,11 @@ msgstr "Пернені басыңыз"
 
 #: libxfce4kbd-private/xfce-shortcut-dialog.c:350
 msgid "Could not grab the keyboard."
-msgstr "Пернетақта басқаруын алу мүмкін емес."
+msgstr "Пернетақтаны басқару мүмкін болмады."
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:37
 msgid "Window operations menu"
-msgstr "Терезе әрекеттер мәзірі"
+msgstr "Терезе операцияларының мәзірі"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:38
 msgid "Up"
@@ -317,15 +317,15 @@ msgstr "Оң жақ"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:43
 msgid "Cycle windows"
-msgstr "Терезелерді ауыстыру"
+msgstr "Терезелерді ауыстырып өту"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:44
 msgid "Cycle windows (Reverse)"
-msgstr "Терезелерді (керісінше) ауыстыру"
+msgstr "Терезелерді кері ретпен ауыстырып өту"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:45
 msgid "Switch window for same application"
-msgstr "Бір қолданба терезелерін ауыстыру"
+msgstr "Бір қолданбаның терезелері арасында ауысу"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:46
 msgid "Switch application"
@@ -337,15 +337,15 @@ msgstr "Терезені жабу"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:48
 msgid "Maximize window horizontally"
-msgstr "Терезені енінен максималды қылу"
+msgstr "Терезені горизонталды жайып ашу"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:49
 msgid "Maximize window vertically"
-msgstr "Терезені биіктігінен максималды қылу"
+msgstr "Терезені вертикалды жайып ашу"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:50
 msgid "Maximize window"
-msgstr "Терезені максималды қылу"
+msgstr "Терезені жайып ашу"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:51
 msgid "Hide window"
@@ -357,7 +357,7 @@ msgstr "Терезені жылжыту"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:53
 msgid "Resize window"
-msgstr "Терезе өлшемдерін өзгерту"
+msgstr "Терезенің өлшемін өзгерту"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:54
 msgid "Shade window"
@@ -365,7 +365,7 @@ msgstr "Терезені атау жолағына жинау"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:55
 msgid "Stick window"
-msgstr "Терезені жабыстыру"
+msgstr "Терезені барлық жұмыс орнында көрсету"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:56
 msgid "Raise window"
@@ -373,35 +373,35 @@ msgstr "Терезені көтеру"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:57
 msgid "Lower window"
-msgstr "Терезені артқа апару"
+msgstr "Терезені төмен түсіру"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:58
 msgid "Raise or lower window"
-msgstr "Терезені көтеру немесе төмендету"
+msgstr "Терезені көтеру немесе төмен түсіру"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:59
 msgid "Fill window"
-msgstr "Терезені жазық қылу"
+msgstr "Терезені бос орынды толтыратындай кеңейту"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:60
 msgid "Fill window horizontally"
-msgstr "Терезені енінен жазу"
+msgstr "Терезені бос орынның еніне дейін кеңейту"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:61
 msgid "Fill window vertically"
-msgstr "Терезені биіктігінен жазу"
+msgstr "Терезені бос орынның биіктігіне дейін кеңейту"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:62
 msgid "Toggle above"
-msgstr "Басқа терезелердің үстінде болуды қосу/сөндіру"
+msgstr "Басқа терезелердің үстінде көрсету режимін іске қосу/сөндіру"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:63
 msgid "Toggle fullscreen"
-msgstr "Толық экранға болуды қосу/сөндіру"
+msgstr "Толық экран режимін іске қосу/сөндіру"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:64
 msgid "Move window to lower monitor"
-msgstr "Терезені астыңғы мониторға жылжыту"
+msgstr "Терезені төменгі мониторға жылжыту"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:65
 msgid "Move window to left monitor"
@@ -417,107 +417,107 @@ msgstr "Терезені жоғарғы мониторға жылжыту"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:68
 msgid "Move window to upper workspace"
-msgstr "Терезені жоғарғы жұмыс орнына апару"
+msgstr "Терезені жоғарғы жұмыс орнына жылжыту"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:69
 msgid "Move window to bottom workspace"
-msgstr "Терезені төмендегі жұмыс орнына апару"
+msgstr "Терезені төменгі жұмыс орнына жылжыту"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:70
 msgid "Move window to left workspace"
-msgstr "Терезені сол жақтағы жұмыс орнына апару"
+msgstr "Терезені сол жақтағы жұмыс орнына жылжыту"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:71
 msgid "Move window to right workspace"
-msgstr "Терезені оң жақтағы жұмыс орнына апару"
+msgstr "Терезені оң жақтағы жұмыс орнына жылжыту"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:72
 msgid "Move window to previous workspace"
-msgstr "Терезені алдыңғы жұмыс орнына апару"
+msgstr "Терезені алдыңғы жұмыс орнына жылжыту"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:73
 msgid "Move window to next workspace"
-msgstr "Терезені келесі жұмыс орнына апару"
+msgstr "Терезені келесі жұмыс орнына жылжыту"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:74
 msgid "Move window to workspace 1"
-msgstr "Терезені 1-ші жұмыс орнына апару"
+msgstr "Терезені 1-жұмыс орнына жылжыту"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:75
 msgid "Move window to workspace 2"
-msgstr "Терезені 2-ші жұмыс орнына апару"
+msgstr "Терезені 2-жұмыс орнына жылжыту"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:76
 msgid "Move window to workspace 3"
-msgstr "Терезені 3-ші жұмыс орнына апару"
+msgstr "Терезені 3-жұмыс орнына жылжыту"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:77
 msgid "Move window to workspace 4"
-msgstr "Терезені 4-ші жұмыс орнына апару"
+msgstr "Терезені 4-жұмыс орнына жылжыту"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:78
 msgid "Move window to workspace 5"
-msgstr "Терезені 5-ші жұмыс орнына апару"
+msgstr "Терезені 5-жұмыс орнына жылжыту"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:79
 msgid "Move window to workspace 6"
-msgstr "Терезені 6-шы жұмыс орнына апару"
+msgstr "Терезені 6-жұмыс орнына жылжыту"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:80
 msgid "Move window to workspace 7"
-msgstr "Терезені 7-ші жұмыс орнына апару"
+msgstr "Терезені 7-жұмыс орнына жылжыту"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:81
 msgid "Move window to workspace 8"
-msgstr "Терезені 8-ші жұмыс орнына апару"
+msgstr "Терезені 8-жұмыс орнына жылжыту"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:82
 msgid "Move window to workspace 9"
-msgstr "Терезені 9-шы жұмыс орнына апару"
+msgstr "Терезені 9-жұмыс орнына жылжыту"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:83
 msgid "Move window to workspace 10"
-msgstr "Терезені 10-шы жұмыс орнына апару"
+msgstr "Терезені 10-жұмыс орнына жылжыту"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:84
 msgid "Move window to workspace 11"
-msgstr "Терезені 11-ші жұмыс орнына апару"
+msgstr "Терезені 11-жұмыс орнына жылжыту"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:85
 msgid "Move window to workspace 12"
-msgstr "Терезені 12-ші жұмыс орнына апару"
+msgstr "Терезені 12-жұмыс орнына жылжыту"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:86
 msgid "Tile window to the top"
-msgstr "Терезені үстіге толтыру"
+msgstr "Терезені экранның жоғарғы жартысына орналастыру"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:87
 msgid "Tile window to the bottom"
-msgstr "Терезені астыға толтыру"
+msgstr "Терезені экранның төменгі жартысына орналастыру"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:88
 msgid "Tile window to the left"
-msgstr "Терезені сол жаққа толтыру"
+msgstr "Терезені экранның сол жақ жартысына орналастыру"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:89
 msgid "Tile window to the right"
-msgstr "Терезені оң жаққа толтыру"
+msgstr "Терезені экранның оң жақ жартысына орналастыру"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:90
 msgid "Tile window to the top-left"
-msgstr "Терезені сол жақ жоғарыға толтыру"
+msgstr "Терезені экранның жоғарғы сол жақ ширегіне орналастыру"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:91
 msgid "Tile window to the top-right"
-msgstr "Терезені оң жақ жоғарыға толтыру"
+msgstr "Терезені экранның жоғарғы оң жақ ширегіне орналастыру"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:92
 msgid "Tile window to the bottom-left"
-msgstr "Терезені сол жақ төменге толтыру"
+msgstr "Терезені экранның төменгі сол жақ ширегіне орналастыру"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:93
 msgid "Tile window to the bottom-right"
-msgstr "Терезені оң жақ төменге толтыру"
+msgstr "Терезені экранның төменгі оң жақ ширегіне орналастыру"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:94
 msgid "Show desktop"
@@ -549,51 +549,51 @@ msgstr "Келесі жұмыс орны"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:101
 msgid "Workspace 1"
-msgstr "1-ші жұмыс орны"
+msgstr "1-жұмыс орны"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:102
 msgid "Workspace 2"
-msgstr "2-ші жұмыс орны"
+msgstr "2-жұмыс орны"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:103
 msgid "Workspace 3"
-msgstr "3-ші жұмыс орны"
+msgstr "3-жұмыс орны"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:104
 msgid "Workspace 4"
-msgstr "4-ші жұмыс орны"
+msgstr "4-жұмыс орны"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:105
 msgid "Workspace 5"
-msgstr "5-ші жұмыс орны"
+msgstr "5-жұмыс орны"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:106
 msgid "Workspace 6"
-msgstr "6-шы жұмыс орны"
+msgstr "6-жұмыс орны"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:107
 msgid "Workspace 7"
-msgstr "7-ші жұмыс орны"
+msgstr "7-жұмыс орны"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:108
 msgid "Workspace 8"
-msgstr "8-ші жұмыс орны"
+msgstr "8-жұмыс орны"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:109
 msgid "Workspace 9"
-msgstr "9-шы жұмыс орны"
+msgstr "9-жұмыс орны"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:110
 msgid "Workspace 10"
-msgstr "10-шы жұмыс орны"
+msgstr "10-жұмыс орны"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:111
 msgid "Workspace 11"
-msgstr "11-ші жұмыс орны"
+msgstr "11-жұмыс орны"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:112
 msgid "Workspace 12"
-msgstr "12-ші жұмыс орны"
+msgstr "12-жұмыс орны"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:113
 msgid "Add workspace"
@@ -601,7 +601,7 @@ msgstr "Жұмыс орнын қосу"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:114
 msgid "Add adjacent workspace"
-msgstr "Сыбайлас жұмыс орнын қосу"
+msgstr "Іргелес жұмыс орнын қосу"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:115
 msgid "Delete last workspace"
@@ -609,15 +609,15 @@ msgstr "Соңғы жұмыс орнын өшіру"
 
 #: libxfce4kbd-private/xfce-shortcuts-xfwm4.c:116
 msgid "Delete active workspace"
-msgstr "Белсенді тұрған жұмыс орнын жою"
+msgstr "Белсенді жұмыс орнын өшіру"
 
 #: xfce4-about/main.c:64
 msgid "Version information"
-msgstr "Нұсқа ақпараты"
+msgstr "Нұсқа туралы ақпарат"
 
 #: xfce4-about/main.c:174
 msgid "GPUs"
-msgstr "Видеокарталар"
+msgstr "Графикалық процессорлар"
 
 #: xfce4-about/main.c:191
 msgid "Window Manager"
@@ -634,44 +634,45 @@ msgstr "Панель"
 #: xfce4-about/main.c:196
 msgid "Provides a home for window buttons, launchers, app menu and more."
 msgstr ""
-"Терезе батырмалары, жөнелткіштер, қолданбалар мәзірі және басқаларды "
-"сақтайды."
+"Панельге терезе батырмаларын, іске қосқыштарды, қолданбалар мәзірін және "
+"басқа элементтерді орналастыруға болады."
 
 #: xfce4-about/main.c:199
 msgid "Desktop Manager"
-msgstr "Жұмыс үстел басқарушысы"
+msgstr "Жұмыс үстелі басқарушысы"
 
 #: xfce4-about/main.c:200
 msgid "Sets desktop backgrounds, handles icons and more."
-msgstr "Жұмыс үстел тұсқағазын орнатады, таңбашаларды басқарады және т.б."
+msgstr ""
+"Жұмыс үстелінің фонын орнатады, таңбашаларды басқарады және басқа да "
+"әрекеттерді орындайды."
 
 #: xfce4-about/main.c:203
 msgid "File Manager"
-msgstr "Файлдар басқарушысы"
+msgstr "Файл басқарушысы"
 
 #: xfce4-about/main.c:204
 msgid "Manages your files in a modern, easy-to-use and fast way."
-msgstr ""
-"Файлдарыңызды заманауи, қолдануға жеңіл және жылдам тәсілмен басқарады."
+msgstr "Файлдарды жылдам әрі оңай басқаруға заманауи мүмкіндік береді."
 
 #: xfce4-about/main.c:207
 msgid "Volume Manager"
-msgstr "Бөлімдерді басқарушысы"
+msgstr "Томдар басқарушысы"
 
 #: xfce4-about/main.c:208
 msgid "Manages removable drives and media for Thunar."
-msgstr "Thunar үшін ауыстырмалы тасушылар мен дисктерді басқарады."
+msgstr "Thunar үшін алынбалы дискілер мен тасымалдағыштарды басқарады."
 
 #: xfce4-about/main.c:211
 msgid "Session Manager"
-msgstr "Сессиялар басқарушысы"
+msgstr "Сеанс басқарушысы"
 
 #: xfce4-about/main.c:212
 msgid ""
 "Saves and restores your session, handles startup, autostart and shutdown."
 msgstr ""
-"Сессияңызды сақтайды және қалпына келтіреді, іске қосылу, автожөнелту және "
-"сөндіруді басқарады."
+"Сеансты сақтайды және қалпына келтіреді, жүйенің іске қосылуы мен "
+"сөндірілуін және қолданбалардың автоматты түрде іске қосылуын басқарады."
 
 #: xfce4-about/main.c:215
 msgid "Settings Manager"
@@ -679,66 +680,67 @@ msgstr "Баптаулар басқарушысы"
 
 #: xfce4-about/main.c:216
 msgid "Configures appearance, display, keyboard and mouse settings."
-msgstr "Сыртқы түрі, дисплей, пернетақта және тышқанды баптайды."
+msgstr "Сыртқы көріністі, дисплейді, пернетақта мен тышқанды баптайды."
 
 #: xfce4-about/main.c:219
 msgid "Application Finder"
-msgstr "Қолданбаларды табушы"
+msgstr "Қолданбаларды іздеуші"
 
 #: xfce4-about/main.c:220
 msgid "Quickly finds and launches applications installed on your system."
-msgstr "Жүйеңізде орнатылған қолданбаларды жылдам табады және орындайды."
+msgstr "Жүйеде орнатылған қолданбаларды жылдам тауып, іске қосады."
 
 #: xfce4-about/main.c:223
 msgid "Settings Daemon"
-msgstr "Баптаулар басқарушысының қызметі"
+msgstr "Баптаулар қызметі"
 
 #: xfce4-about/main.c:224
 msgid "Stores your settings in a D-Bus-based configuration system."
-msgstr "Баптауларыңызды D-Bus негізіндегі баптаулар жүйесінде сақтайды."
+msgstr "Баптауларды D-Bus негізіндегі конфигурация жүйесінде сақтайды."
 
 #: xfce4-about/main.c:227
 msgid "A Menu Library"
-msgstr "Мәзір библиотекасы"
+msgstr "Мәзір кітапханасы"
 
 #: xfce4-about/main.c:228
 msgid "Implements a freedesktop.org compliant menu based on GLib and GIO."
 msgstr ""
-"GLib және GIO негізіндегі freedesktop.org-үйлесімді мәзірді іске асырады."
+"GLib және GIO негізінде freedesktop.org стандартына сай мәзірді іске "
+"асырады."
 
 #: xfce4-about/main.c:231
 msgid "Thumbnails Service"
-msgstr "Кіші көріністер қызметі"
+msgstr "Нобайлар қызметі"
 
 #: xfce4-about/main.c:232
 msgid "Implements the thumbnail management D-Bus specification."
-msgstr "Кіші көріністерді басқару D-Bus спецификациясын іске асырады."
+msgstr "Нобайларды басқаруға арналған D-Bus спецификациясын іске асырады."
 
 #: xfce4-about/main.c:285
 msgid "Please see <https://www.xfce.org/about/credits>"
-msgstr "<https://www.xfce.org/about/credits> қараңыз"
+msgstr "<https://www.xfce.org/about/credits> бетін қараңыз"
 
 #: xfce4-about/main.c:339
 msgid ""
 "If you know of anyone missing from this list; don't hesitate and file a bug "
 "on <https://gitlab.xfce.org/xfce/libxfce4ui/-/issues> ."
 msgstr ""
-"Бұл тізімнен қалып қойған біреуді білсеңіз, ақаулық хабарламасын "
-"<https://gitlab.xfce.org/xfce/libxfce4ui/-/issues> жеріне жазыңыз."
+"Тізімге біреу кірмей қалса, бұл туралы "
+"<https://gitlab.xfce.org/xfce/libxfce4ui/-/issues> бетінде хабарлаңыз."
 
 #: xfce4-about/main.c:344
 msgid "Thanks to all who helped making this software available!"
 msgstr ""
-"Осы бағдарламалық қамтаманы қолжетерлік қылуға көмектескен барлық адамдарға "
-"рахмет!"
+"Осы бағдарламалық қамтаманы көпшілікке қолжетімді етуге көмектескендердің "
+"бәріне рақмет!"
 
 #: xfce4-about/main.c:361
 msgid ""
 "Xfce 4 is copyright Olivier Fourdan (fourdan@xfce.org). The different "
 "components are copyrighted by their respective authors."
 msgstr ""
-"Xfce 4 құқықтарына Olivier Fourdan (fourdan@xfce.org) ие. Әр түрлі "
-"құрауыштар өз авторларының меншігі болып табылады."
+"Xfce 4 авторлық құқығы Olivier Fourdan (fourdan@xfce.org) иелігінде. Әр "
+"құрамдастың авторлық құқығы оның авторларына тиесілі."
 
 #: xfce4-about/main.c:367
 msgid ""
@@ -748,8 +750,9 @@ msgid ""
 "any later version."
 msgstr ""
 "libxfce4ui, libxfce4util және exo дестелері Free Software Foundation "
-"жариялаған GNU Library General Public License аясында таратылады; нұсқасы 2 "
-"немесе (таңдауыңызша) одан кейін шыққан кез-келгені."
+"жариялаған GNU Library General Public License лицензиясының 2-нұсқасының "
+"немесе қалауыңыз бойынша кез келген кейінгі нұсқасының шарттарына сәйкес "
+"таратылады."
 
 #: xfce4-about/main.c:375
 msgid ""
@@ -761,13 +764,13 @@ msgid ""
 msgstr ""
 "thunar, xfce4-appfinder, xfce4-panel, xfce4-session, xfce4-settings, xfconf,"
 " xfdesktop және xfwm4 дестелері Free Software Foundation жариялаған GNU "
-"General Public License аясында таратылады; нұсқасы 2 немесе (таңдауыңызша) "
-"одан кейін шыққан кез-келгені."
+"General Public License лицензиясының 2-нұсқасының немесе қалауыңыз бойынша "
+"кез келген кейінгі нұсқасының шарттарына сәйкес таратылады."
 
 #: xfce4-about/main.c:522
 #, c-format
 msgid "Type '%s --help' for usage information."
-msgstr "Қолдану ақпаратын қарау үшін '%s --help' енгізіңіз."
+msgstr "Қолдану туралы ақпаратты көру үшін «%s --help» енгізіңіз."
 
 #: xfce4-about/main.c:528
 msgid "Unable to initialize GTK+."
@@ -775,39 +778,39 @@ msgstr "GTK+ іске қосу мүмкін емес."
 
 #: xfce4-about/main.c:537
 msgid "The Xfce development team. All rights reserved."
-msgstr "Xfce өндіру тобы. Барлық құқықтары қорғалған."
+msgstr "Xfce әзірлеушілер тобы. Барлық құқықтар қорғалған."
 
 #: xfce4-about/main.c:538
 #, c-format
 msgid "Please report bugs to <%s>."
-msgstr "Қателер жөнінде осында хабарлаңыз: <%s>."
+msgstr "Ақаулар туралы <%s> адресіне хабарлаңыз."
 
 #: xfce4-about/main.c:548
 msgid "Failed to load interface"
-msgstr "Интерфейсті жүктеу сәтсіз"
+msgstr "Интерфейсті жүктеу сәтсіз аяқталды"
 
 #. { N_("Project Lead"),
 #. xfce_contributors_lead
 #. },
 #: xfce4-about/contributors.h:142
 msgid "Core developers"
-msgstr "Негізгі жасаушылар"
+msgstr "Негізгі әзірлеушілер"
 
 #: xfce4-about/contributors.h:144
 msgid "Active contributors"
-msgstr "Белсенді қатысушылар"
+msgstr "Белсенді үлес қосушылар"
 
 #: xfce4-about/contributors.h:146
 msgid "Servers maintained by"
-msgstr "Сервер үшін жауап беретін"
+msgstr "Серверлерге қызмет көрсететіндер"
 
 #: xfce4-about/contributors.h:148
 msgid "Translations supervision"
-msgstr "Аудармалар үшін жауап беретін"
+msgstr "Аударма үйлестірушілері"
 
 #: xfce4-about/contributors.h:150
 msgid "Documentation supervision"
-msgstr "Құжаттама үшін жауап беретін"
+msgstr "Құжаттама үйлестірушілері"
 
 #: xfce4-about/contributors.h:152
 msgid "Translators"
@@ -815,7 +818,7 @@ msgstr "Аудармашылар"
 
 #: xfce4-about/contributors.h:154
 msgid "Previous contributors"
-msgstr "Алдыңғы үлес қосушылар"
+msgstr "Бұрын үлес қосқандар"
 
 #: xfce4-about/xfce4-about.desktop.in:11
 msgid "About Xfce"
@@ -823,15 +826,15 @@ msgstr "Xfce туралы"
 
 #: xfce4-about/xfce4-about.desktop.in:12
 msgid "Information about the Xfce Desktop Environment"
-msgstr "Xfce жұмыс үстел ортасы туралы ақпарат"
+msgstr "Xfce жұмыс үстелі ортасы туралы ақпарат"
 
 #: xfce4-about/xfce4-about-dialog.glade:116
 msgid "License"
-msgstr "Лицензиясы"
+msgstr "Лицензия"
 
 #: xfce4-about/xfce4-about-dialog.glade:340
 msgid "About the Xfce Desktop Environment"
-msgstr "Xfce жұмыс үстел ортасы туралы"
+msgstr "Xfce жұмыс үстелі ортасы туралы"
 
 #: xfce4-about/xfce4-about-dialog.glade:358
 msgid "_Help"
@@ -857,7 +860,7 @@ msgstr "Құрылғы"
 #: xfce4-about/xfce4-about-dialog.glade:678
 #: xfce4-about/xfce4-about-dialog.glade:703
 msgid "label"
-msgstr "белгі"
+msgstr "жапсырма"
 
 #: xfce4-about/xfce4-about-dialog.glade:462
 msgid "OS Name"
@@ -897,19 +900,19 @@ msgstr "Жады"
 
 #: xfce4-about/xfce4-about-dialog.glade:691
 msgid "GPU"
-msgstr "Видеокарта"
+msgstr "Графикалық процессор"
 
 #: xfce4-about/xfce4-about-dialog.glade:724
 msgid "System"
-msgstr "Жүйелік"
+msgstr "Жүйе"
 
 #: xfce4-about/xfce4-about-dialog.glade:766
 msgid ""
 "Xfce is a collection of programs that together provide a full-featured desktop environment.\n"
 "The following programs are part of the Xfce core:"
 msgstr ""
-"Xfce - бұл мүмкіндіктері көп жұмыс үстел ортасын құрайтын бірнеше бағдарламалардың жинағы.\n"
-"Келесі бағдарламалар Xfce өзегін құрайды:"
+"Xfce — толыққанды жұмыс үстелі ортасын құрайтын бағдарламалар жинағы.\n"
+"Xfce өзегіне мына бағдарламалар кіреді:"
 
 #: xfce4-about/xfce4-about-dialog.glade:804
 msgid ""
@@ -921,21 +924,21 @@ msgid ""
 "\n"
 "\t- The Xfce Development Team"
 msgstr ""
-"Сонымен қатар, Xfce бағдарламашыларға жұмыс үстеліне сәйкес келетін қолданбаларды жасауға көмектесетін бірнеше библиотекаларды ұсынатын әзірлеу платформасы болып табылады.\n"
+"Xfce — қолданба әзірлеуге арналған платформа да. Ол бағдарламашыларға жұмыс үстелі ортасымен үйлесетін қолданбалар жасауға көмектесетін бірнеше кітапхана ұсынады.\n"
 "\n"
-"Xfce құрауыштары еркін не ашық лицензиялар аясында таратылады; қолданбалар үшін GPL не BSDL, жинақтар үшін LGPL не BSDL. Көбірек білу үшін құжаттаманы, бастапқы кодты мен Xfce веб сайтын (<a href=\"https://www.xfce.org\">https://www.xfce.org</a>) қараңыз.\n"
+"Xfce құрамдастары еркін немесе ашық бастапқы код лицензияларымен таратылады. Қолданбаларға GPL немесе BSDL, ал кітапханаларға LGPL немесе BSDL лицензиясы қолданылады. Қосымша ақпаратты құжаттамадан, бастапқы кодтан немесе Xfce веб-сайтынан (<a href=\"https://www.xfce.org\">https://www.xfce.org</a>) қараңыз.\n"
 "\n"
-"Xfce жобасына көрсеткен қызығыңыз үшін рахмет.\n"
+"Xfce жобасына қызығушылық танытқаныңызға рақмет.\n"
 "\n"
 "\t- Xfce әзірлеушілер тобы"
 
 #: xfce4-about/xfce4-about-dialog.glade:834
 msgid "About"
-msgstr "Осы туралы"
+msgstr "Бағдарлама туралы"
 
 #: xfce4-about/xfce4-about-dialog.glade:868
 msgid "Credits"
-msgstr "Жасағандар"
+msgstr "Үлес қосушылар"
 
 #: xfce4-about/xfce4-about-dialog.glade:947
 msgid "GPL"
@@ -951,7 +954,7 @@ msgstr "BSD"
 
 #: xfce4-about/xfce4-about-dialog.glade:1003
 msgid "Copyright"
-msgstr "Copyright"
+msgstr "Авторлық құқық"
 
 #: xfce4-about/system-info.c:499 xfce4-about/system-info.c:521
 #: xfce4-about/system-info.c:640 xfce4-about/system-info.c:689
@@ -961,7 +964,7 @@ msgstr "Белгісіз"
 #. translators: This is the type of architecture for the OS
 #: xfce4-about/system-info.c:624
 msgid "64-bit (32-bit userspace)"
-msgstr "64-bit (32-биттік пайдаланушы ортасы)"
+msgstr "64-биттік (32-биттік пайдаланушы ортасы)"
 
 #. translators: This is the type of architecture for the OS
 #: xfce4-about/system-info.c:627
@@ -979,20 +982,19 @@ msgstr "32-биттік"
 #: xfce4-about/system-info.c:697
 #, c-format
 msgid "%s; Build ID: %s"
-msgstr "%s; Жинақ ID: %s"
+msgstr "%s; құрастырылым идентификаторы: %s"
 
 #: tests/test-ui.c:110
 #, c-format
 msgid ""
 "A file named \"%s\" already exists in this directory, the file hasn't been "
 "added."
-msgstr ""
-"Бұл бумада \"%s\" деп аталатын файл бар болып тұр, сондықтан файл қосылмады."
+msgstr "Бұл бумада «%s» атты файл бар, сондықтан файл қосылмады."
 
 #: tests/test-ui.c:121
 msgid "Failed to migrate the old panel configuration"
-msgstr "Ескі панель баптауларын көшіру сәтсіз аяқталды"
+msgstr "Панельдің ескі конфигурациясын көшіру сәтсіз аяқталды"
 
 #: tests/test-ui.c:171 tests/test-ui.c:196
 msgid "Customize settings stored by Xfconf"
-msgstr "Xfconf сақтап тұрған баптауларды түзету"
+msgstr "Xfconf жүйесінде сақталған баптауларды өзгерту"
