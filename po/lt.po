@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Libxfce4ui\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-11-25 00:46+0100\n"
+"POT-Creation-Date: 2026-12-16 12:46+0100\n"
 "PO-Revision-Date: 2013-07-02 20:33+0000\n"
 "Last-Translator: Moo, 2023-2026\n"
 "Language-Team: Lithuanian (http://app.transifex.com/xfce/libxfce4ui/language/lt/)\n"
@@ -281,6 +281,14 @@ msgstr "Nepavyko įkelti paveikslo „%s“: nežinoma priežastis, tikriausiai 
 msgid "Failed to open \"%s\"."
 msgstr "Nepavyko atverti „%s“."
 
+#: libxfce4ui/xfce-gtk-extensions.c:1660
+msgid "The server stopped sending data"
+msgstr "Serveris nustojo siųsti duomenis"
+
+#: libxfce4ui/xfce-gtk-extensions.c:1691
+msgid "Failed to get directory of destination file"
+msgstr "Nepavyko gauti paskirties failo katalogo"
+
 #. XFCE_ICON_CHOOSER_CONTEXT_ACTIONS
 #: libxfce4ui/xfce-icon-chooser-dialog.c:119
 msgid "Action Icons"
@@ -371,6 +379,15 @@ msgstr "_Ieškoti piktogramos:"
 msgid "Clear search field"
 msgstr "Išvalyti paieškos eilutę"
 
+#: libxfce4ui/xfce-shortcuts-portal.c:343
+#, c-format
+msgid "The portal refused the request (response %u)"
+msgstr "Portalas atsisakė užklausos (atsakas %u)"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:452
+msgid "The desktop portal is not running"
+msgstr "Darbalaukio portalas nėra paleistas"
+
 #: libxfce4ui/xfce-sm-client.c:1513
 msgid "Session management client ID"
 msgstr "Seanso tvarkymo kliento ID"
@@ -401,7 +418,7 @@ msgid "Session manager did not return a valid client id"
 msgstr "Seansų tvarkytuvė negrąžino tinkamo kliento id"
 
 #. print warning for user
-#: libxfce4ui/xfce-spawn.c:350
+#: libxfce4ui/xfce-spawn.c:335
 #, c-format
 msgid ""
 "Working directory \"%s\" does not exist. It won't be used when spawning "
