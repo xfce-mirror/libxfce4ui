@@ -129,10 +129,14 @@ xfce_screensaver_new
 xfce_screensaver_inhibit
 xfce_screensaver_lock
 
-# file:xfce-shortcuts-portal
-xfce_shortcuts_portal_get_type
-xfce_shortcuts_portal_new
-xfce_shortcuts_portal_set_shortcuts
+# file:xfce-shortcuts-manager
+xfce_shortcuts_manager_get_type
+xfce_shortcuts_manager_new
+xfce_shortcuts_manager_set_shortcuts
+xfce_global_shortcut_get_type
+xfce_global_shortcut_copy
+xfce_global_shortcut_free
+xfce_global_shortcuts_free
 
 # file:xfce-titled-dialog
 xfce_titled_dialog_get_type

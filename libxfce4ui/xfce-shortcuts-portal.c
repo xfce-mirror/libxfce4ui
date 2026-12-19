@@ -17,29 +17,12 @@
  * MA 02110-1301 USA
  */
 
-/**
- * SECTION:xfce-shortcuts-portal
- * @title: XfceShortcutsPortal
- * @short_description: global keyboard shortcuts through the desktop portal
- * @include: libxfce4ui/libxfce4ui.h
- *
- * #XfceShortcutsPortal registers shortcuts through the
- * org.freedesktop.portal.GlobalShortcuts portal and emits
- * #XfceShortcutsPortal::activated when one of them is pressed. This is
- * useful on Wayland, where applications cannot grab keys themselves.
- *
- * Each instance uses its own session bus connection, so several
- * instances in the same process, e.g. panel plugins, can register with
- * different application IDs.
- *
- * Since: 4.21.11
- **/
-
+#include <gtk/gtk.h>
 #include <libxfce4util/libxfce4util.h>
+#include <xkbcommon/xkbcommon.h>
 
 #include "xfce-shortcuts-portal.h"
 #include "xfce-shortcuts-portal-dbus.h"
-#include "libxfce4ui-visibility.h"
 
 #define PORTAL_BUS_NAME "org.freedesktop.portal.Desktop"
 #define PORTAL_PATH "/org/freedesktop/portal/desktop"
@@ -47,29 +30,21 @@
 
 
 static void
-xfce_shortcuts_portal_get_property (GObject *object,
-                                    guint prop_id,
-                                    GValue *value,
-                                    GParamSpec *pspec);
-static void
-xfce_shortcuts_portal_set_property (GObject *object,
-                                    guint prop_id,
-                                    const GValue *value,
-                                    GParamSpec *pspec);
-static void
 xfce_shortcuts_portal_constructed (GObject *object);
 static void
 xfce_shortcuts_portal_dispose (GObject *object);
 static void
 xfce_shortcuts_portal_finalize (GObject *object);
 
+static void
+xfce_shortcuts_portal_response (XfceDBusPortalRequest *request,
+                                guint response,
+                                GVariant *results,
+                                XfceShortcutsPortal *portal);
 
+static void
+xfce_shortcuts_portal_sync_shortcuts (XfceShortcutsManager *manager);
 
-enum
-{
-  PROP_0,
-  PROP_APP_ID,
-};
 
 enum
 {
@@ -78,20 +53,10 @@ enum
   RESPONSE_OTHER,
 };
 
-enum
-{
-  ACTIVATED,
-  ERROR,
-  LAST_SIGNAL,
-};
-
 struct _XfceShortcutsPortal
 {
-  GObject parent;
+  XfceShortcutsManager parent;
 
-  gchar *app_id;
-  gchar **ids;
-  gchar **triggers;
   GCancellable *cancellable;
   GDBusConnection *connection;
   XfceDBusPortalGlobalShortcuts *shortcuts;
@@ -101,11 +66,9 @@ struct _XfceShortcutsPortal
   guint token;
 };
 
-static guint portal_signals[LAST_SIGNAL];
 
 
-
-G_DEFINE_FINAL_TYPE (XfceShortcutsPortal, xfce_shortcuts_portal, G_TYPE_OBJECT)
+G_DEFINE_FINAL_TYPE (XfceShortcutsPortal, xfce_shortcuts_portal, XFCE_TYPE_SHORTCUTS_MANAGER)
 
 
 
@@ -114,58 +77,12 @@ xfce_shortcuts_portal_class_init (XfceShortcutsPortalClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
-  object_class->get_property = xfce_shortcuts_portal_get_property;
-  object_class->set_property = xfce_shortcuts_portal_set_property;
   object_class->constructed = xfce_shortcuts_portal_constructed;
   object_class->dispose = xfce_shortcuts_portal_dispose;
   object_class->finalize = xfce_shortcuts_portal_finalize;
 
-  /**
-   * XfceShortcutsPortal:app-id:
-   *
-   * The application ID registered with the portal. It should match
-   * the name of an installed desktop file, without the ".desktop"
-   * suffix.
-   *
-   * Since: 4.21.11
-   **/
-  g_object_class_install_property (object_class, PROP_APP_ID,
-                                   g_param_spec_string ("app-id", "app-id", "app-id", NULL,
-                                                        G_PARAM_READWRITE
-                                                          | G_PARAM_CONSTRUCT_ONLY
-                                                          | G_PARAM_STATIC_STRINGS));
-
-  /**
-   * XfceShortcutsPortal::activated:
-   * @portal: the #XfceShortcutsPortal
-   * @id: the ID of the shortcut that was pressed, as given to
-   *      xfce_shortcuts_portal_set_shortcuts()
-   *
-   * Emitted when one of the registered shortcuts is pressed.
-   *
-   * Since: 4.21.11
-   **/
-  portal_signals[ACTIVATED] = g_signal_new ("activated",
-                                            G_TYPE_FROM_CLASS (klass),
-                                            G_SIGNAL_RUN_LAST,
-                                            0, NULL, NULL, NULL,
-                                            G_TYPE_NONE, 1, G_TYPE_STRING);
-
-  /**
-   * XfceShortcutsPortal::error:
-   * @portal: the #XfceShortcutsPortal
-   * @error: what went wrong
-   *
-   * Emitted when the shortcuts could not be registered, for example because
-   * the portal is not running or refused the session.
-   *
-   * Since: 4.21.11
-   **/
-  portal_signals[ERROR] = g_signal_new ("error",
-                                        G_TYPE_FROM_CLASS (klass),
-                                        G_SIGNAL_RUN_LAST,
-                                        0, NULL, NULL, NULL,
-                                        G_TYPE_NONE, 1, G_TYPE_ERROR | G_SIGNAL_TYPE_STATIC_SCOPE);
+  XfceShortcutsManagerClass *shortcuts_manager_class = XFCE_SHORTCUTS_MANAGER_CLASS (klass);
+  shortcuts_manager_class->sync_shortcuts = xfce_shortcuts_portal_sync_shortcuts;
 }
 
 
@@ -179,50 +96,6 @@ xfce_shortcuts_portal_init (XfceShortcutsPortal *portal)
 
 
 static void
-xfce_shortcuts_portal_get_property (GObject *object,
-                                    guint prop_id,
-                                    GValue *value,
-                                    GParamSpec *pspec)
-{
-  XfceShortcutsPortal *portal = XFCE_SHORTCUTS_PORTAL (object);
-
-  switch (prop_id)
-    {
-    case PROP_APP_ID:
-      g_value_set_string (value, portal->app_id);
-      break;
-
-    default:
-      G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
-      break;
-    }
-}
-
-
-
-static void
-xfce_shortcuts_portal_set_property (GObject *object,
-                                    guint prop_id,
-                                    const GValue *value,
-                                    GParamSpec *pspec)
-{
-  XfceShortcutsPortal *portal = XFCE_SHORTCUTS_PORTAL (object);
-
-  switch (prop_id)
-    {
-    case PROP_APP_ID:
-      portal->app_id = g_value_dup_string (value);
-      break;
-
-    default:
-      G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
-      break;
-    }
-}
-
-
-
-static void
 xfce_shortcuts_portal_activated (XfceDBusPortalGlobalShortcuts *shortcuts,
                                  const gchar *session_handle,
                                  const gchar *shortcut_id,
@@ -231,7 +104,21 @@ xfce_shortcuts_portal_activated (XfceDBusPortalGlobalShortcuts *shortcuts,
                                  XfceShortcutsPortal *portal)
 {
   if (g_strcmp0 (session_handle, portal->session_handle) == 0)
-    g_signal_emit (portal, portal_signals[ACTIVATED], 0, shortcut_id);
+    g_signal_emit_by_name (portal, "activated", shortcut_id);
+}
+
+
+
+static void
+xfce_shortcuts_portal_deactivated (XfceDBusPortalGlobalShortcuts *shortcuts,
+                                   const gchar *session_handle,
+                                   const gchar *shortcut_id,
+                                   guint64 timestamp,
+                                   GVariant *options,
+                                   XfceShortcutsPortal *portal)
+{
+  if (g_strcmp0 (session_handle, portal->session_handle) == 0)
+    g_signal_emit_by_name (portal, "deactivated", shortcut_id);
 }
 
 
@@ -241,7 +128,7 @@ xfce_shortcuts_portal_report (XfceShortcutsPortal *portal,
                               GError *error)
 {
   if (!g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
-    g_signal_emit (portal, portal_signals[ERROR], 0, error);
+    g_signal_emit_by_name (portal, "error", error);
   g_error_free (error);
 }
 
@@ -260,14 +147,6 @@ xfce_shortcuts_portal_call_done (GObject *source,
   else
     xfce_shortcuts_portal_report (data, error);
 }
-
-
-
-static void
-xfce_shortcuts_portal_response (XfceDBusPortalRequest *request,
-                                guint response,
-                                GVariant *results,
-                                XfceShortcutsPortal *portal);
 
 
 
@@ -298,28 +177,94 @@ xfce_shortcuts_portal_watch_request (XfceShortcutsPortal *portal)
 
 
 
+static gchar *
+parse_shortcut (const XfceGlobalShortcut *shortcut)
+{
+  // Mappings from https://specifications.freedesktop.org/shortcuts/latest/
+  const struct
+  {
+    GdkModifierType bit;
+    const gchar *name;
+  } mod_mapping[] = {
+    { GDK_CONTROL_MASK, "CTRL" },
+    { GDK_MOD1_MASK, "ALT" },
+    { GDK_SHIFT_MASK, "SHIFT" },
+    { GDK_SUPER_MASK | GDK_MOD4_MASK, "LOGO" },
+    { GDK_MOD2_MASK, "NUM" },
+  };
+
+  guint key = 0;
+  GdkModifierType modifiers = 0;
+  gtk_accelerator_parse (shortcut->trigger, &key, &modifiers);
+
+  char key_name[64];
+  if (key != 0
+      && xkb_keysym_get_name ((xkb_keysym_t) key, key_name, sizeof (key_name)) > 0
+      && !g_str_has_prefix (key_name, "0x"))
+    {
+      GString *trigger = g_string_new ("");
+
+      for (gsize i = 0; i < G_N_ELEMENTS (mod_mapping); ++i)
+        {
+          if ((modifiers & mod_mapping[i].bit) != 0)
+            {
+              g_string_append (trigger, mod_mapping[i].name);
+              g_string_append_c (trigger, '+');
+
+              modifiers &= ~mod_mapping[i].bit;
+            }
+        }
+
+      if (modifiers != 0)
+        {
+          g_message ("Shortcut \"%s\" uses unsupported modifier(s) 0x%08x; skipping", shortcut->id, modifiers);
+          return g_string_free (trigger, TRUE);
+        }
+      else
+        {
+          g_string_append (trigger, key_name);
+          return g_string_free_and_steal (trigger);
+        }
+    }
+  else
+    {
+      g_message ("Unable to parse shortcut trigger \"%s\" for ID \"%s\"", shortcut->trigger, shortcut->id);
+      return NULL;
+    }
+}
+
+
+
 static void
 xfce_shortcuts_portal_bind_shortcuts (XfceShortcutsPortal *portal)
 {
-  GVariantBuilder shortcuts;
+  GVariantBuilder shortcutsv;
   GVariantBuilder options;
   gchar *token = xfce_shortcuts_portal_watch_request (portal);
 
-  g_variant_builder_init (&shortcuts, G_VARIANT_TYPE ("a(sa{sv})"));
-  for (guint i = 0; portal->ids[i] != NULL; i++)
-    {
-      GVariantBuilder properties;
+  const XfceGlobalShortcut *const *shortcuts = _xfce_shortcuts_manager_get_shortcuts (XFCE_SHORTCUTS_MANAGER (portal));
 
-      g_variant_builder_init (&properties, G_VARIANT_TYPE_VARDICT);
-      g_variant_builder_add (&properties, "{sv}", "description", g_variant_new_string (portal->ids[i]));
-      g_variant_builder_add (&properties, "{sv}", "preferred_trigger", g_variant_new_string (portal->triggers[i]));
-      g_variant_builder_add (&shortcuts, "(sa{sv})", portal->ids[i], &properties);
+  g_variant_builder_init (&shortcutsv, G_VARIANT_TYPE ("a(sa{sv})"));
+  for (gsize i = 0; shortcuts[i] != NULL; ++i)
+    {
+      const XfceGlobalShortcut *shortcut = shortcuts[i];
+      gchar *trigger = parse_shortcut (shortcut);
+
+      if (trigger != NULL)
+        {
+          GVariantBuilder properties;
+
+          g_variant_builder_init (&properties, G_VARIANT_TYPE_VARDICT);
+          g_variant_builder_add (&properties, "{sv}", "description", g_variant_new_string (!xfce_str_is_empty (shortcut->description) ? shortcut->description : shortcut->trigger));
+          g_variant_builder_add (&properties, "{sv}", "preferred_trigger", g_variant_new_take_string (trigger));
+          g_variant_builder_add (&shortcutsv, "(sa{sv})", shortcut->id, &properties);
+        }
     }
   g_variant_builder_init (&options, G_VARIANT_TYPE_VARDICT);
   if (token != NULL)
     g_variant_builder_add (&options, "{sv}", "handle_token", g_variant_new_string (token));
   xfce_dbus_portal_global_shortcuts_call_bind_shortcuts (portal->shortcuts, portal->session_handle,
-                                                         g_variant_builder_end (&shortcuts), "",
+                                                         g_variant_builder_end (&shortcutsv), "",
                                                          g_variant_builder_end (&options),
                                                          portal->cancellable, xfce_shortcuts_portal_call_done, portal);
   g_free (token);
@@ -355,7 +300,9 @@ xfce_shortcuts_portal_start_session (XfceShortcutsPortal *portal)
 {
   gchar *token = NULL;
 
-  if (portal->ids != NULL && portal->ids[0] != NULL)
+  const XfceGlobalShortcut *const *shortcuts = _xfce_shortcuts_manager_get_shortcuts (XFCE_SHORTCUTS_MANAGER (portal));
+
+  if (shortcuts != NULL && shortcuts[0] != NULL)
     token = xfce_shortcuts_portal_watch_request (portal);
   if (token != NULL)
     {
@@ -442,6 +389,7 @@ xfce_shortcuts_portal_shortcuts_ready (GObject *source,
 
       portal->shortcuts = shortcuts;
       g_signal_connect (shortcuts, "activated", G_CALLBACK (xfce_shortcuts_portal_activated), portal);
+      g_signal_connect (shortcuts, "deactivated", G_CALLBACK (xfce_shortcuts_portal_deactivated), portal);
       if (owner != NULL)
         registry = xfce_dbus_host_portal_registry_proxy_new_sync (portal->connection,
                                                                   G_DBUS_PROXY_FLAGS_DO_NOT_LOAD_PROPERTIES
@@ -452,7 +400,9 @@ xfce_shortcuts_portal_shortcuts_ready (GObject *source,
                                                                    _("The desktop portal is not running")));
       if (registry != NULL)
         {
-          xfce_dbus_host_portal_registry_call_register (registry, portal->app_id != NULL ? portal->app_id : "",
+          const gchar *app_id = _xfce_shortcuts_manager_get_app_id (XFCE_SHORTCUTS_MANAGER (portal));
+          xfce_dbus_host_portal_registry_call_register (registry,
+                                                        app_id,
                                                         g_variant_new_array (G_VARIANT_TYPE ("{sv}"), NULL, 0),
                                                         portal->cancellable, xfce_shortcuts_portal_registered, portal);
           g_object_unref (registry);
@@ -537,59 +487,17 @@ xfce_shortcuts_portal_finalize (GObject *object)
   XfceShortcutsPortal *portal = XFCE_SHORTCUTS_PORTAL (object);
 
   g_object_unref (portal->cancellable);
-  g_strfreev (portal->ids);
-  g_strfreev (portal->triggers);
-  g_free (portal->app_id);
 
   G_OBJECT_CLASS (xfce_shortcuts_portal_parent_class)->finalize (object);
 }
 
 
 
-/**
- * xfce_shortcuts_portal_new:
- * @app_id: (nullable): the application ID to register with the portal
- *
- * Creates a new #XfceShortcutsPortal. No shortcut is registered until
- * xfce_shortcuts_portal_set_shortcuts() is called.
- *
- * Return value: (transfer full): a new #XfceShortcutsPortal.
- *
- * Since: 4.21.11
- **/
-XfceShortcutsPortal *
-xfce_shortcuts_portal_new (const gchar *app_id)
+static void
+xfce_shortcuts_portal_sync_shortcuts (XfceShortcutsManager *manager)
 {
-  return g_object_new (XFCE_TYPE_SHORTCUTS_PORTAL, "app-id", app_id, NULL);
-}
+  XfceShortcutsPortal *portal = XFCE_SHORTCUTS_PORTAL (manager);
 
-
-
-/**
- * xfce_shortcuts_portal_set_shortcuts:
- * @portal: an #XfceShortcutsPortal
- * @ids: (nullable) (array zero-terminated=1): the IDs of the shortcuts
- *       to register, or %NULL to register none
- * @triggers: (nullable) (array zero-terminated=1): the preferred trigger
- *            of each shortcut in @ids, e.g. "XF86AudioRaiseVolume"
- *
- * Replaces the registered shortcuts. @ids and @triggers must have the
- * same length.
- *
- * Since: 4.21.11
- **/
-void
-xfce_shortcuts_portal_set_shortcuts (XfceShortcutsPortal *portal,
-                                     const gchar *const *ids,
-                                     const gchar *const *triggers)
-{
-  g_return_if_fail (XFCE_IS_SHORTCUTS_PORTAL (portal));
-  g_return_if_fail ((ids == NULL ? 0 : g_strv_length ((gchar **) ids)) == (triggers == NULL ? 0 : g_strv_length ((gchar **) triggers)));
-
-  g_strfreev (portal->ids);
-  g_strfreev (portal->triggers);
-  portal->ids = g_strdupv ((gchar **) ids);
-  portal->triggers = g_strdupv ((gchar **) triggers);
   if (portal->registered)
     {
       xfce_shortcuts_portal_close_session (portal);
@@ -597,5 +505,12 @@ xfce_shortcuts_portal_set_shortcuts (XfceShortcutsPortal *portal,
     }
 }
 
-#define __XFCE_SHORTCUTS_PORTAL_C__
-#include "libxfce4ui-visibility.c"
+
+
+XfceShortcutsManager *
+_xfce_shortcuts_portal_new (const gchar *app_id)
+{
+  return g_object_new (XFCE_TYPE_SHORTCUTS_PORTAL,
+                       "app-id", app_id,
+                       NULL);
+}

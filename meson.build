@@ -33,6 +33,7 @@ dependency_versions = {
   'epoxy': '>= 1.5.10',
   'gudev': '>= 238',
   'gir': '>= 1.80.1',
+  'xkbcommon': '>= 1.6.0',
 
   'wayland-protocols': '>= 1.45',
 }
@@ -45,6 +46,7 @@ gtk = dependency('gtk+-3.0', version: dependency_versions['gtk'])
 gdk_pixbuf = dependency('gdk-pixbuf-2.0', version: dependency_versions['gdk-pixbuf'])
 libxfce4util = dependency('libxfce4util-1.0', version: dependency_versions['xfce4'])
 xfconf = dependency('libxfconf-0', version: dependency_versions['xfce4'])
+xkbcommon = dependency('xkbcommon', version: dependency_versions['xkbcommon'])
 
 xdt_gen_visibility = find_program('xdt-gen-visibility', required: true)
 sed = find_program('sed', required: true)

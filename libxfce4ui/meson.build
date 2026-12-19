@@ -25,7 +25,7 @@ libxfce4ui_headers = libxfce4ui_enum_headers + [
   'xfce-item-list-view.h',
   'xfce-notebook.h',
   'xfce-screensaver.h',
-  'xfce-shortcuts-portal.h',
+  'xfce-shortcuts-manager.h',
   'xfce-spawn.h',
   'xfce-titled-dialog.h',
   'xfce-tree-view.h',
@@ -69,7 +69,7 @@ libxfce4ui_sources_gir = [
   'xfce-item-list-view.c',
   'xfce-notebook.c',
   'xfce-screensaver.c',
-  'xfce-shortcuts-portal.c',
+  'xfce-shortcuts-manager.c',
   'xfce-spawn.c',
   'xfce-titled-dialog.c',
   'xfce-tree-view.c',
@@ -86,6 +86,8 @@ libxfce4ui_sources = libxfce4ui_sources_gir + [
   'xfce-clipboard-manager-private.h',
   'xfce-icon-chooser-model.c',
   'xfce-icon-chooser-model.h',
+  'xfce-shortcuts-portal.c',
+  'xfce-shortcuts-portal.h',
   'xfce-thumbnail-preview.c',
   'xfce-thumbnail-preview.h',
   'xfce-thumbnail.c',
@@ -226,6 +228,7 @@ libxfce4ui_deps = [
   xfconf,
   x11_deps,
   libm,
+  xkbcommon,
 ]
 
 libxfce4ui_so_version = '0'

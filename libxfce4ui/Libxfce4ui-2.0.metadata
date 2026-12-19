@@ -8,3 +8,6 @@ TitledDialog
 
 // xfce-clipboard-manager.c
 ClipboardManager.new skip
+
+// xfce-shortcuts-manager.c
+ShortcutsManager.new symbol_type="function"

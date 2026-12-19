@@ -24,6 +24,12 @@
       <arg type="t" name="timestamp"/>
       <arg type="a{sv}" name="options"/>
     </signal>
+    <signal name="Deactivated">
+      <arg type="o" name="session_handle"/>
+      <arg type="s" name="shortcut_id"/>
+      <arg type="t" name="timestamp"/>
+      <arg type="a{sv}" name="options"/>
+    </signal>
   </interface>
   <interface name="org.freedesktop.portal.Request">
     <signal name="Response">

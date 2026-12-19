@@ -201,13 +201,19 @@ xfce_screensaver_get_type
 </SECTION>
 
 <SECTION>
-<FILE>xfce-shortcuts-portal</FILE>
-XfceShortcutsPortal
-xfce_shortcuts_portal_new
-xfce_shortcuts_portal_set_shortcuts
+<FILE>xfce-shortcuts-manager</FILE>
+XfceShortcutsManager
+XfceGlobalShortcut
+xfce_shortcuts_manager_new
+xfce_shortcuts_manager_set_shortcuts
+xfce_global_shortcut_copy
+xfce_global_shortcut_free
+xfce_global_shortcuts_free
 <SUBSECTION Standard>
-XFCE_TYPE_SHORTCUTS_PORTAL
-xfce_shortcuts_portal_get_type
+XFCE_TYPE_SHORTCUTS_MANAGER
+XFCE_TYPE_GLOBAL_SHORTCUT
+xfce_shortcuts_manager_get_type
+xfce_global_shortcut_get_type
 </SECTION>
 
 <SECTION>

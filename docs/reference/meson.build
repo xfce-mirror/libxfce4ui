@@ -20,7 +20,9 @@ if get_option('gtk-doc')
     'xfce-clipboard-manager-wayland.h',
     'xfce-clipboard-manager-x11.h',
     'xfce-icon-chooser-model.h',
+    'xfce-shortcuts-manager-private.h',
     'xfce-shortcuts-portal-dbus.h',
+    'xfce-shortcuts-portal.h',
     'xfce-thumbnail-preview.h',
     'xfce-thumbnail.h',
   ]
@@ -46,7 +48,7 @@ if get_option('gtk-doc')
     ],
     ignore_headers: ignored_headers,
     mkdb_args: [
-      '--ignore-files=xfce-clipboard-manager-dbus.c xfce-shortcuts-portal-dbus.c',
+      '--ignore-files=xfce-clipboard-manager-dbus.c xfce-shortcuts-portal-dbus.c xfce-shortcuts-portal.c',
     ],
     main_xml: meson.project_build_root() / 'docs' / 'reference' / 'libxfce4ui-docs.xml',
     dependencies: [

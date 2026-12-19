@@ -17,27 +17,18 @@
  * MA 02110-1301 USA
  */
 
-#if !defined(_LIBXFCE4UI_INSIDE_LIBXFCE4UI_H) && !defined(LIBXFCE4UI_COMPILATION)
-#error "Only <libxfce4ui/libxfce4ui.h> can be included directly, this file is not part of the public API."
-#endif
-
 #ifndef __XFCE_SHORTCUTS_PORTAL_H__
 #define __XFCE_SHORTCUTS_PORTAL_H__
 
-#include <glib-object.h>
+#include "xfce-shortcuts-manager-private.h"
 
 G_BEGIN_DECLS
 
 #define XFCE_TYPE_SHORTCUTS_PORTAL (xfce_shortcuts_portal_get_type ())
-G_DECLARE_FINAL_TYPE (XfceShortcutsPortal, xfce_shortcuts_portal, XFCE, SHORTCUTS_PORTAL, GObject)
+G_DECLARE_FINAL_TYPE (XfceShortcutsPortal, xfce_shortcuts_portal, XFCE, SHORTCUTS_PORTAL, XfceShortcutsManager)
 
-XfceShortcutsPortal *
-xfce_shortcuts_portal_new (const gchar *app_id);
-
-void
-xfce_shortcuts_portal_set_shortcuts (XfceShortcutsPortal *portal,
-                                     const gchar *const *ids,
-                                     const gchar *const *triggers);
+XfceShortcutsManager *
+_xfce_shortcuts_portal_new (const gchar *app_id);
 
 G_END_DECLS
 

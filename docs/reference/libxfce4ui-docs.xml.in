@@ -63,7 +63,7 @@
     <xi:include href="xml/xfce-clipboard-manager-client.xml"/>
     <xi:include href="xml/xfce-sm-client.xml"/>
     <xi:include href="xml/xfce-screensaver.xml"/>
-    <xi:include href="xml/xfce-shortcuts-portal.xml"/>
+    <xi:include href="xml/xfce-shortcuts-manager.xml"/>
   </part>
   <index id="api-index-full">
     <title>Index of all symbols</title>
@@ -82,6 +82,7 @@
     <xi:include href="xml/api-index-4.21.8.xml"><xi:fallback /></xi:include>
     <xi:include href="xml/api-index-4.21.10.xml"><xi:fallback /></xi:include>
     <xi:include href="xml/api-index-4.21.11.xml"><xi:fallback /></xi:include>
+    <xi:include href="xml/api-index-4.21.12.xml"><xi:fallback /></xi:include>
   </index>
   <index id="api-index-4-20">
     <title>Index of new symbols in 4.20</title>
