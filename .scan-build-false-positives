@@ -4,3 +4,5 @@ xfce-shortcuts-portal-dbus.c:[0-9]+:[0-9]+: warning: Value stored to 'skeleton' 
 xfce-shortcuts-portal-dbus.c:[0-9]+:[0-9]+: warning: Value stored to 'skeleton' during its initialization is never read \[deadcode.DeadStores\]
 xfce-shortcuts-portal-dbus.c:[0-9]+:[0-9]+: warning: Value stored to 'skeleton' during its initialization is never read \[deadcode.DeadStores\]
 xfce-shortcuts-portal-dbus.c:[0-9]+:[0-9]+: warning: Value stored to 'skeleton' during its initialization is never read \[deadcode.DeadStores\]
+# scan-build can't reason properly about g_atomic_ref_count_dec() sometimees
+xfce-shortcuts-portal.c:[0-9]+:[0-9]+: warning: Use of memory after it is freed \[unix.Malloc\]

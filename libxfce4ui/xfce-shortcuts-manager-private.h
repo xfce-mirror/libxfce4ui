@@ -26,13 +26,23 @@ struct _XfceShortcutsManagerClass
 {
   GObjectClass parent_class;
 
-  void (*sync_shortcuts) (XfceShortcutsManager *shortcuts_manager);
+  gboolean (*add_shortcut) (XfceShortcutsManager *shortcuts_manager,
+                            const gchar *shortcut_id,
+                            const gchar *description,
+                            const gchar *trigger,
+                            gboolean wants_activation,
+                            GError **error);
+
+  void (*remove_shortcut) (XfceShortcutsManager *manager,
+                           const gchar *shortcut_id);
+
+  void (*remove_all_shortcuts) (XfceShortcutsManager *manager);
+
+  void (*commit) (XfceShortcutsManager *manager,
+                  GtkWindow *parent);
 };
 
 const gchar *
 _xfce_shortcuts_manager_get_app_id (XfceShortcutsManager *manager);
-
-const XfceGlobalShortcut *const *
-_xfce_shortcuts_manager_get_shortcuts (XfceShortcutsManager *manager);
 
 #endif

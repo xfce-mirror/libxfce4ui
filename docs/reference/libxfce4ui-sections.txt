@@ -203,17 +203,17 @@ xfce_screensaver_get_type
 <SECTION>
 <FILE>xfce-shortcuts-manager</FILE>
 XfceShortcutsManager
-XfceGlobalShortcut
+XfceShortcutsManagerError
+XFCE_SHORTCUTS_MANAGER_ERROR
+xfce_shortcuts_manager_error_quark
 xfce_shortcuts_manager_new
-xfce_shortcuts_manager_set_shortcuts
-xfce_global_shortcut_copy
-xfce_global_shortcut_free
-xfce_global_shortcuts_free
+xfce_shortcuts_manager_add_shortcut
+xfce_shortcuts_manager_remove_shortcut
+xfce_shortcuts_manager_remove_all_shortcuts
+xfce_shortcuts_manager_commit
 <SUBSECTION Standard>
 XFCE_TYPE_SHORTCUTS_MANAGER
-XFCE_TYPE_GLOBAL_SHORTCUT
 xfce_shortcuts_manager_get_type
-xfce_global_shortcut_get_type
 </SECTION>
 
 <SECTION>

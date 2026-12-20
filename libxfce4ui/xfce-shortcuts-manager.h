@@ -24,50 +24,63 @@
 #ifndef __XFCE_SHORTCUTS_MANAGER_H__
 #define __XFCE_SHORTCUTS_MANAGER_H__
 
-#include <glib-object.h>
+#include <gtk/gtk.h>
 
 G_BEGIN_DECLS
 
 #define XFCE_TYPE_SHORTCUTS_MANAGER (xfce_shortcuts_manager_get_type ())
 G_DECLARE_DERIVABLE_TYPE (XfceShortcutsManager, xfce_shortcuts_manager, XFCE, SHORTCUTS_MANAGER, GObject)
-#define XFCE_TYPE_GLOBAL_SHORTCUT (xfce_global_shortcut_get_type ())
-
 
 /**
- * XfceGlobalShortcut:
- * @id: (not nullable): An ID name used to refer to the shortcut
- * @description: (nullable): A user-readable description of what the shortcut does
- * @trigger: (not nullable): A preferred shortcut trigger, formatted as a GTK accelerator
+ * XFCE_SHORTCUTS_MANAGER_ERROR:
  *
- * Represents a global shortcut the application wants to bind.
- *
- * Since: 4.21.12
+ * Error domain for #XfceShortcutsManagerErrors.
  **/
-struct _XfceGlobalShortcut
-{
-  gchar *id;
-  gchar *description;
-  gchar *trigger;
-};
-typedef struct _XfceGlobalShortcut XfceGlobalShortcut;
+#define XFCE_SHORTCUTS_MANAGER_ERROR (xfce_shortcuts_manager_error_quark ())
 
-GType
-xfce_global_shortcut_get_type (void);
+/**
+ * XfceShortcutsManagerError:
+ * @XFCE_SHORTCUTS_MANAGER_ERROR_UNAVAILABLE: Global shortcuts are not available in this environment
+ * @XFCE_SHORTCUTS_MANAGER_ERROR_INVALID: Provided shortcut data is invalid or the trigger is unsupported
+ * @XFCE_SHORTCUTS_MANAGER_ERROR_BIND_FAILED: A bind of a particular shortcut failed
+ * @XFCE_SHORTCUTS_MANAGER_ERROR_BIND_REVOKED: The environment revoked a previously-bound shortcut
+ * @XFCE_SHORTCUTS_MANAGER_ERROR_UNKNOWN: An unknown error occurred.
+ *
+ * Errors codes for the error domain #XFCE_SHORTCUTS_MANAGER_ERROR.
+ **/
+typedef enum _XfceShortcutsManagerError
+{
+  XFCE_SHORTCUTS_MANAGER_ERROR_UNAVAILABLE,
+  XFCE_SHORTCUTS_MANAGER_ERROR_INVALID,
+  XFCE_SHORTCUTS_MANAGER_ERROR_BIND_FAILED,
+  XFCE_SHORTCUTS_MANAGER_ERROR_BIND_REVOKED,
+  XFCE_SHORTCUTS_MANAGER_ERROR_UNKNOWN,
+} XfceShortcutsManagerError;
+
+GQuark
+xfce_shortcuts_manager_error_quark (void);
 
 XfceShortcutsManager *
-xfce_shortcuts_manager_new (const gchar *app_id);
+xfce_shortcuts_manager_new (const gchar *app_id,
+                            GError **error);
+
+gboolean
+xfce_shortcuts_manager_add_shortcut (XfceShortcutsManager *manager,
+                                     const gchar *shortcut_id,
+                                     const gchar *description,
+                                     const gchar *trigger,
+                                     gboolean wants_activation,
+                                     GError **error);
 
 void
-xfce_shortcuts_manager_set_shortcuts (XfceShortcutsManager *manager,
-                                      XfceGlobalShortcut **shortcuts);
-
-XfceGlobalShortcut *
-xfce_global_shortcut_copy (XfceGlobalShortcut *shortcut);
+xfce_shortcuts_manager_remove_shortcut (XfceShortcutsManager *manager,
+                                        const gchar *shortcut_id);
 void
-xfce_global_shortcut_free (XfceGlobalShortcut *shortcut);
+xfce_shortcuts_manager_remove_all_shortcuts (XfceShortcutsManager *manager);
 
 void
-xfce_global_shortcuts_free (XfceGlobalShortcut **shortcuts);
+xfce_shortcuts_manager_commit (XfceShortcutsManager *manager,
+                               GtkWindow *parent);
 
 G_END_DECLS
 

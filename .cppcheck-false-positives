@@ -6,6 +6,7 @@ knownConditionTrueFalse:libxfce4ui/xfce-spawn.c:338
 knownConditionTrueFalse:libxfce4ui/xfce-spawn.c:338
 knownConditionTrueFalse:libxfce4ui/xfce-spawn.c:338
 knownConditionTrueFalse:libxfce4ui/xfce-clipboard-manager.c:245
+knownConditionTrueFalse:libxfce4ui/xfce-shortcuts-portal.c:645
 multiCondition:libxfce4ui/xfce-spawn.c:333
 nullPointerRedundantCheck:xfce-open/main.c:707
 nullPointerRedundantCheck:xfce-open/main.c:519

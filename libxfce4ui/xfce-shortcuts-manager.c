@@ -66,11 +66,10 @@ enum
 typedef struct _XfceShortcutsManagerPrivate
 {
   gchar *app_id;
-  XfceGlobalShortcut **shortcuts;
 } XfceShortcutsManagerPrivate;
 
 
-G_DEFINE_BOXED_TYPE (XfceGlobalShortcut, xfce_global_shortcut, xfce_global_shortcut_copy, xfce_global_shortcut_free)
+G_DEFINE_QUARK ("xfce-shortcuts-manager-error", xfce_shortcuts_manager_error)
 G_DEFINE_ABSTRACT_TYPE_WITH_PRIVATE (XfceShortcutsManager, xfce_shortcuts_manager, G_TYPE_OBJECT)
 
 
@@ -101,10 +100,40 @@ xfce_shortcuts_manager_class_init (XfceShortcutsManagerClass *klass)
                                                         G_PARAM_READWRITE | G_PARAM_CONSTRUCT_ONLY | G_PARAM_STATIC_STRINGS));
 
   /**
+   * XfceShortcutsManager::bound:
+   * @manager: the #XfceShortcutsManager
+   * @shortcut_id: (not nullable): the ID of the shortcut that was successfully bound
+   * @trigger_description: (nullable): a human-readable string describing how to trigger the shortcut
+   *
+   * Emitted when one of the registered shortcuts is successfully bound.
+   *
+   * Since on Wayland you cannot be certain that the requested shortcut trigger
+   * is the one that was bound, @trigger_description can be used to inform the
+   * user how to activate the shortcut.
+   *
+   * Note that on some backends you may get repeated emissions of this signal
+   * for shortcuts that have already been bound.
+   *
+   * Since: 4.21.12
+   **/
+  g_signal_new ("bound",
+                G_TYPE_FROM_CLASS (klass),
+                G_SIGNAL_RUN_LAST,
+                0,
+                NULL,
+                NULL,
+                NULL,
+                G_TYPE_NONE,
+                2,
+                G_TYPE_STRING,
+                G_TYPE_STRING);
+
+  /**
    * XfceShortcutsManager::activated:
    * @manager: the #XfceShortcutsManager
-   * @id: the ID of the shortcut that was pressed, as given to
-   *      xfce_shortcuts_manager_set_shortcuts()
+   * @shortcut_id: (not nullable): the ID of the shortcut that was pressed
+   * @timestamp: event time in milliseconds
+   * @activation_token: (nullable): a token that can be used to reliably activate/focus a window
    *
    * Emitted when one of the registered shortcuts is pressed.
    *
@@ -118,14 +147,17 @@ xfce_shortcuts_manager_class_init (XfceShortcutsManagerClass *klass)
                 NULL,
                 NULL,
                 G_TYPE_NONE,
-                1,
+                3,
+                G_TYPE_STRING,
+                G_TYPE_UINT64,
                 G_TYPE_STRING);
 
   /**
    * XfceShortcutsManager::deactivated:
    * @manager: the #XfceShortcutsManager
-   * @id: the ID of the shortcut that was released, as given to
-   *      xfce_shortcuts_manager_set_shortcuts()
+   * @shortcut_id: (not nullable): the ID of the shortcut that was released
+   * @timestamp: event time in milliseconds
+   * @activation_token: (nullable): a token that can be used to reliably activate/focus a window
    *
    * Emitted when one of the registered shortcuts is released.
    *
@@ -139,16 +171,26 @@ xfce_shortcuts_manager_class_init (XfceShortcutsManagerClass *klass)
                 NULL,
                 NULL,
                 G_TYPE_NONE,
-                1,
+                3,
+                G_TYPE_STRING,
+                G_TYPE_UINT64,
                 G_TYPE_STRING);
 
   /**
    * XfceShortcutsManager::error:
    * @manager: the #XfceShortcutsManager
+   * @shortcut_id: (nullable): the ID of the shortcut binding that failed, or %NULL
    * @error: what went wrong
    *
-   * Emitted when the shortcuts could not be registered, for example because
-   * the manager is not running or refused the session.
+   * Emitted when the shortcut identified by @shortcut_id could not be
+   * registered.  The shortcut will be removed from @manager entirely, except
+   * when this error is a result of changing an existing binding, if the
+   * backend automatically reverts to the previous state on failure.  In that
+   * case, this signal emission will be followed shortly by
+   * #XfceShortcutsManager::bound to re-notify of the previous state.
+   *
+   * If @shortcut_id is %NULL, the error applies to every shortcut added to
+   * @manager, or is an error about a failure of @manager as a whole.
    *
    * Since: 4.21.12
    **/
@@ -160,7 +202,8 @@ xfce_shortcuts_manager_class_init (XfceShortcutsManagerClass *klass)
                 NULL,
                 NULL,
                 G_TYPE_NONE,
-                1,
+                2,
+                G_TYPE_STRING,
                 G_TYPE_ERROR | G_SIGNAL_TYPE_STATIC_SCOPE);
 }
 
@@ -222,7 +265,6 @@ xfce_shortcuts_manager_finalize (GObject *object)
 {
   XfceShortcutsManagerPrivate *priv = GET_PRIV (object);
 
-  xfce_global_shortcuts_free (priv->shortcuts);
   g_free (priv->app_id);
 
   G_OBJECT_CLASS (xfce_shortcuts_manager_parent_class)->finalize (object);
@@ -230,149 +272,144 @@ xfce_shortcuts_manager_finalize (GObject *object)
 
 
 
-static gboolean
-validate_shortcut (const XfceGlobalShortcut *shortcut)
-{
-  g_return_val_if_fail (!xfce_str_is_empty (shortcut->id), FALSE);
-  g_return_val_if_fail (!xfce_str_is_empty (shortcut->trigger), FALSE);
-
-  return TRUE;
-}
-
-
-
 /**
  * xfce_shortcuts_manager_new:
  * @app_id: (not nullable): the application's ID
+ * @error: (nullable): return location for an error
  *
- * Creates a new #XfceShortcutsManager. No shortcut is registered until
- * xfce_shortcuts_manager_set_shortcuts() is called.
+ * Creates a new #XfceShortcutsManager.
  *
  * @app_id may not be %NULL or empty.
  *
- * Return value: (transfer full): a new #XfceShortcutsManager.
+ * Return value: (nullable) (transfer full): a new #XfceShortcutsManager, or
+ * %NULL on error, in which case @error will be set
  *
  * Since: 4.21.12
  **/
 XfceShortcutsManager *
-xfce_shortcuts_manager_new (const gchar *app_id)
+xfce_shortcuts_manager_new (const gchar *app_id,
+                            GError **error)
 {
   g_return_val_if_fail (!xfce_str_is_empty (app_id), NULL);
+  g_return_val_if_fail (error == NULL || *error == NULL, NULL);
 
-  return _xfce_shortcuts_portal_new (app_id);
+  return _xfce_shortcuts_portal_new (app_id, error);
 }
 
 
 
 /**
- * xfce_shortcuts_manager_set_shortcuts:
+ * xfce_shortcuts_manager_add_shortcut:
  * @manager: an #XfceShortcutsManager
- * @shortcuts: (nullable) (transfer full) (array zero-terminated=1): a %NULL-terminated array of #XfceGlobalShortcut
+ * @shortcut_id: (not nullable): a reference ID for the shortcut
+ * @description: (not nullable): a human-readable description of what the shortcut does
+ * @trigger: (not nullable): a GTK accelerator string describing the shortcut trigger
+ * @wants_activation: whether or not to provide an activation token during signal emission
+ * @error: a #GError return location
  *
- * Replaces the registered shortcuts.  Pass %NULL or an empty array to
- * unregister all shortcuts.
+ * Registers a single shortcut.  This is additive; any previously-registered
+ * shortcuts remain registered.  If @shortcut_id matches the ID of a registered
+ * shortcut, the existing one is replaced.
  *
- * This function takes ownership of @shortcuts.
+ * Changes will not take effect until you call xfce_shortcuts_manager_commit().
+ *
+ * If @wants_activation is %TRUE, the backend will attempt to populate the
+ * activation token field of the #XfceShortcutsManager::activated signal
+ * emission, which can be used on Wayland to reliably activate/focus a window
+ * in response to a shortcut trigger.
+ *
+ * Return value: %TRUE if the passed shortcut validates properly.  On error
+ * %FALSE is returned, and @error is set to describe the error.  Note that a
+ * %TRUE return does not mean the shortcut was bound, as that happens
+ * asynchronously.
+ *
+ * Since: 4.21.12
+ **/
+gboolean
+xfce_shortcuts_manager_add_shortcut (XfceShortcutsManager *manager,
+                                     const gchar *shortcut_id,
+                                     const gchar *description,
+                                     const gchar *trigger,
+                                     gboolean wants_activation,
+                                     GError **error)
+{
+  g_return_val_if_fail (XFCE_IS_SHORTCUTS_MANAGER (manager), FALSE);
+  g_return_val_if_fail (!xfce_str_is_empty (shortcut_id), FALSE);
+  g_return_val_if_fail (!xfce_str_is_empty (description), FALSE);
+  g_return_val_if_fail (!xfce_str_is_empty (trigger), FALSE);
+  g_return_val_if_fail (error == NULL || *error == NULL, FALSE);
+
+  return XFCE_SHORTCUTS_MANAGER_GET_CLASS (manager)->add_shortcut (manager, shortcut_id, description, trigger, wants_activation, error);
+}
+
+
+
+/**
+ * xfce_shortcuts_manager_remove_shortcut:
+ * @manager: an #XfceShortcutsManager
+ * @shortcut_id: (not nullable): a reference ID for the shortcut
+ *
+ * Unregisters a single shortcut.
+ *
+ * Changes will not take effect until you call xfce_shortcuts_manager_commit().
  *
  * Since: 4.21.12
  **/
 void
-xfce_shortcuts_manager_set_shortcuts (XfceShortcutsManager *manager,
-                                      XfceGlobalShortcut **shortcuts)
+xfce_shortcuts_manager_remove_shortcut (XfceShortcutsManager *manager,
+                                        const gchar *shortcut_id)
 {
   g_return_if_fail (XFCE_IS_SHORTCUTS_MANAGER (manager));
-
-  gboolean shortcuts_ok = TRUE;
-
-  if (shortcuts != NULL)
-    {
-      for (gsize i = 0; shortcuts[i] != NULL; ++i)
-        {
-          if (!validate_shortcut (shortcuts[i]))
-            shortcuts_ok = FALSE;
-          else if (xfce_str_is_empty (shortcuts[i]->description))
-            g_clear_pointer (&shortcuts[i]->description, g_free);
-        }
-    }
-
-  if (shortcuts_ok)
-    {
-      XfceShortcutsManagerPrivate *priv = GET_PRIV (manager);
-      xfce_global_shortcuts_free (priv->shortcuts);
-      priv->shortcuts = shortcuts != NULL ? shortcuts : g_new0 (XfceGlobalShortcut *, 1);
-
-      XFCE_SHORTCUTS_MANAGER_GET_CLASS (manager)->sync_shortcuts (manager);
-    }
-  else
-    xfce_global_shortcuts_free (shortcuts);
+  g_return_if_fail (!xfce_str_is_empty (shortcut_id));
+  XFCE_SHORTCUTS_MANAGER_GET_CLASS (manager)->remove_shortcut (manager, shortcut_id);
 }
 
 
 
 /**
- * xfce_global_shortcut_copy:
- * @shortcut: (not nullable): A #XfceGlobalShortcut
+ * xfce_shortcuts_manager_remove_all_shortcuts:
+ * @manager: an #XfceShortcutsManager
  *
- * Makes a deep copy of a #XfceGlobalShortcut instance.
+ * Unregisters all shortcuts registered by @manager.
  *
- * Return value: (transfer full): A newly-allocated #XfceGlobalShortcut.
- *
- * Since: 4.21.12
- **/
-XfceGlobalShortcut *
-xfce_global_shortcut_copy (XfceGlobalShortcut *shortcut)
-{
-  g_return_val_if_fail (shortcut != NULL, NULL);
-
-  XfceGlobalShortcut *new_shortcut = g_new0 (XfceGlobalShortcut, 1);
-  new_shortcut->id = g_strdup (shortcut->id);
-  new_shortcut->description = g_strdup (shortcut->description);
-  new_shortcut->trigger = g_strdup (shortcut->trigger);
-
-  return new_shortcut;
-}
-
-
-
-/**
- * xfce_global_shortcut_free:
- * @shortcut: (nullable): A #XfceGlobalShortcut
- *
- * Frees a #XfceGlobalShortcut instance.
+ * Changes will not take effect until you call xfce_shortcuts_manager_commit().
  *
  * Since: 4.21.12
  **/
 void
-xfce_global_shortcut_free (XfceGlobalShortcut *shortcut)
+xfce_shortcuts_manager_remove_all_shortcuts (XfceShortcutsManager *manager)
 {
-  if (shortcut != NULL)
-    {
-      g_free (shortcut->id);
-      g_free (shortcut->description);
-      g_free (shortcut->trigger);
-      g_free (shortcut);
-    }
+  g_return_if_fail (XFCE_IS_SHORTCUTS_MANAGER (manager));
+  XFCE_SHORTCUTS_MANAGER_GET_CLASS (manager)->remove_all_shortcuts (manager);
 }
 
 
 
 /**
- * xfce_global_shortcuts_free:
- * @shortcuts: (nullable) (array zero-terminated=1): A %NULL-terminated array of #XfceGlobalShortcut
+ * xfce_shortcuts_manager_commit:
+ * @manager: an #XfceShortcutsManager
+ * @parent: (nullable): a #GtkWindow
  *
- * Frees a list of #XfceGlobalShortcut instances.
+ * Commits all outstanding calls to add or remove shortcuts.
+ *
+ * Must be called after you are finished adding or removing batches of
+ * shortcuts using xfce_shortcuts_manager_add_shortcut(),
+ * xfce_shortcuts_manager_remove_shortcut(), or
+ * xfce_shortcuts_manager_remove_all_shortcuts().
+ *
+ * If @parent is non-%NULL, and the backend needs to show a dialog (to ask for
+ * permissions or other configuration), it will create its dialog as a child of
+ * @parent if possible.
  *
  * Since: 4.21.12
  **/
 void
-xfce_global_shortcuts_free (XfceGlobalShortcut **shortcuts)
+xfce_shortcuts_manager_commit (XfceShortcutsManager *manager,
+                               GtkWindow *parent)
 {
-  if (shortcuts != NULL)
-    {
-      for (gsize i = 0; shortcuts[i] != NULL; ++i)
-        xfce_global_shortcut_free (shortcuts[i]);
-      g_free (shortcuts);
-    }
+  g_return_if_fail (XFCE_IS_SHORTCUTS_MANAGER (manager));
+  g_return_if_fail (parent == NULL || GTK_IS_WINDOW (parent));
+  XFCE_SHORTCUTS_MANAGER_GET_CLASS (manager)->commit (manager, parent);
 }
 
 
@@ -381,15 +418,6 @@ const gchar *
 _xfce_shortcuts_manager_get_app_id (XfceShortcutsManager *manager)
 {
   return GET_PRIV (manager)->app_id;
-}
-
-
-
-const XfceGlobalShortcut *const *
-_xfce_shortcuts_manager_get_shortcuts (XfceShortcutsManager *manager)
-{
-  XfceShortcutsManagerPrivate *priv = GET_PRIV (manager);
-  return (const XfceGlobalShortcut **) priv->shortcuts;
 }
 
 

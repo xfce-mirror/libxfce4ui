@@ -28,7 +28,8 @@ G_BEGIN_DECLS
 G_DECLARE_FINAL_TYPE (XfceShortcutsPortal, xfce_shortcuts_portal, XFCE, SHORTCUTS_PORTAL, XfceShortcutsManager)
 
 XfceShortcutsManager *
-_xfce_shortcuts_portal_new (const gchar *app_id);
+_xfce_shortcuts_portal_new (const gchar *app_id,
+                            GError **error);
 
 G_END_DECLS
 

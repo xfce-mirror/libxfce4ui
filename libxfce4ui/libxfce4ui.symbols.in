@@ -130,13 +130,13 @@ xfce_screensaver_inhibit
 xfce_screensaver_lock
 
 # file:xfce-shortcuts-manager
+xfce_shortcuts_manager_add_shortcut
+xfce_shortcuts_manager_commit
+xfce_shortcuts_manager_error_quark
 xfce_shortcuts_manager_get_type
 xfce_shortcuts_manager_new
-xfce_shortcuts_manager_set_shortcuts
-xfce_global_shortcut_get_type
-xfce_global_shortcut_copy
-xfce_global_shortcut_free
-xfce_global_shortcuts_free
+xfce_shortcuts_manager_remove_all_shortcuts
+xfce_shortcuts_manager_remove_shortcut
 
 # file:xfce-titled-dialog
 xfce_titled_dialog_get_type
