@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Libxfce4ui\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-11-13 00:46+0100\n"
+"POT-Creation-Date: 2026-12-16 12:46+0100\n"
 "PO-Revision-Date: 2013-07-02 20:33+0000\n"
 "Last-Translator: Warut Bunprasert <warut.b@disroot.org>, 2025-2026\n"
 "Language-Team: Thai (http://app.transifex.com/xfce/libxfce4ui/language/th/)\n"
@@ -142,6 +142,34 @@ msgstr "BSD"
 msgid "Copyright"
 msgstr "ลิขสิทธิ์"
 
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:249
+#, c-format
+msgid "Clipboard read timed out after %d ms"
+msgstr "การอ่านคลิปบอร์ดหมดเวลาหลังผ่านไป %d มิลลิวินาที"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:260
+#, c-format
+msgid "Clipboard poll failed: %s"
+msgstr "ตรวจสอบคลิปบอร์ดไม่สำเร็จ: %s"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:282
+#, c-format
+msgid "Clipboard read failed: %s"
+msgstr "อ่านคลิปบอร์ดไม่สำเร็จ: %s"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:398
+msgid "There is no selection to persist"
+msgstr "ไม่มีสิ่งที่เลือกไว้ให้เก็บรักษา"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:461
+#, c-format
+msgid "Clipboard read for type %s returned no data"
+msgstr "การอ่านคลิปบอร์ดสำหรับชนิด %s ไม่ได้ข้อมูลใด ๆ"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:479
+msgid "The selection was empty"
+msgstr "สิ่งที่เลือกว่างเปล่า"
+
 #: libxfce4ui/xfce-dialogs.c:104
 msgid "Failed to open web browser for online documentation"
 msgstr "เปิดโปรแกรมท่องเว็บเพื่อแสดงเอกสารออนไลน์ไม่สำเร็จ"
@@ -254,6 +282,14 @@ msgstr "โหลดภาพ \"%s\" ไม่สำเร็จ: ไม่ท�
 msgid "Failed to open \"%s\"."
 msgstr "เปิด \"%s\" ไม่สำเร็จ"
 
+#: libxfce4ui/xfce-gtk-extensions.c:1660
+msgid "The server stopped sending data"
+msgstr "เซิร์ฟเวอร์หยุดส่งข้อมูล"
+
+#: libxfce4ui/xfce-gtk-extensions.c:1691
+msgid "Failed to get directory of destination file"
+msgstr "หาไดเรกทอรีของแฟ้มปลายทางไม่สำเร็จ"
+
 #. XFCE_ICON_CHOOSER_CONTEXT_ACTIONS
 #: libxfce4ui/xfce-icon-chooser-dialog.c:119
 msgid "Action Icons"
@@ -344,6 +380,15 @@ msgstr "_ค้นหาไอคอน:"
 msgid "Clear search field"
 msgstr "ล้างช่องค้น"
 
+#: libxfce4ui/xfce-shortcuts-portal.c:343
+#, c-format
+msgid "The portal refused the request (response %u)"
+msgstr "พอร์ทัลปฏิเสธคำขอ (รหัสตอบกลับ %u)"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:452
+msgid "The desktop portal is not running"
+msgstr "พอร์ทัลเดสก์ท็อปไม่ได้ทำงานอยู่"
+
 #: libxfce4ui/xfce-sm-client.c:1513
 msgid "Session management client ID"
 msgstr "ID ของลูกข่ายการจัดการวาระ"
@@ -374,7 +419,7 @@ msgid "Session manager did not return a valid client id"
 msgstr "โปรแกรมจัดการวาระไม่ได้คืนค่า ID ลูกข่ายที่ใช้การได้กลับมา"
 
 #. print warning for user
-#: libxfce4ui/xfce-spawn.c:350
+#: libxfce4ui/xfce-spawn.c:335
 #, c-format
 msgid ""
 "Working directory \"%s\" does not exist. It won't be used when spawning "
