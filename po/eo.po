@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Libxfce4ui\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-11-13 00:46+0100\n"
+"POT-Creation-Date: 2026-12-16 12:46+0100\n"
 "PO-Revision-Date: 2013-07-02 20:33+0000\n"
 "Last-Translator: Warut Bunprasert <warut.b@disroot.org>, 2025-2026\n"
 "Language-Team: Esperanto (http://app.transifex.com/xfce/libxfce4ui/language/eo/)\n"
@@ -142,6 +142,34 @@ msgstr "BSD"
 msgid "Copyright"
 msgstr "Kopirajto"
 
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:249
+#, c-format
+msgid "Clipboard read timed out after %d ms"
+msgstr "Legado de la poŝo superis la tempolimon post %d ms"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:260
+#, c-format
+msgid "Clipboard poll failed: %s"
+msgstr "Sondado de la poŝo ne sukcesis: %s"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:282
+#, c-format
+msgid "Clipboard read failed: %s"
+msgstr "Legado de la poŝo ne sukcesis: %s"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:398
+msgid "There is no selection to persist"
+msgstr "Estas neniu elekto por konservi"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:461
+#, c-format
+msgid "Clipboard read for type %s returned no data"
+msgstr "Legado de la poŝo por la tipo %s redonis neniujn datumojn"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:479
+msgid "The selection was empty"
+msgstr "La elekto estis malplena"
+
 #: libxfce4ui/xfce-dialogs.c:104
 msgid "Failed to open web browser for online documentation"
 msgstr "Malsukcesis malfermi retumilon por surreta dokumentado"
@@ -254,6 +282,14 @@ msgstr "Malsukcesis ŝargi bildon \"%s\": Nekonata kialo, verŝajne difektita bi
 msgid "Failed to open \"%s\"."
 msgstr "Malsukcesis malfermi \"%s\"."
 
+#: libxfce4ui/xfce-gtk-extensions.c:1660
+msgid "The server stopped sending data"
+msgstr "La servilo ĉesis sendi datumojn"
+
+#: libxfce4ui/xfce-gtk-extensions.c:1691
+msgid "Failed to get directory of destination file"
+msgstr "Ne sukcesis akiri la dosierujon de la cela dosiero"
+
 #. XFCE_ICON_CHOOSER_CONTEXT_ACTIONS
 #: libxfce4ui/xfce-icon-chooser-dialog.c:119
 msgid "Action Icons"
@@ -344,6 +380,15 @@ msgstr "_Serĉi piktogramon:"
 msgid "Clear search field"
 msgstr "Malplenigi la serĉkampon"
 
+#: libxfce4ui/xfce-shortcuts-portal.c:343
+#, c-format
+msgid "The portal refused the request (response %u)"
+msgstr "La portalo rifuzis la peton (respondo %u)"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:452
+msgid "The desktop portal is not running"
+msgstr "La labortabla portalo ne funkcias"
+
 #: libxfce4ui/xfce-sm-client.c:1513
 msgid "Session management client ID"
 msgstr "ID de Seanca administrado"
@@ -374,7 +419,7 @@ msgid "Session manager did not return a valid client id"
 msgstr "Seanca administranto ne redonis validan klientan identigilon"
 
 #. print warning for user
-#: libxfce4ui/xfce-spawn.c:350
+#: libxfce4ui/xfce-spawn.c:335
 #, c-format
 msgid ""
 "Working directory \"%s\" does not exist. It won't be used when spawning "
@@ -388,7 +433,7 @@ msgstr "Dosiernomo trolongas"
 
 #: libxfce4ui/xfce-filename-input.c:229
 msgid "Directory separator illegal in filename"
-msgstr ""
+msgstr "Dosieruja disigilo ne estas permesata en dosiernomo"
 
 #: libxfce4ui/xfce-filename-input.c:230
 msgid "Filenames should not start or end with a space"
@@ -420,7 +465,7 @@ msgstr "Movu la selektitan eron malsupren je unu horizontalo."
 
 #: libxfce4ui/xfce-item-list-view.c:684
 msgid "_Add"
-msgstr ""
+msgstr "_Aldoni"
 
 #: libxfce4ui/xfce-item-list-view.c:684
 msgid "Add new item"
@@ -1365,7 +1410,7 @@ msgstr "Elektu funkciantan dosierujon"
 
 #: xfce-desktop-item-edit/xfce-die-editor.c:1302
 msgid "Icon not found"
-msgstr ""
+msgstr "Bildsimbolo ne trovita"
 
 #: xfce-desktop-item-edit/xfce-die-utils.c:209
 msgid "File location is not a regular file or directory"
