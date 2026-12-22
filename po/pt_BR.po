@@ -10,6 +10,7 @@
 # C. E., 2020
 # C. E., 2020
 # Fábio Nogueira <deb-user-ba@ubuntu.com>, 2008
+# Igor Fernando Eliseo, 2026
 # Lucas Wilm <lucaswilm@gmail.com>, 2020
 # Michael Martins, 2019-2020,2024
 # Michael Martins, 2025-2026
@@ -22,9 +23,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Libxfce4ui\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-11-13 00:46+0100\n"
+"POT-Creation-Date: 2026-12-16 12:46+0100\n"
 "PO-Revision-Date: 2013-07-02 20:33+0000\n"
-"Last-Translator: The Cat, 2023,2026\n"
+"Last-Translator: Igor Fernando Eliseo, 2026\n"
 "Language-Team: Portuguese (Brazil) (http://app.transifex.com/xfce/libxfce4ui/language/pt_BR/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -153,6 +154,34 @@ msgstr "BSD"
 msgid "Copyright"
 msgstr "Direitos autorais"
 
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:249
+#, c-format
+msgid "Clipboard read timed out after %d ms"
+msgstr "Tempo de espera para ler a área de transferência expirou após %d ms"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:260
+#, c-format
+msgid "Clipboard poll failed: %s"
+msgstr "Falha na consulta à área de transferência: %s"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:282
+#, c-format
+msgid "Clipboard read failed: %s"
+msgstr "Falha ao ler na área de transferência: %s"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:398
+msgid "There is no selection to persist"
+msgstr "Não há seleção para persistir"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:461
+#, c-format
+msgid "Clipboard read for type %s returned no data"
+msgstr "A leitura da área de transferência para o tipo %s não retornou dados"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:479
+msgid "The selection was empty"
+msgstr "A seleção esta vazia"
+
 #: libxfce4ui/xfce-dialogs.c:104
 msgid "Failed to open web browser for online documentation"
 msgstr "Falha ao abrir o navegador web para mostrar a documentação online"
@@ -265,6 +294,14 @@ msgstr "Falha ao carregar a imagem \"%s\": razão desconhecida, provavelmente um
 msgid "Failed to open \"%s\"."
 msgstr "Falha ao abrir \"%s\"."
 
+#: libxfce4ui/xfce-gtk-extensions.c:1660
+msgid "The server stopped sending data"
+msgstr "O servidor parou de enviar dados"
+
+#: libxfce4ui/xfce-gtk-extensions.c:1691
+msgid "Failed to get directory of destination file"
+msgstr "Falha ao obter o diretório do arquivo de destino"
+
 #. XFCE_ICON_CHOOSER_CONTEXT_ACTIONS
 #: libxfce4ui/xfce-icon-chooser-dialog.c:119
 msgid "Action Icons"
@@ -355,6 +392,15 @@ msgstr "Ícone de pesqui_sa:"
 msgid "Clear search field"
 msgstr "Limpar campo de pesquisa"
 
+#: libxfce4ui/xfce-shortcuts-portal.c:343
+#, c-format
+msgid "The portal refused the request (response %u)"
+msgstr "O portal recusou a requisição (resposta %u )"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:452
+msgid "The desktop portal is not running"
+msgstr "O portal da área de trabalho não esta em execução"
+
 #: libxfce4ui/xfce-sm-client.c:1513
 msgid "Session management client ID"
 msgstr "ID do cliente de gerenciamento de sessão"
@@ -385,7 +431,7 @@ msgid "Session manager did not return a valid client id"
 msgstr "O gerenciador de sessão não retornou um ID de cliente válido"
 
 #. print warning for user
-#: libxfce4ui/xfce-spawn.c:350
+#: libxfce4ui/xfce-spawn.c:335
 #, c-format
 msgid ""
 "Working directory \"%s\" does not exist. It won't be used when spawning "
