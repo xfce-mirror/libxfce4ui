@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Libxfce4ui\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-12-16 12:46+0100\n"
+"POT-Creation-Date: 2026-12-24 00:46+0100\n"
 "PO-Revision-Date: 2013-07-02 20:33+0000\n"
 "Last-Translator: 黃柏諺 <s8321414@gmail.com>, 2019-2026\n"
 "Language-Team: Chinese (Taiwan) (http://app.transifex.com/xfce/libxfce4ui/language/zh_TW/)\n"
@@ -380,14 +380,41 @@ msgstr "搜尋圖示(_S)："
 msgid "Clear search field"
 msgstr "清除搜尋欄位"
 
-#: libxfce4ui/xfce-shortcuts-portal.c:343
+#: libxfce4ui/xfce-shortcuts-portal.c:291
+msgid ""
+"Shortcut uses unsupported modifier(s); only Alt, Control, Shift, Super, and "
+"Num are supported"
+msgstr "快捷鍵使用了不支援的修飾鍵；僅支援 Alt、Control、Shift、Super 與 Num"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:306
+msgid "Invalid or unsupported trigger"
+msgstr "無效或不支援的觸發器"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:410
+msgid "Portal refused shortcut binding"
+msgstr "Portal 拒絕了快捷鍵綁定"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:652
+msgid "The portal did not return a session handle"
+msgstr "Portal 並未回傳工作階段代碼"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:831
+#: libxfce4ui/xfce-shortcuts-portal.c:1246
+msgid "The desktop portal is not running"
+msgstr "未執行桌面轉接層"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:1155
+msgid "The portal request was cancelled"
+msgstr "Portal 請求已取消"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:1161
 #, c-format
 msgid "The portal refused the request (response %u)"
 msgstr "桌面轉接層拒絕了請求（回應 %u）"
 
-#: libxfce4ui/xfce-shortcuts-portal.c:452
-msgid "The desktop portal is not running"
-msgstr "未執行桌面轉接層"
+#: libxfce4ui/xfce-shortcuts-portal.c:1270
+msgid "Failed to create portal request"
+msgstr "無法建立 portal 請求"
 
 #: libxfce4ui/xfce-sm-client.c:1513
 msgid "Session management client ID"
