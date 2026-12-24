@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Libxfce4ui\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-11-25 00:46+0100\n"
+"POT-Creation-Date: 2026-12-24 00:46+0100\n"
 "PO-Revision-Date: 2013-07-02 20:33+0000\n"
 "Last-Translator: Michal Várady <miko.vaji@gmail.com>, 2014-2017,2019-2022,2024-2026\n"
 "Language-Team: Czech (http://app.transifex.com/xfce/libxfce4ui/language/cs/)\n"
@@ -284,6 +284,14 @@ msgstr "Nepodařilo se načíst obrázek „%s“. Důvod není znám, pravděpo
 msgid "Failed to open \"%s\"."
 msgstr "Nepodařilo se otevřít „%s“."
 
+#: libxfce4ui/xfce-gtk-extensions.c:1660
+msgid "The server stopped sending data"
+msgstr "Server přestal odesílat data"
+
+#: libxfce4ui/xfce-gtk-extensions.c:1691
+msgid "Failed to get directory of destination file"
+msgstr "Nepodařilo se zjistit adresář cílového souboru"
+
 #. XFCE_ICON_CHOOSER_CONTEXT_ACTIONS
 #: libxfce4ui/xfce-icon-chooser-dialog.c:119
 msgid "Action Icons"
@@ -374,6 +382,42 @@ msgstr "_Najít ikonu:"
 msgid "Clear search field"
 msgstr "Vymazat pole pro hledání"
 
+#: libxfce4ui/xfce-shortcuts-portal.c:291
+msgid ""
+"Shortcut uses unsupported modifier(s); only Alt, Control, Shift, Super, and "
+"Num are supported"
+msgstr "Klávesová zkratka používá nepodporovaný modifikátor; podporovány jsou pouze Alt, Control, Shift, Super a Num"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:306
+msgid "Invalid or unsupported trigger"
+msgstr "Neplatná nebo nepodporovaná klávesa či kombinace kláves"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:410
+msgid "Portal refused shortcut binding"
+msgstr "Portál odmítl přiřazení klávesové zkratky"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:652
+msgid "The portal did not return a session handle"
+msgstr "Portál nevrátil identifikátor relace"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:831
+#: libxfce4ui/xfce-shortcuts-portal.c:1246
+msgid "The desktop portal is not running"
+msgstr "Portál pracovního prostředí není spuštěn"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:1155
+msgid "The portal request was cancelled"
+msgstr "Požadavek na portál byl zrušen"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:1161
+#, c-format
+msgid "The portal refused the request (response %u)"
+msgstr "Portál odmítl požadavek (kód odpovědi %u)"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:1270
+msgid "Failed to create portal request"
+msgstr "Nepodařilo se vytvořit požadavek na portál"
+
 #: libxfce4ui/xfce-sm-client.c:1513
 msgid "Session management client ID"
 msgstr "Identifikátor klienta správy relace"
@@ -404,7 +448,7 @@ msgid "Session manager did not return a valid client id"
 msgstr "Správce relace nevrátil platný identifikátor klienta"
 
 #. print warning for user
-#: libxfce4ui/xfce-spawn.c:350
+#: libxfce4ui/xfce-spawn.c:335
 #, c-format
 msgid ""
 "Working directory \"%s\" does not exist. It won't be used when spawning "
