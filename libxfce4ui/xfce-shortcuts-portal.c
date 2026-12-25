@@ -935,8 +935,7 @@ xfce_shortcuts_portal_commit_now (XfceShortcutsPortal *portal)
   if (portal->needs_commit)
     {
       portal->needs_commit = FALSE;
-      parent = portal->pending_parent;
-      portal->pending_parent = NULL;
+      parent = g_steal_pointer (&portal->pending_parent);
 
       xfce_shortcuts_portal_close_session (portal);
       if (g_hash_table_size (portal->shortcuts) > 0)
