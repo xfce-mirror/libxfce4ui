@@ -801,8 +801,7 @@ xfce_shortcuts_grabber_start_tap (XfceShortcutsGrabber *grabber,
   if (started)
     {
       XUngrabKeyboard (xkey->display, xkey->time);
-      g_free (grabber->priv->tapped_shortcut);
-      grabber->priv->tapped_shortcut = g_strdup (shortcut);
+      g_set_str (&grabber->priv->tapped_shortcut, shortcut);
       grabber->priv->tapped_keycode = xkey->keycode;
     }
 
