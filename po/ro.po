@@ -14,9 +14,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Libxfce4ui\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-12-16 12:46+0100\n"
+"POT-Creation-Date: 2026-12-24 00:46+0100\n"
 "PO-Revision-Date: 2013-07-02 20:33+0000\n"
-"Last-Translator: Remus-Gabriel Chelu <remusgabriel.chelu@disroot.org>, 2024-2026\n"
+"Last-Translator: Yupy <yupy_17y@yahoo.com>, 2017\n"
 "Language-Team: Romanian (http://app.transifex.com/xfce/libxfce4ui/language/ro/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -383,14 +383,41 @@ msgstr "_Căutare pictogramă:"
 msgid "Clear search field"
 msgstr "Curăță câmpul de căutare"
 
-#: libxfce4ui/xfce-shortcuts-portal.c:343
-#, c-format
-msgid "The portal refused the request (response %u)"
-msgstr "Portalul a respins solicitarea (răspuns %u)"
+#: libxfce4ui/xfce-shortcuts-portal.c:291
+msgid ""
+"Shortcut uses unsupported modifier(s); only Alt, Control, Shift, Super, and "
+"Num are supported"
+msgstr "Combinația de taste pentru comanda rapidă utilizează una sau mai multe taste modificatoare neacceptate; sunt acceptate doar tastele «Alt», «Control», «Shift», «Super» și «Num»."
 
-#: libxfce4ui/xfce-shortcuts-portal.c:452
+#: libxfce4ui/xfce-shortcuts-portal.c:306
+msgid "Invalid or unsupported trigger"
+msgstr "Declanșator nevalid sau neacceptat"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:410
+msgid "Portal refused shortcut binding"
+msgstr "Portalul a refuzat asocierea combinația de taste"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:652
+msgid "The portal did not return a session handle"
+msgstr "Portalul nu a returnat un identificator de sesiune"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:831
+#: libxfce4ui/xfce-shortcuts-portal.c:1246
 msgid "The desktop portal is not running"
 msgstr "Portalul mediului grafic de birou nu rulează"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:1155
+msgid "The portal request was cancelled"
+msgstr "Solicitarea de acces la portal a fost anulată"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:1161
+#, c-format
+msgid "The portal refused the request (response %u)"
+msgstr "Portalul a respins solicitarea (răspuns: %u)"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:1270
+msgid "Failed to create portal request"
+msgstr "Nu s-a putut crea solicitarea portalului"
 
 #: libxfce4ui/xfce-sm-client.c:1513
 msgid "Session management client ID"
