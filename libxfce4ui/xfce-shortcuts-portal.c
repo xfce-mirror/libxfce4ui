@@ -483,8 +483,7 @@ wayland_parent_disconnect_unrealize (BindData *bind_data)
 {
   if (bind_data->unrealize_id != 0 && bind_data->parent != NULL)
     {
-      g_signal_handler_disconnect (bind_data->parent, bind_data->unrealize_id);
-      bind_data->unrealize_id = 0;
+      g_clear_signal_handler (&bind_data->unrealize_id, bind_data->parent);
     }
 }
 
