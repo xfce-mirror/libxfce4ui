@@ -212,6 +212,7 @@ xfce_shortcuts_manager_remove_shortcut
 xfce_shortcuts_manager_remove_all_shortcuts
 xfce_shortcuts_manager_commit
 <SUBSECTION Standard>
+XfceShortcutsManagerClass
 XFCE_TYPE_SHORTCUTS_MANAGER
 xfce_shortcuts_manager_get_type
 </SECTION>
