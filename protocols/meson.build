@@ -2,6 +2,8 @@ wayland_protocols_generated_sources = []
 
 protocols = {
   'ext-data-control-v1': wayland_protocols_dir / 'staging' / 'ext-data-control' / 'ext-data-control-v1.xml',
+  'xdg-activation-v1': wayland_protocols_dir / 'staging' / 'xdg-activation' / 'xdg-activation-v1.xml',
+  'xx-hotkey-v1': 'xx-hotkey-v1.xml',
 }
 
 foreach name, file : protocols

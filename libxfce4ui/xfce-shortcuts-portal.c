@@ -117,6 +117,7 @@ xfce_shortcuts_portal_commit_now (XfceShortcutsPortal *portal);
 
 static gboolean
 xfce_shortcuts_portal_add_shortcut (XfceShortcutsManager *manager,
+                                    GdkSeat *seat,
                                     const gchar *shortcut_id,
                                     const gchar *description,
                                     const gchar *trigger,
@@ -950,6 +951,7 @@ xfce_shortcuts_portal_commit_now (XfceShortcutsPortal *portal)
 
 static gboolean
 xfce_shortcuts_portal_add_shortcut (XfceShortcutsManager *manager,
+                                    GdkSeat *seat,
                                     const gchar *shortcut_id,
                                     const gchar *description,
                                     const gchar *trigger,

@@ -66,6 +66,7 @@ xfce_shortcuts_manager_new (const gchar *app_id,
 
 gboolean
 xfce_shortcuts_manager_add_shortcut (XfceShortcutsManager *manager,
+                                     GdkSeat *seat,
                                      const gchar *shortcut_id,
                                      const gchar *description,
                                      const gchar *trigger,

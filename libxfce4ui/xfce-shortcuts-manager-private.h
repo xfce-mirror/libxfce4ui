@@ -27,6 +27,7 @@ struct _XfceShortcutsManagerClass
   GObjectClass parent_class;
 
   gboolean (*add_shortcut) (XfceShortcutsManager *shortcuts_manager,
+                            GdkSeat *seat,
                             const gchar *shortcut_id,
                             const gchar *description,
                             const gchar *trigger,

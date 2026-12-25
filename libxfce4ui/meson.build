@@ -105,6 +105,10 @@ if enable_wayland
 libxfce4ui_sources += [
   'xfce-clipboard-manager-wayland.c',
   'xfce-clipboard-manager-wayland.h',
+  'xfce-shortcuts-wayland.c',
+  'xfce-shortcuts-wayland.h',
+  'xfce-shortcuts-wl-xx-hotkey.c',
+  'xfce-shortcuts-wl-xx-hotkey.h',
 ]
 endif
 

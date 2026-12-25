@@ -23,6 +23,8 @@ if get_option('gtk-doc')
     'xfce-shortcuts-manager-private.h',
     'xfce-shortcuts-portal-dbus.h',
     'xfce-shortcuts-portal.h',
+    'xfce-shortcuts-wayland.h',
+    'xfce-shortcuts-wl-xx-hotkey.h',
     'xfce-thumbnail-preview.h',
     'xfce-thumbnail.h',
   ]

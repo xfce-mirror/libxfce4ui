@@ -36,6 +36,16 @@
 
 #include <libxfce4util/libxfce4util.h>
 
+#ifdef ENABLE_WAYLAND
+#include <gdk/gdkwayland.h>
+
+#include "protocols/xdg-activation-v1-client.h"
+#include "protocols/xx-hotkey-v1-client.h"
+
+#include "xfce-shortcuts-wayland.h"
+#include "xfce-shortcuts-wl-xx-hotkey.h"
+#endif
+
 #include "xfce-shortcuts-manager-private.h"
 #include "xfce-shortcuts-portal.h"
 #include "libxfce4ui-visibility.h"
@@ -185,8 +195,11 @@ xfce_shortcuts_manager_class_init (XfceShortcutsManagerClass *klass)
    * Emitted when the shortcut identified by @shortcut_id could not be
    * registered.  The shortcut will be removed from @manager entirely, except
    * when this error is a result of changing an existing binding, if the
-   * backend automatically reverts to the previous state on failure.  In that
-   * case, this signal emission will be followed shortly by
+   * backend automatically reverts to the previous state on failure, or if
+   * there are other commits pending that may succeed.
+   *
+   * In the case that the backend can revert to a previous state on failure,
+   * this signal emission will be followed shortly by
    * #XfceShortcutsManager::bound to re-notify of the previous state.
    *
    * If @shortcut_id is %NULL, the error applies to every shortcut added to
@@ -293,7 +306,39 @@ xfce_shortcuts_manager_new (const gchar *app_id,
   g_return_val_if_fail (!xfce_str_is_empty (app_id), NULL);
   g_return_val_if_fail (error == NULL || *error == NULL, NULL);
 
-  return _xfce_shortcuts_portal_new (app_id, error);
+  XfceShortcutsManager *manager = NULL;
+
+  if (g_getenv ("XFCE_SHORTCUTS_MANAGER_USE_PORTAL") == NULL)
+    {
+#ifdef ENABLE_WAYLAND
+      GdkDisplay *display = gdk_display_get_default ();
+      if (GDK_IS_WAYLAND_DISPLAY (display))
+        {
+          const XfceShortcutsWaylandProtocol protocols[] = {
+            { &xx_hotkey_manager_v1_interface, 1 },
+            { &xdg_activation_v1_interface, 1 },
+            { NULL, 0 },
+          };
+
+          GHashTable *supported = _xfce_shortcuts_wayland_probe (display, protocols);
+
+          struct xx_hotkey_manager_v1 *hotkey_manager = NULL;
+          struct xdg_activation_v1 *activation_manager = NULL;
+          if (g_hash_table_steal_extended (supported, xx_hotkey_manager_v1_interface.name, NULL, (gpointer) &hotkey_manager))
+            {
+              g_hash_table_steal_extended (supported, xdg_activation_v1_interface.name, NULL, (gpointer) &activation_manager);
+              manager = _xfce_shortcuts_wl_xx_hotkey_new (app_id, hotkey_manager, activation_manager);
+            }
+
+          g_hash_table_destroy (supported);
+        }
+#endif
+    }
+
+  if (manager != NULL)
+    return manager;
+  else
+    return _xfce_shortcuts_portal_new (app_id, error);
 }
 
 
@@ -301,6 +346,7 @@ xfce_shortcuts_manager_new (const gchar *app_id,
 /**
  * xfce_shortcuts_manager_add_shortcut:
  * @manager: an #XfceShortcutsManager
+ * @seat: (nullable): a #GdkSeat
  * @shortcut_id: (not nullable): a reference ID for the shortcut
  * @description: (not nullable): a human-readable description of what the shortcut does
  * @trigger: (not nullable): a GTK accelerator string describing the shortcut trigger
@@ -318,6 +364,11 @@ xfce_shortcuts_manager_new (const gchar *app_id,
  * emission, which can be used on Wayland to reliably activate/focus a window
  * in response to a shortcut trigger.
  *
+ * @seat is used if the backend supports scoping a shortcut to a particular
+ * seat.  It is also used on Wayland backends when requesting activation
+ * tokens; if %NULL is provided, the default seat on the default #GdkDisplay is
+ * used for the activation token request.
+ *
  * Return value: %TRUE if the passed shortcut validates properly.  On error
  * %FALSE is returned, and @error is set to describe the error.  Note that a
  * %TRUE return does not mean the shortcut was bound, as that happens
@@ -327,6 +378,7 @@ xfce_shortcuts_manager_new (const gchar *app_id,
  **/
 gboolean
 xfce_shortcuts_manager_add_shortcut (XfceShortcutsManager *manager,
+                                     GdkSeat *seat,
                                      const gchar *shortcut_id,
                                      const gchar *description,
                                      const gchar *trigger,
@@ -334,12 +386,13 @@ xfce_shortcuts_manager_add_shortcut (XfceShortcutsManager *manager,
                                      GError **error)
 {
   g_return_val_if_fail (XFCE_IS_SHORTCUTS_MANAGER (manager), FALSE);
+  g_return_val_if_fail (seat == NULL || GDK_IS_SEAT (seat), FALSE);
   g_return_val_if_fail (!xfce_str_is_empty (shortcut_id), FALSE);
   g_return_val_if_fail (!xfce_str_is_empty (description), FALSE);
   g_return_val_if_fail (!xfce_str_is_empty (trigger), FALSE);
   g_return_val_if_fail (error == NULL || *error == NULL, FALSE);
 
-  return XFCE_SHORTCUTS_MANAGER_GET_CLASS (manager)->add_shortcut (manager, shortcut_id, description, trigger, wants_activation, error);
+  return XFCE_SHORTCUTS_MANAGER_GET_CLASS (manager)->add_shortcut (manager, seat, shortcut_id, description, trigger, wants_activation, error);
 }
 
 
