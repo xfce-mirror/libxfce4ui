@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Libxfce4ui\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-11-13 00:46+0100\n"
+"POT-Creation-Date: 2026-12-24 00:46+0100\n"
 "PO-Revision-Date: 2013-07-02 20:33+0000\n"
 "Last-Translator: Саша Петровић <salepetronije@gmail.com>, 2012-2013,2015,2017,2019,2023\n"
 "Language-Team: Serbian (http://app.transifex.com/xfce/libxfce4ui/language/sr/)\n"
@@ -141,6 +141,34 @@ msgstr "БСД"
 msgid "Copyright"
 msgstr "Права умножавања"
 
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:249
+#, c-format
+msgid "Clipboard read timed out after %d ms"
+msgstr "Време читања оставе исечака је истекло након %d ms"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:260
+#, c-format
+msgid "Clipboard poll failed: %s"
+msgstr "Оманула је провера складишта исечака: %s"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:282
+#, c-format
+msgid "Clipboard read failed: %s"
+msgstr "Неуспело је читање складишта исечака: %s"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:398
+msgid "There is no selection to persist"
+msgstr "Не постоји избор за чување"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:461
+#, c-format
+msgid "Clipboard read for type %s returned no data"
+msgstr "Читање оставе исечака врсте %s није вратило податке"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:479
+msgid "The selection was empty"
+msgstr "Избор беше празан"
+
 #: libxfce4ui/xfce-dialogs.c:104
 msgid "Failed to open web browser for online documentation"
 msgstr "Нисам успео да отворим помоћ са мреже у мрежном прегледнику"
@@ -253,6 +281,14 @@ msgstr "Нисам успео да учитам слику „%s“: Разло�
 msgid "Failed to open \"%s\"."
 msgstr "Нисам успео да отворим „%s“."
 
+#: libxfce4ui/xfce-gtk-extensions.c:1660
+msgid "The server stopped sending data"
+msgstr "Служитељ престаде да шаље податке"
+
+#: libxfce4ui/xfce-gtk-extensions.c:1691
+msgid "Failed to get directory of destination file"
+msgstr "Нисам успео добавити положај омота одредишне датотеке"
+
 #. XFCE_ICON_CHOOSER_CONTEXT_ACTIONS
 #: libxfce4ui/xfce-icon-chooser-dialog.c:119
 msgid "Action Icons"
@@ -343,6 +379,42 @@ msgstr "_Потражи сличицу:"
 msgid "Clear search field"
 msgstr "Очисти поље претраге"
 
+#: libxfce4ui/xfce-shortcuts-portal.c:291
+msgid ""
+"Shortcut uses unsupported modifier(s); only Alt, Control, Shift, Super, and "
+"Num are supported"
+msgstr "Пречица користи неподржани измењивач(е); само Алт, Шифт, Супер, и Нум су подржани"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:306
+msgid "Invalid or unsupported trigger"
+msgstr "Неисправан или неподржани окидач"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:410
+msgid "Portal refused shortcut binding"
+msgstr "Портал је одбио задавање пречице"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:652
+msgid "The portal did not return a session handle"
+msgstr "Портал није вратио управљање седницом"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:831
+#: libxfce4ui/xfce-shortcuts-portal.c:1246
+msgid "The desktop portal is not running"
+msgstr "Портал радне станице није покренут"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:1155
+msgid "The portal request was cancelled"
+msgstr "Захтев портала је отказан"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:1161
+#, c-format
+msgid "The portal refused the request (response %u)"
+msgstr "Портал је одбио захтев (одзив %u)"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:1270
+msgid "Failed to create portal request"
+msgstr "Нисам успео да створим захтев порталу"
+
 #: libxfce4ui/xfce-sm-client.c:1513
 msgid "Session management client ID"
 msgstr "ЛБ корисника управљања седнице"
@@ -373,7 +445,7 @@ msgid "Session manager did not return a valid client id"
 msgstr "Управник седнице није вратио исправни ЛБ корисника"
 
 #. print warning for user
-#: libxfce4ui/xfce-spawn.c:350
+#: libxfce4ui/xfce-spawn.c:335
 #, c-format
 msgid ""
 "Working directory \"%s\" does not exist. It won't be used when spawning "
