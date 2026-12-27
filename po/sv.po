@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Libxfce4ui\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-12-16 12:46+0100\n"
+"POT-Creation-Date: 2026-12-24 00:46+0100\n"
 "PO-Revision-Date: 2013-07-02 20:33+0000\n"
 "Last-Translator: Luna Jernberg <droidbittin@gmail.com>, 2024-2026\n"
 "Language-Team: Swedish (http://app.transifex.com/xfce/libxfce4ui/language/sv/)\n"
@@ -381,14 +381,41 @@ msgstr "_Sök efter ikon:"
 msgid "Clear search field"
 msgstr "Töm sökfältet"
 
-#: libxfce4ui/xfce-shortcuts-portal.c:343
+#: libxfce4ui/xfce-shortcuts-portal.c:291
+msgid ""
+"Shortcut uses unsupported modifier(s); only Alt, Control, Shift, Super, and "
+"Num are supported"
+msgstr "Genväg använder modifierar(e) som inte stöds; endast Alt, Control, Shift, Super och Num stöds"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:306
+msgid "Invalid or unsupported trigger"
+msgstr "Ogiltig eller ej stödd utlösare"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:410
+msgid "Portal refused shortcut binding"
+msgstr "Portal nekade bindning av genväg"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:652
+msgid "The portal did not return a session handle"
+msgstr "Portal returnerade inget sessionsreferens"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:831
+#: libxfce4ui/xfce-shortcuts-portal.c:1246
+msgid "The desktop portal is not running"
+msgstr "Skrivbordsportalen körs inte"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:1155
+msgid "The portal request was cancelled"
+msgstr "Portalbegäran avbröts"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:1161
 #, c-format
 msgid "The portal refused the request (response %u)"
 msgstr "Portalen avslog begäran (svar %u)"
 
-#: libxfce4ui/xfce-shortcuts-portal.c:452
-msgid "The desktop portal is not running"
-msgstr "Skrivbordsportalen körs inte"
+#: libxfce4ui/xfce-shortcuts-portal.c:1270
+msgid "Failed to create portal request"
+msgstr "Misslyckades med att skapa portalbegäran"
 
 #: libxfce4ui/xfce-sm-client.c:1513
 msgid "Session management client ID"
