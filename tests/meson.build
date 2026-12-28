@@ -10,6 +10,7 @@ add_test_setup(
 test_bins = [
 ]
 test_gui_bins = [
+  'test-shortcuts',
   'test-ui',
 ]
 
