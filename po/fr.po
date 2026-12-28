@@ -20,7 +20,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Libxfce4ui\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-12-16 12:46+0100\n"
+"POT-Creation-Date: 2026-12-24 00:46+0100\n"
 "PO-Revision-Date: 2013-07-02 20:33+0000\n"
 "Last-Translator: jc1 <jc1.quebecos@gmail.com>, 2013,2020-2022,2026\n"
 "Language-Team: French (http://app.transifex.com/xfce/libxfce4ui/language/fr/)\n"
@@ -389,14 +389,41 @@ msgstr "_Rechercher une icône :"
 msgid "Clear search field"
 msgstr "Effacer le champ de recherche"
 
-#: libxfce4ui/xfce-shortcuts-portal.c:343
+#: libxfce4ui/xfce-shortcuts-portal.c:291
+msgid ""
+"Shortcut uses unsupported modifier(s); only Alt, Control, Shift, Super, and "
+"Num are supported"
+msgstr "Le raccourci utilise un (ou plusieurs) modificateurs non pris en charge ; seuls Alt, Control, Shift, Super et Num sont autorisés."
+
+#: libxfce4ui/xfce-shortcuts-portal.c:306
+msgid "Invalid or unsupported trigger"
+msgstr "Déclencheur non valide ou non pris en charge"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:410
+msgid "Portal refused shortcut binding"
+msgstr "Le portail a refusé l'association du raccourci"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:652
+msgid "The portal did not return a session handle"
+msgstr "Le portail n’a pas renvoyé de descripteur de session."
+
+#: libxfce4ui/xfce-shortcuts-portal.c:831
+#: libxfce4ui/xfce-shortcuts-portal.c:1246
+msgid "The desktop portal is not running"
+msgstr "Le portail de bureau n’est pas en cours d’exécution."
+
+#: libxfce4ui/xfce-shortcuts-portal.c:1155
+msgid "The portal request was cancelled"
+msgstr "La demande de portail a été annulée."
+
+#: libxfce4ui/xfce-shortcuts-portal.c:1161
 #, c-format
 msgid "The portal refused the request (response %u)"
 msgstr "Le portail a rejeté la demande (réponse %u)"
 
-#: libxfce4ui/xfce-shortcuts-portal.c:452
-msgid "The desktop portal is not running"
-msgstr "Le portail de bureau n’est pas en cours d’exécution."
+#: libxfce4ui/xfce-shortcuts-portal.c:1270
+msgid "Failed to create portal request"
+msgstr "Impossible de créer la demande de portail"
 
 #: libxfce4ui/xfce-sm-client.c:1513
 msgid "Session management client ID"
