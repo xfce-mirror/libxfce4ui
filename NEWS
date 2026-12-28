@@ -1,3 +1,20 @@
+4.21.12 (2026-12-28)
+=======
+- Add global shortcuts test app
+- Add xx-hotkey-v1 support as a XfceShortcutsManager backend
+- gobject-linter: Fix use_g_steal_pointer
+- gobject-linter: Fix use_clear_functions
+- gobject-linter: Fix use_g_set_str
+- docs: Fix warnings
+- New API for XfceShortcutsManager, plus improvements to the portal impl
+- Put XfceShortcutsPortal behind a XfceShortcutsManager facade
+- Translation Updates:
+  Albanian, Bulgarian, Catalan, Chinese (China), Chinese (Taiwan),
+  Czech, Dutch, Esperanto, Estonian, French, German, Italian, Japanese,
+  Kazakh, Korean, Latin, Latvian, Lithuanian, Occitan (post 1500),
+  Polish, Portuguese, Portuguese (Brazil), Romanian, Serbian, Swedish,
+  Thai
+
 4.21.11 (2026-12-16)
 =======
 - dropped image: put load timeout on the same context as the task
