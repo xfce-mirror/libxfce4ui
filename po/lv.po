@@ -579,7 +579,7 @@ msgstr "Šī saīsne jau tiek izmantota kaut kam citam."
 #: libxfce4kbd-private/xfce-shortcuts-editor-dialog.c:81
 #: libxfce4kbd-private/xfce-shortcuts-editor-dialog.c:118
 msgid "Shortcuts Editor"
-msgstr "Saīsņu redaktors"
+msgstr "Saīšņu redaktors"
 
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:485
 msgid "The current shortcut. Click to edit..."
