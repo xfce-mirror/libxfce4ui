@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Libxfce4ui\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-12-16 12:46+0100\n"
+"POT-Creation-Date: 2026-12-24 00:46+0100\n"
 "PO-Revision-Date: 2013-07-02 20:33+0000\n"
 "Last-Translator: Quentin PAGÈS, 2021-2022,2024-2026\n"
 "Language-Team: Occitan (post 1500) (http://app.transifex.com/xfce/libxfce4ui/language/oc/)\n"
@@ -379,14 +379,41 @@ msgstr "_Icòna de recèrca :"
 msgid "Clear search field"
 msgstr "Escafar lo camp de recèrca"
 
-#: libxfce4ui/xfce-shortcuts-portal.c:343
+#: libxfce4ui/xfce-shortcuts-portal.c:291
+msgid ""
+"Shortcut uses unsupported modifier(s); only Alt, Control, Shift, Super, and "
+"Num are supported"
+msgstr "L’acorchi utiliza de modificadors pas preses en carga ; sonque Alt, Control, Shift, Super e Num son preses en carga"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:306
+msgid "Invalid or unsupported trigger"
+msgstr "Desenclavador invalid o non pres en carga"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:410
+msgid "Portal refused shortcut binding"
+msgstr "Lo portal a refusat l’assignacion d’un acorchi de clavièr."
+
+#: libxfce4ui/xfce-shortcuts-portal.c:652
+msgid "The portal did not return a session handle"
+msgstr "Lo portal a pas renviat d’identificant de session."
+
+#: libxfce4ui/xfce-shortcuts-portal.c:831
+#: libxfce4ui/xfce-shortcuts-portal.c:1246
+msgid "The desktop portal is not running"
+msgstr "Lo portal del burèu es pas en execucion"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:1155
+msgid "The portal request was cancelled"
+msgstr "La requèsta del portal es estada anullada"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:1161
 #, c-format
 msgid "The portal refused the request (response %u)"
 msgstr "Lo portal a refusat la requèsta (responsa %u)"
 
-#: libxfce4ui/xfce-shortcuts-portal.c:452
-msgid "The desktop portal is not running"
-msgstr "Lo portal del burèu es pas en execucion"
+#: libxfce4ui/xfce-shortcuts-portal.c:1270
+msgid "Failed to create portal request"
+msgstr "Fracàs de la creacion de la requèsta del portal"
 
 #: libxfce4ui/xfce-sm-client.c:1513
 msgid "Session management client ID"
