@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Libxfce4ui\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-11-13 00:46+0100\n"
+"POT-Creation-Date: 2026-12-24 00:46+0100\n"
 "PO-Revision-Date: 2013-07-02 20:33+0000\n"
 "Last-Translator: Ioannis LM, 2022-2023,2025-2026\n"
 "Language-Team: Greek (http://app.transifex.com/xfce/libxfce4ui/language/el/)\n"
@@ -148,9 +148,37 @@ msgstr "BSD"
 msgid "Copyright"
 msgstr "Πνευματικά δικαιώματα"
 
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:249
+#, c-format
+msgid "Clipboard read timed out after %d ms"
+msgstr "Η ανάγνωση του προχείρου έληξε μετά από %d ms"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:260
+#, c-format
+msgid "Clipboard poll failed: %s"
+msgstr "Απέτυχε ο έλεγχος του προχείρου: %s"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:282
+#, c-format
+msgid "Clipboard read failed: %s"
+msgstr "Απέτυχε η ανάγνωση του προχείρου: %s"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:398
+msgid "There is no selection to persist"
+msgstr "Δεν υπάρχει επιλογή για να διατηρηθεί"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:461
+#, c-format
+msgid "Clipboard read for type %s returned no data"
+msgstr "Η ανάγνωση του προχείρου για τον τύπο %s δεν επέστρεψε δεδομένα"
+
+#: libxfce4ui/xfce-clipboard-manager-wayland.c:479
+msgid "The selection was empty"
+msgstr "Η επιλογή ήταν κενή"
+
 #: libxfce4ui/xfce-dialogs.c:104
 msgid "Failed to open web browser for online documentation"
-msgstr "Απέτυχε το άνοιγμα του περιηγητή για τη προβολή της τεκμηρίωσης στο διαδίκτυο"
+msgstr "Απέτυχε το άνοιγμα του περιηγητή για τη τεκμηρίωση"
 
 #: libxfce4ui/xfce-dialogs.c:260
 #, c-format
@@ -260,6 +288,14 @@ msgstr "Απέτυχε η φόρτωση της εικόνας \"%s\": Άγνω�
 msgid "Failed to open \"%s\"."
 msgstr "Απέτυχε το άνοιγμα του \"%s\"."
 
+#: libxfce4ui/xfce-gtk-extensions.c:1660
+msgid "The server stopped sending data"
+msgstr "Ο διακομιστής σταμάτησε την αποστολή δεδομένων"
+
+#: libxfce4ui/xfce-gtk-extensions.c:1691
+msgid "Failed to get directory of destination file"
+msgstr "Απέτυχε η πρόσβαση στο κατάλογο του αρχείου προορισμού"
+
 #. XFCE_ICON_CHOOSER_CONTEXT_ACTIONS
 #: libxfce4ui/xfce-icon-chooser-dialog.c:119
 msgid "Action Icons"
@@ -339,16 +375,52 @@ msgstr "Χωρίς εικονίδιο"
 #. setup the context combo box
 #: libxfce4ui/xfce-icon-chooser-dialog.c:221
 msgid "Select _icon from:"
-msgstr "Επιλογή ε_ικονιδίου από:"
+msgstr "_Επιλογή εικονιδίου από:"
 
 #. search filter
 #: libxfce4ui/xfce-icon-chooser-dialog.c:237
 msgid "_Search icon:"
-msgstr "_Εικονίδιο αναζήτησης:"
+msgstr "_Αναζήτηση εικονιδίου:"
 
 #: libxfce4ui/xfce-icon-chooser-dialog.c:249
 msgid "Clear search field"
 msgstr "Εκκαθάριση του πεδίου αναζήτησης"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:291
+msgid ""
+"Shortcut uses unsupported modifier(s); only Alt, Control, Shift, Super, and "
+"Num are supported"
+msgstr "Η συντόμευση χρησιμοποιεί μη υποστηριζόμενο πλήκτρο(α), υποστηρίζονται μόνο τα Alt, Control, Shift, Super και Num"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:306
+msgid "Invalid or unsupported trigger"
+msgstr "Μη έγκυρος ή υποστηριζόμενος τρόπος ενεργοποίησης"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:410
+msgid "Portal refused shortcut binding"
+msgstr "Άρνηση δημιουργίας συντόμευσης"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:652
+msgid "The portal did not return a session handle"
+msgstr "Δεν αποδόθηκε αναγνωριστικό συνεδρίας"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:831
+#: libxfce4ui/xfce-shortcuts-portal.c:1246
+msgid "The desktop portal is not running"
+msgstr "Η επιφάνεια εργασίας δεν εκτελείται"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:1155
+msgid "The portal request was cancelled"
+msgstr "Το αίτημα ακυρώθηκε"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:1161
+#, c-format
+msgid "The portal refused the request (response %u)"
+msgstr "Άρνηση αιτήματος (απάντηση %u)"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:1270
+msgid "Failed to create portal request"
+msgstr "Απέτυχε η δημιουργία αιτήματος"
 
 #: libxfce4ui/xfce-sm-client.c:1513
 msgid "Session management client ID"
@@ -380,7 +452,7 @@ msgid "Session manager did not return a valid client id"
 msgstr "Ο διαχειριστής συνεδρίας επέστρεψε μη έγκυρο id υπηρεσίας"
 
 #. print warning for user
-#: libxfce4ui/xfce-spawn.c:350
+#: libxfce4ui/xfce-spawn.c:335
 #, c-format
 msgid ""
 "Working directory \"%s\" does not exist. It won't be used when spawning "
@@ -461,7 +533,7 @@ msgstr "Επαναφορά όλων στις προεπιλεγμένες ρυθ
 msgid ""
 "This shortcut is already being used for the action '%s'. Which action do you"
 " want to use?"
-msgstr "Αυτή η συντόμευση χρησιμοποιείται ήδη για την ενέργεια '%s'. Ποια ενέργεια θέλετε να χρησιμοποιήσετε;"
+msgstr "Αυτή η συντόμευση χρησιμοποιείται για την ενέργεια '%s'. Ποια ενέργεια θέλετε να χρησιμοποιήσετε;"
 
 #: libxfce4kbd-private/xfce-shortcuts.c:45
 #: libxfce4kbd-private/xfce-shortcuts.c:48
@@ -485,14 +557,14 @@ msgstr "Διατήρηση του '%s'"
 msgid ""
 "This shortcut is already being used for the command '%s'. Which action do "
 "you want to use?"
-msgstr "Αυτή η συντόμευση χρησιμοποιείται ήδη για την εντολή '%s'. Ποια ενέργεια θέλετε να χρησιμοποιήσετε;"
+msgstr "Αυτή η συντόμευση χρησιμοποιείται για την εντολή '%s'. Ποια ενέργεια θέλετε να χρησιμοποιήσετε;"
 
 #: libxfce4kbd-private/xfce-shortcuts.c:53
 #, c-format
 msgid ""
 "This shortcut is already being used by the action '%s'. Which action do you "
 "want to use?"
-msgstr "Αυτή η συντόμευση χρησιμοποιείται ήδη για την ενέργεια '%s'. Ποια ενέργεια θέλετε να χρησιμοποιήσετε;"
+msgstr "Αυτή η συντόμευση χρησιμοποιείται για την ενέργεια '%s'. Ποια ενέργεια θέλετε να χρησιμοποιήσετε;"
 
 #: libxfce4kbd-private/xfce-shortcuts.c:105
 msgid "Please use another key combination."
@@ -501,7 +573,7 @@ msgstr "Παρακαλώ χρησιμοποιήστε άλλο συνδυασμ�
 #: libxfce4kbd-private/xfce-shortcuts.c:105
 #, c-format
 msgid "%s already triggers this action."
-msgstr "Το %s ενεργοποιεί ήδη αυτήν την ενέργεια."
+msgstr "Το %s ενεργοποιεί αυτή την ενέργεια."
 
 #: libxfce4kbd-private/xfce-shortcuts.c:110
 #, c-format
@@ -510,7 +582,7 @@ msgstr "Συγκρουόμενες ενέργειες για το %s"
 
 #: libxfce4kbd-private/xfce-shortcuts.c:170
 msgid "This shortcut is already being used for something else."
-msgstr "Αυτή η συντόμευση χρησιμοποιείται ήδη για κάτι άλλο."
+msgstr "Αυτή η συντόμευση χρησιμοποιείται για κάτι άλλο."
 
 #: libxfce4kbd-private/xfce-shortcuts-editor-dialog.c:81
 #: libxfce4kbd-private/xfce-shortcuts-editor-dialog.c:118
@@ -523,23 +595,23 @@ msgstr "Η τρέχουσα συντόμευση. Πατήστε για επεξ
 
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:497
 msgid "Clear the shortcut"
-msgstr "Αφαίρεση της συντόμευσης"
+msgstr "Αφαίρεση συντόμευσης"
 
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:509
 msgid "Restore the default shortcut"
-msgstr "Επαναφορά της προεπιλεγμένης συντόμευσης"
+msgstr "Επαναφορά προεπιλεγμένης συντόμευσης"
 
 #. skip leading slash
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:663
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:753
 #, c-format
 msgid "This keyboard shortcut is currently used by: '%s'"
-msgstr "Η συντόμευση πληκτρολογίου χρησιμοποιείται από το: '%s'"
+msgstr "Αυτή η συντόμευση χρησιμοποιείται από το: '%s'"
 
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:666
 #: libxfce4kbd-private/xfce-shortcuts-editor.c:756
 msgid "Keyboard shortcut already in use"
-msgstr "Η συντόμευση πληκτρολογίου χρησιμοποιείται ήδη"
+msgstr "Η συντόμευση είναι σε χρήση"
 
 #: libxfce4kbd-private/xfce-shortcut-dialog.c:225
 msgid "Window Manager Action Shortcut"
@@ -1371,7 +1443,7 @@ msgstr "Επιλέξτε τον κατάλογο εργασίας"
 
 #: xfce-desktop-item-edit/xfce-die-editor.c:1302
 msgid "Icon not found"
-msgstr "Δεν βρέθηκε το εικονίδιο"
+msgstr "Δεν βρέθηκε εικονίδιο"
 
 #: xfce-desktop-item-edit/xfce-die-utils.c:209
 msgid "File location is not a regular file or directory"
