@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Libxfce4ui\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-12-16 12:46+0100\n"
+"POT-Creation-Date: 2026-12-24 00:46+0100\n"
 "PO-Revision-Date: 2013-07-02 20:33+0000\n"
 "Last-Translator: Baurzhan Muftakhidinov <baurthefirst@gmail.com>, 2009,2015-2017,2019-2022,2024,2026\n"
 "Language-Team: Kazakh (http://app.transifex.com/xfce/libxfce4ui/language/kk/)\n"
@@ -377,14 +377,41 @@ msgstr "_Таңбашаны іздеу:"
 msgid "Clear search field"
 msgstr "Іздеу өрісін тазарту"
 
-#: libxfce4ui/xfce-shortcuts-portal.c:343
+#: libxfce4ui/xfce-shortcuts-portal.c:291
+msgid ""
+"Shortcut uses unsupported modifier(s); only Alt, Control, Shift, Super, and "
+"Num are supported"
+msgstr "Пернелер тіркесімінде қолдау көрсетілмейтін модификаторлар бар. Тек Alt, Control, Shift, Super және Num пернелеріне қолдау көрсетіледі"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:306
+msgid "Invalid or unsupported trigger"
+msgstr "Триггер жарамсыз немесе оған қолдау көрсетілмейді"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:410
+msgid "Portal refused shortcut binding"
+msgstr "Портал пернелер тіркесімін тіркеуден бас тартты"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:652
+msgid "The portal did not return a session handle"
+msgstr "Портал сеанс дескрипторын қайтармады"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:831
+#: libxfce4ui/xfce-shortcuts-portal.c:1246
+msgid "The desktop portal is not running"
+msgstr "Жұмыс үстелі порталы іске қосылмаған"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:1155
+msgid "The portal request was cancelled"
+msgstr "Порталға жіберілген сұрау болдырылмады"
+
+#: libxfce4ui/xfce-shortcuts-portal.c:1161
 #, c-format
 msgid "The portal refused the request (response %u)"
 msgstr "Портал сұрауды қабылдамады (жауап коды: %u)"
 
-#: libxfce4ui/xfce-shortcuts-portal.c:452
-msgid "The desktop portal is not running"
-msgstr "Жұмыс үстелі порталы іске қосылмаған"
+#: libxfce4ui/xfce-shortcuts-portal.c:1270
+msgid "Failed to create portal request"
+msgstr "Порталға сұрау жасау сәтсіз аяқталды"
 
 #: libxfce4ui/xfce-sm-client.c:1513
 msgid "Session management client ID"
