@@ -4,7 +4,6 @@ knownConditionTrueFalse:libxfce4kbd-private/xfce-shortcuts-grabber.c:369
 knownConditionTrueFalse:libxfce4ui/xfce-spawn.c:338
 knownConditionTrueFalse:libxfce4ui/xfce-spawn.c:338
 knownConditionTrueFalse:libxfce4ui/xfce-spawn.c:338
-knownConditionTrueFalse:libxfce4ui/xfce-spawn.c:338
 knownConditionTrueFalse:libxfce4ui/xfce-clipboard-manager.c:245
 knownConditionTrueFalse:libxfce4ui/xfce-shortcuts-manager.c:338
 knownConditionTrueFalse:libxfce4ui/xfce-shortcuts-portal.c:645

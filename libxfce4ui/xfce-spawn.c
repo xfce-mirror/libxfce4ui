@@ -317,12 +317,6 @@ xfce_spawn_process (GdkScreen *screen,
       g_clear_object (&app_info);
     }
 
-  if (child_watch_closure != NULL)
-    {
-      /* watch the child process if the caller provided a closure */
-      flags |= G_SPAWN_DO_NOT_REAP_CHILD;
-    }
-
   /* test if the working directory exists */
   if (working_directory == NULL || *working_directory == '\0')
     {
@@ -342,13 +336,14 @@ xfce_spawn_process (GdkScreen *screen,
   g_strv_builder_unref (cenvp_builder);
 
   /* try to spawn the new process */
-  succeed = g_spawn_async (working_directory, argv, cenvp, flags,
+  succeed = g_spawn_async (working_directory, argv, cenvp,
+                           flags | G_SPAWN_DO_NOT_REAP_CHILD,
                            child_process ? NULL : background_process_call,
                            NULL, &pid, error);
 
   g_strfreev (cenvp);
 
-  if (G_LIKELY (succeed) && child_watch_closure != NULL)
+  if (G_LIKELY (succeed))
     {
       /* setup data to watch the child */
       spawn_data = g_slice_new0 (XfceSpawnData);
@@ -364,11 +359,8 @@ xfce_spawn_process (GdkScreen *screen,
                                                      spawn_data,
                                                      xfce_spawn_startup_watch_destroy);
     }
-  else if (!succeed)
-    {
-      if (launch_ctx != NULL && startup_id != NULL)
-        g_app_launch_context_launch_failed (G_APP_LAUNCH_CONTEXT (launch_ctx), startup_id);
-    }
+  else if (launch_ctx != NULL && startup_id != NULL)
+    g_app_launch_context_launch_failed (G_APP_LAUNCH_CONTEXT (launch_ctx), startup_id);
 
   if (launch_ctx != NULL)
     g_object_unref (launch_ctx);
